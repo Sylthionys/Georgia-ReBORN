@@ -1,0 +1,57 @@
+[
+  {
+    "id": "Base/gr-buttons.js|grLang.t",
+    "count": 1,
+    "fingerprint": "1aca80e8b55c802f7b43740da2990e1b5735bbb323d93eb5ebda8395b04025e2"
+  },
+  {
+    "id": "Base/gr-menu-context.js|i18nKey",
+    "count": 47,
+    "fingerprint": "11f0ba8d86110a67856f38c438f71f983cf8404ce6e244ae92993358684c67bf"
+  },
+  {
+    "id": "Base/gr-menu-manager.js|i18nKey",
+    "count": 3,
+    "fingerprint": "482f4dcb5a9f575966c38551b0a8a1983cbc8f9f0a8a01fc0e37aaebd038de8b"
+  },
+  {
+    "id": "Base/gr-menu.js|grLang.t",
+    "count": 1,
+    "fingerprint": "1aca80e8b55c802f7b43740da2990e1b5735bbb323d93eb5ebda8395b04025e2"
+  },
+  {
+    "id": "Base/gr-menu.js|i18nKey",
+    "count": 11,
+    "fingerprint": "81fdf018b4eb36e947770d7d181601b6e49b66abe651ba0e75c55f277e41c7e5"
+  },
+  {
+    "id": "Base/gr-menu.js|i18nKeys",
+    "count": 20,
+    "fingerprint": "234cf3dc27965ef484cb85141dceae459e273d633a11a945197b38ac71135d14"
+  },
+  {
+    "id": "Base/gr-messages.js|grLang.t",
+    "count": 3,
+    "fingerprint": "57da32d24bbbf5dccc2e3a814b6d7e42f3a19265821273f1551c9c2c4ced21c0"
+  },
+  {
+    "id": "Library/scripts/lib-explorer.js|libLang",
+    "count": 7,
+    "fingerprint": "749eac2ad3b69c606cc3b915d5014eb944769fdc8b157443c32e5b973bd2d3a1"
+  },
+  {
+    "id": "Library/scripts/lib-utils.js|grLang.t",
+    "count": 1,
+    "fingerprint": "1aca80e8b55c802f7b43740da2990e1b5735bbb323d93eb5ebda8395b04025e2"
+  },
+  {
+    "id": "Library/scripts/lib-utils.js|libLang",
+    "count": 1,
+    "fingerprint": "1aca80e8b55c802f7b43740da2990e1b5735bbb323d93eb5ebda8395b04025e2"
+  },
+  {
+    "id": "Playlist/scripts/pl-playlist.js|i18nKey",
+    "count": 10,
+    "fingerprint": "3fad412d5c99be433c8ef435d7f4cf0ec1a5222fad86b79542387cf8d05ca6aa"
+  }
+]

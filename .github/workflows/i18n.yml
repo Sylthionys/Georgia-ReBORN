@@ -1,0 +1,18 @@
+name: i18n
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate locale contributions
+        run: node tools/create-locale.js --check
+      - name: Run i18n regression guard
+        run: node tools/test-i18n.js
