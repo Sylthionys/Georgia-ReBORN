@@ -639,6 +639,7 @@ grSet.addProperties({
 	themeDayNightTime:                  ['Georgia-ReBORN - 15. Settings: Auto-day/night time', ''], // The current time of the day as string value 'day' or 'night', auto-controlled and used for theme day/night mode
 	themeSetupDay:                      ['Georgia-ReBORN - 15. Settings: Auto-day/night theme setup daytime', false], // false: The daytime setup mode state when configuring the theme for daytime
 	themeSetupNight:                    ['Georgia-ReBORN - 15. Settings: Auto-day/night theme setup nighttime', false], // false: The nighttime setup mode state when configuring the theme for nighttime
+	language:                           ['Georgia-ReBORN - 15. Settings: Interface language', 'en-US'], // 'en-US': Interface language for theme-owned labels and messages
 	themeSandbox:                       ['Georgia-ReBORN - 15. Settings: Theme sandbox', false], // false: Enables theme sandbox, useful when trying out themes, styles, presets or writing theme tags. After disabling, it will restore last previous theme settings
 	customThemeFonts:                   ['Georgia-ReBORN - 15. Settings: Use custom theme fonts', false], // false: User can set own custom theme fonts in foobar's Preferences > Display > Columns UI > Colours and fonts
 	customPreloaderLogo:                ['Georgia-ReBORN - 15. Settings: Use custom preloader logo', false], // false: Use custom preloader logo

@@ -39,6 +39,7 @@ grCfg.migrateCheck(grCfg.currentVersion, grCfg.configVersion);
 /**
  * A collection of all Georgia-ReBORN class instances that will be initialized at the end in gr.initialize.js.
  * @typedef  {object} grm - The Georgia-ReBORN main object.
+ * @property {ThemeLanguageManager} i18n - The instance of `ThemeLanguageManager` class for interface translations.
  * @property {MainUI} ui - The instance of `MainUI` class for main user interface operations.
  * @property {Debug} debug - The instance of `Debug` class for debugging operations.
  * @property {Details} details - The instance of `Details` class for details interface operations.
@@ -80,6 +81,7 @@ grCfg.migrateCheck(grCfg.currentVersion, grCfg.configVersion);
  */
 /** @global @type {grm} */
 const grm = {};
+if (typeof grLang !== 'undefined') grm.i18n = grLang;
 
 
 ///////////////

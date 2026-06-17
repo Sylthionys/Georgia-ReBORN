@@ -45,6 +45,8 @@ class FileLoader {
 		include(`${fb.ProfilePath}georgia-reborn\\scripts\\base\\gr-config.js`);
 		include(`${fb.ProfilePath}georgia-reborn\\scripts\\base\\gr-config-defaults.js`);
 		include(`${fb.ProfilePath}georgia-reborn\\scripts\\base\\gr-settings.js`);
+		include(`${fb.ProfilePath}georgia-reborn\\scripts\\base\\gr-i18n.locale-manifest.js`);
+		include(`${fb.ProfilePath}georgia-reborn\\scripts\\base\\gr-i18n.js`);
 		include(`${fb.ProfilePath}georgia-reborn\\scripts\\base\\gr-setup.js`);
 		include(`${fb.ProfilePath}georgia-reborn\\scripts\\base\\gr-color-palette.js`);
 		include(`${fb.ProfilePath}georgia-reborn\\scripts\\base\\gr-theme-daynight.js`);
