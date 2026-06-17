@@ -32,27 +32,27 @@ class TopMenu {
 		grm.ui.activeMenu = true;
 
 		if (name) {
-			const menu = new Menu(name);
+			const menu = new Menu(Menu.i18nKey(name));
 
 			if (name === 'Help') {
-				const themeMenu = new Menu('Theme');
+				const themeMenu = new Menu(Menu.i18nKey('Theme'));
 
-				const statusMenu = new Menu('Status');
-				statusMenu.addItem('All fonts installed', grm.ui.initFonts(), undefined, true);
-				statusMenu.addItem('Artist logos found', IsFile(`${grPath.artistlogos}Metallica.png`), undefined, true);
-				statusMenu.addItem('Record label logos found', IsFile(`${grPath.labelsBase}Republic.png`), undefined, true);
-				statusMenu.addItem('Flag images found', IsFile(`${grPath.flagsBase + HD_4K('32\\', '64\\')}United-States.png`), undefined, true);
-				statusMenu.addItem('foo_enhanced_playcount installed', Component.EnhancedPlaycount, () => { RunCmd('https://www.foobar2000.org/components/view/foo_enhanced_playcount'); });
+				const statusMenu = new Menu(Menu.i18nKey('Status'));
+				statusMenu.addItem(Menu.i18nKey('All fonts installed'), grm.ui.initFonts(), undefined, true);
+				statusMenu.addItem(Menu.i18nKey('Artist logos found'), IsFile(`${grPath.artistlogos}Metallica.png`), undefined, true);
+				statusMenu.addItem(Menu.i18nKey('Record label logos found'), IsFile(`${grPath.labelsBase}Republic.png`), undefined, true);
+				statusMenu.addItem(Menu.i18nKey('Flag images found'), IsFile(`${grPath.flagsBase + HD_4K('32\\', '64\\')}United-States.png`), undefined, true);
+				statusMenu.addItem(Menu.i18nKey('foo_enhanced_playcount installed'), Component.EnhancedPlaycount, () => { RunCmd('https://www.foobar2000.org/components/view/foo_enhanced_playcount'); });
 				statusMenu.appendTo(themeMenu);
 
-				const updatesMenu = new Menu('Updates');
-				updatesMenu.addToggleItem('Auto-check for theme updates', grSet, 'checkForUpdates', () => { grCfg.scheduleUpdateCheck(1000); });
-				updatesMenu.addItem('Check for latest theme update', false, () => { grCfg.checkForUpdates(true, true); });
+				const updatesMenu = new Menu(Menu.i18nKey('Updates'));
+				updatesMenu.addToggleItem(Menu.i18nKey('Auto-check for theme updates'), grSet, 'checkForUpdates', () => { grCfg.scheduleUpdateCheck(1000); });
+				updatesMenu.addItem(Menu.i18nKey('Check for latest theme update'), false, () => { grCfg.checkForUpdates(true, true); });
 				updatesMenu.appendTo(themeMenu);
 
-				themeMenu.addItem('Releases', false, () => { RunCmd('https://github.com/TT-ReBORN/Georgia-ReBORN/releases'); });
-				themeMenu.addItem('Changelog', false, () => { RunCmd('https://github.com/TT-ReBORN/Georgia-ReBORN/blob/master/profile/georgia-reborn/docs/CHANGELOG.md'); });
-				themeMenu.addItem('Bug tracker', false, () => { RunCmd('https://github.com/TT-ReBORN/Georgia-ReBORN/issues'); });
+				themeMenu.addItem(Menu.i18nKey('Releases'), false, () => { RunCmd('https://github.com/TT-ReBORN/Georgia-ReBORN/releases'); });
+				themeMenu.addItem(Menu.i18nKey('Changelog'), false, () => { RunCmd('https://github.com/TT-ReBORN/Georgia-ReBORN/blob/master/profile/georgia-reborn/docs/CHANGELOG.md'); });
+				themeMenu.addItem(Menu.i18nKey('Bug tracker'), false, () => { RunCmd('https://github.com/TT-ReBORN/Georgia-ReBORN/issues'); });
 				themeMenu.appendTo(menu);
 			}
 			menu.initFoobarMenu(name);
@@ -76,6 +76,7 @@ class TopMenu {
 		grm.button.mainMenuOpen = true;
 		grm.ui.activeMenu = true;
 
+		const tl = (label, replacements = undefined) => grLang.t(label, replacements);
 		const playlistId = 21;
 		const playlistCount = plman.PlaylistCount;
 		const cpm = window.CreatePopupMenu();
@@ -84,37 +85,37 @@ class TopMenu {
 		const isAutoPl = !playlistCount ? '' : plman.IsAutoPlaylist(plman.ActivePlaylist);
 		const isLocked = !playlistCount ? '' : plman.IsPlaylistLocked(plman.ActivePlaylist);
 
-		plTools.AppendTo(cpm, MenuFlag.String, 'Playlist tools');
-		plTools.AppendMenuItem(MenuFlag.String, 1, 'Playlist manager \tCtrl+M');
-		plTools.AppendMenuItem(MenuFlag.String, 2, 'Playlist search \tCtrl+F');
+		plTools.AppendTo(cpm, MenuFlag.String, tl('Playlist tools'));
+		plTools.AppendMenuItem(MenuFlag.String, 1, tl('Playlist manager \tCtrl+M'));
+		plTools.AppendMenuItem(MenuFlag.String, 2, tl('Playlist search \tCtrl+F'));
 		plTools.AppendMenuSeparator();
-		plTools.AppendMenuItem(MenuFlag.String, 3, 'Create new playlist \tCtrl+N');
-		autoPl.AppendTo(plTools, MenuFlag.String, 'Create new auto playlist');
-		autoPl.AppendMenuItem(MenuFlag.String, 4, 'Custom auto playlist');
+		plTools.AppendMenuItem(MenuFlag.String, 3, tl('Create new playlist \tCtrl+N'));
+		autoPl.AppendTo(plTools, MenuFlag.String, tl('Create new auto playlist'));
+		autoPl.AppendMenuItem(MenuFlag.String, 4, tl('Custom auto playlist'));
 		autoPl.AppendMenuSeparator();
-		autoPl.AppendMenuItem(MenuFlag.String, 5, 'Tracks from the library');
+		autoPl.AppendMenuItem(MenuFlag.String, 5, tl('Tracks from the library'));
 		autoPl.AppendMenuSeparator();
-		autoPl.AppendMenuItem(MenuFlag.String, 6, 'Tracks most played');
-		autoPl.AppendMenuItem(MenuFlag.String, 7, 'Tracks never played');
-		autoPl.AppendMenuItem(MenuFlag.String, 8, 'Tracks played in the last week');
-		autoPl.AppendMenuItem(MenuFlag.String, 9, 'Tracks played in the last month');
-		autoPl.AppendMenuItem(MenuFlag.String, 10, 'Tracks played in the last year');
+		autoPl.AppendMenuItem(MenuFlag.String, 6, tl('Tracks most played'));
+		autoPl.AppendMenuItem(MenuFlag.String, 7, tl('Tracks never played'));
+		autoPl.AppendMenuItem(MenuFlag.String, 8, tl('Tracks played in the last week'));
+		autoPl.AppendMenuItem(MenuFlag.String, 9, tl('Tracks played in the last month'));
+		autoPl.AppendMenuItem(MenuFlag.String, 10, tl('Tracks played in the last year'));
 		autoPl.AppendMenuSeparator();
-		autoPl.AppendMenuItem(MenuFlag.String, 11, 'Tracks unrated');
-		autoPl.AppendMenuItem(MenuFlag.String, 12, 'Tracks rated 1 star');
-		autoPl.AppendMenuItem(MenuFlag.String, 13, 'Tracks rated 2 stars');
-		autoPl.AppendMenuItem(MenuFlag.String, 14, 'Tracks rated 3 stars');
-		autoPl.AppendMenuItem(MenuFlag.String, 15, 'Tracks rated 4 stars');
-		autoPl.AppendMenuItem(MenuFlag.String, 16, 'Tracks rated 5 stars');
+		autoPl.AppendMenuItem(MenuFlag.String, 11, tl('Tracks unrated'));
+		autoPl.AppendMenuItem(MenuFlag.String, 12, tl('Tracks rated 1 star'));
+		autoPl.AppendMenuItem(MenuFlag.String, 13, tl('Tracks rated 2 stars'));
+		autoPl.AppendMenuItem(MenuFlag.String, 14, tl('Tracks rated 3 stars'));
+		autoPl.AppendMenuItem(MenuFlag.String, 15, tl('Tracks rated 4 stars'));
+		autoPl.AppendMenuItem(MenuFlag.String, 16, tl('Tracks rated 5 stars'));
 		autoPl.AppendMenuSeparator();
-		autoPl.AppendMenuItem(MenuFlag.String, 17, 'Loved tracks');
+		autoPl.AppendMenuItem(MenuFlag.String, 17, tl('Loved tracks'));
 		plTools.AppendMenuSeparator();
-		plTools.AppendMenuItem(MenuFlag.String, 18, 'Save playlist \tCtrl+S');
-		plTools.AppendMenuItem(MenuFlag.String, 19, 'Load playlist');
-		plTools.AppendMenuItem(isAutoPl ? MenuFlag.Disabled : MenuFlag.String, 20, isLocked ? isAutoPl ? 'Unlock playlist (N/A for auto playlists)' : 'Unlock playlist' : 'Lock playlist');
+		plTools.AppendMenuItem(MenuFlag.String, 18, tl('Save playlist \tCtrl+S'));
+		plTools.AppendMenuItem(MenuFlag.String, 19, tl('Load playlist'));
+		plTools.AppendMenuItem(isAutoPl ? MenuFlag.Disabled : MenuFlag.String, 20, isLocked ? isAutoPl ? tl('Unlock playlist (N/A for auto playlists)') : tl('Unlock playlist') : tl('Lock playlist'));
 		cpm.AppendMenuSeparator();
 		for (let i = 0; i < playlistCount; i++) {
-			cpm.AppendMenuItem(MenuFlag.String, playlistId + i, `${plman.GetPlaylistName(i).replace(/&/g, '&&')} [${plman.PlaylistItemCount(i)}]${plman.IsAutoPlaylist(i) ? ' (Auto)' : ''}${i === plman.PlayingPlaylist ? ' (Now Playing)' : ''}`);
+			cpm.AppendMenuItem(MenuFlag.String, playlistId + i, `${plman.GetPlaylistName(i).replace(/&/g, '&&')} [${plman.PlaylistItemCount(i)}]${plman.IsAutoPlaylist(i) ? ` ${tl('(Auto)')}` : ''}${i === plman.PlayingPlaylist ? ` ${tl('(Now Playing)')}` : ''}`);
 		}
 
 		const id = cpm.TrackPopupMenu(x, y);
@@ -340,10 +341,10 @@ class TopMenuOptions {
 	 * @protected
 	 */
 	designOptions(menu) {
-		const designMenu = new Menu('Design');
+		const designMenu = new Menu(Menu.i18nKey('Design'));
 		const currentDesign = grm.ui.getDesignPresetState();
 
-		designMenu.addRadioItems(['Default', 'Clean', 'Harmonic', 'Minimal', 'Modern black', 'Modern white', 'Modern day/night'], currentDesign,
+		designMenu.addRadioItems(Menu.i18nKeys(['Default', 'Clean', 'Harmonic', 'Minimal', 'Modern black', 'Modern white', 'Modern day/night']), currentDesign,
 			['default', 'clean', 'harmonic', 'minimal', 'modern_black', 'modern_white', 'modern_day_night'], (design) => {
 
 			if (design === currentDesign) {
@@ -379,8 +380,8 @@ class TopMenuOptions {
 	 * @protected
 	 */
 	themeOptions(menu) {
-		const themeMenu = new Menu('Theme');
-		themeMenu.addRadioItems(['White', 'Black', 'Reborn', 'Random', 'Blue', 'Dark blue', 'Red', 'Cream', 'Neon blue', 'Neon green', 'Neon red', 'Neon gold'], grSet.theme,
+		const themeMenu = new Menu(Menu.i18nKey('Theme'));
+		themeMenu.addRadioItems(Menu.i18nKeys(['White', 'Black', 'Reborn', 'Random', 'Blue', 'Dark blue', 'Red', 'Cream', 'Neon blue', 'Neon green', 'Neon red', 'Neon gold']), grSet.theme,
 			['white', 'black', 'reborn', 'random', 'blue', 'darkblue', 'red', 'cream', 'nblue', 'ngreen', 'nred', 'ngold'], theme => {
 			this.applyThemeSetting('theme', theme);
 			grm.ui.resetTheme(grSet.theme === 'reborn');
@@ -392,7 +393,7 @@ class TopMenuOptions {
 		themeMenu.addSeparator();
 
 		// * CUSTOM THEME * //
-		const customThemeMenu = new Menu('Custom');
+		const customThemeMenu = new Menu(Menu.i18nKey('Custom'));
 		const customThemeName = [
 			grCfg.customTheme01.name || 'Theme 01',
 			grCfg.customTheme02.name || 'Theme 02',
@@ -406,7 +407,7 @@ class TopMenuOptions {
 			grCfg.customTheme10.name || 'Theme 10'
 		];
 
-		customThemeMenu.addRadioItems(customThemeName, grSet.theme, ['custom01', 'custom02', 'custom03', 'custom04', 'custom05', 'custom06', 'custom07', 'custom08', 'custom09', 'custom10'], (theme) => {
+		customThemeMenu.addRadioItems(customThemeName.map(Menu.rawLabel), grSet.theme, ['custom01', 'custom02', 'custom03', 'custom04', 'custom05', 'custom06', 'custom07', 'custom08', 'custom09', 'custom10'], (theme) => {
 			this.applyThemeSetting('theme', theme);
 			grm.ui.resetTheme();
 			grm.ui.initCustomTheme();
@@ -417,11 +418,11 @@ class TopMenuOptions {
 		});
 		customThemeMenu.addSeparator();
 
-		customThemeMenu.addItem(!grm.ui.displayCustomThemeMenu ? 'Edit custom theme' : 'Close custom theme menu', false, () => {
+		customThemeMenu.addItem(Menu.i18nKey(!grm.ui.displayCustomThemeMenu ? 'Edit custom theme' : 'Close custom theme menu'), false, () => {
 			grm.ui.initCustomThemeMenuState();
 		});
 
-		customThemeMenu.addItem('Rename custom theme', false, () => {
+		customThemeMenu.addItem(Menu.i18nKey('Rename custom theme'), false, () => {
 			if (!grSet.theme.startsWith('custom')) {
 				grm.msg.showPopupNotice('menu', 'renameCustomTheme');
 				return;
@@ -429,7 +430,7 @@ class TopMenuOptions {
 			grm.inputBox.renameCustomTheme();
 		});
 
-		customThemeMenu.createRadioSubMenu('Save current colors', customThemeName, '', ['custom01', 'custom02', 'custom03', 'custom04', 'custom05', 'custom06', 'custom07', 'custom08', 'custom09', 'custom10'], (theme) => {
+		customThemeMenu.createRadioSubMenu(Menu.i18nKey('Save current colors'), Menu.i18nKeys(customThemeName.map(Menu.rawLabel)), '', ['custom01', 'custom02', 'custom03', 'custom04', 'custom05', 'custom06', 'custom07', 'custom08', 'custom09', 'custom10'], (theme) => {
 			const msg = grm.msg.getMessage('menu', 'saveCurrentColors');
 			grm.msg.showPopup(false, false, msg, 'Yes', 'No', (confirmed) => {
 				if (confirmed) grm.colorPalette.setCurrentColorsToCustomTheme(theme);
@@ -445,12 +446,12 @@ class TopMenuOptions {
 	 * @protected
 	 */
 	styleOptions(menu) {
-		const styleMenu = new Menu('Style');
+		const styleMenu = new Menu(Menu.i18nKey('Style'));
 		grm.ui.themePresetIndicator = true;
 		grm.ui.themePresetMatchMode = true;
 
 		// * STYLES * //
-		styleMenu.addToggleItem('Default', grSet, 'styleDefault', () => {
+		styleMenu.addToggleItem(Menu.i18nKey('Default'), grSet, 'styleDefault', () => {
 			if (grSet.themeSandbox) {
 				grm.msg.showPopupNotice('menu', 'styleDefault');
 				grSet.styleDefault = false;
@@ -467,35 +468,35 @@ class TopMenuOptions {
 		});
 		styleMenu.addSeparator();
 		if (['reborn', 'random'].includes(grSet.theme) || grSet.theme.startsWith('custom')) {
-			styleMenu.addToggleItem('Night', grSet, 'styleNighttime', () => {
+			styleMenu.addToggleItem(Menu.i18nKey('Night'), grSet, 'styleNighttime', () => {
 				grm.ui.setStyle('styleNighttime', grSet.styleNighttime);
 				grm.ui.updateStyle();
 			});
 			styleMenu.addSeparator();
 		}
-		styleMenu.addToggleItem('Bevel', grSet, 'styleBevel', () => {
+		styleMenu.addToggleItem(Menu.i18nKey('Bevel'), grSet, 'styleBevel', () => {
 			grm.ui.setStyle('styleBevel', grSet.styleBevel);
 			grm.ui.updateStyle();
 		});
 		styleMenu.addSeparator();
 
 		// * STYLES - GROUP ONE * //
-		styleMenu.addToggleItem('Blend', grSet, 'styleBlend', () => {
+		styleMenu.addToggleItem(Menu.i18nKey('Blend'), grSet, 'styleBlend', () => {
 			grm.ui.setStyle('styleBlend', grSet.styleBlend);
 			grm.ui.updateStyle();
 		});
-		styleMenu.addToggleItem('Blend 2', grSet, 'styleBlend2', () => {
+		styleMenu.addToggleItem(Menu.i18nKey('Blend 2'), grSet, 'styleBlend2', () => {
 			grm.ui.setStyle('styleBlend2', grSet.styleBlend2);
 			grm.ui.updateStyle();
 		});
 		if (['reborn', 'random', 'blue', 'darkblue', 'red', 'custom01', 'custom02', 'custom03', 'custom04', 'custom05', 'custom06', 'custom07', 'custom08', 'custom09', 'custom10'].includes(grSet.theme)) {
-			styleMenu.addToggleItem('Gradient', grSet, 'styleGradient', () => {
+			styleMenu.addToggleItem(Menu.i18nKey('Gradient'), grSet, 'styleGradient', () => {
 				grm.ui.setStyle('styleGradient', grSet.styleGradient);
 				grm.ui.updateStyle();
 			}, grSet.styleRebornWhite);
 		}
 		if (['reborn', 'random', 'blue', 'darkblue', 'red', 'custom01', 'custom02', 'custom03', 'custom04', 'custom05', 'custom06', 'custom07', 'custom08', 'custom09', 'custom10'].includes(grSet.theme)) {
-			styleMenu.addToggleItem('Gradient 2', grSet, 'styleGradient2', () => {
+			styleMenu.addToggleItem(Menu.i18nKey('Gradient 2'), grSet, 'styleGradient2', () => {
 				grm.ui.setStyle('styleGradient2', grSet.styleGradient2);
 				grm.ui.updateStyle();
 			}, grSet.styleRebornWhite);
@@ -503,62 +504,62 @@ class TopMenuOptions {
 		styleMenu.addSeparator();
 
 		// * STYLES - GROUP TWO * //
-		styleMenu.addToggleItem('Alternative', grSet, 'styleAlternative', () => {
+		styleMenu.addToggleItem(Menu.i18nKey('Alternative'), grSet, 'styleAlternative', () => {
 			grm.ui.setStyle('styleAlternative', grSet.styleAlternative);
 			grm.ui.updateStyle();
 		});
-		styleMenu.addToggleItem('Alternative 2', grSet, 'styleAlternative2', () => {
+		styleMenu.addToggleItem(Menu.i18nKey('Alternative 2'), grSet, 'styleAlternative2', () => {
 			grm.ui.setStyle('styleAlternative2', grSet.styleAlternative2);
 			grm.ui.updateStyle();
 		});
 		if (grSet.theme === 'white') {
-			styleMenu.addToggleItem('Black and white', grSet, 'styleBlackAndWhite', () => {
+			styleMenu.addToggleItem(Menu.i18nKey('Black and white'), grSet, 'styleBlackAndWhite', () => {
 				grm.ui.setStyle('styleBlackAndWhite', grSet.styleBlackAndWhite);
 				grm.ui.updateStyle();
 			}, grSet.styleBlackAndWhiteReborn);
-			styleMenu.addToggleItem('Black and white 2', grSet, 'styleBlackAndWhite2', () => {
+			styleMenu.addToggleItem(Menu.i18nKey('Black and white 2'), grSet, 'styleBlackAndWhite2', () => {
 				grm.ui.setStyle('styleBlackAndWhite2', grSet.styleBlackAndWhite2);
 				grm.ui.updateStyle();
 			}, grSet.styleBlackAndWhiteReborn);
-			styleMenu.addToggleItem('Black and white reborn', grSet, 'styleBlackAndWhiteReborn', () => {
+			styleMenu.addToggleItem(Menu.i18nKey('Black and white reborn'), grSet, 'styleBlackAndWhiteReborn', () => {
 				grm.ui.setStyle('styleBlackAndWhiteReborn', grSet.styleBlackAndWhiteReborn);
 				grm.ui.updateStyle();
 			});
 		}
 		if (grSet.theme === 'black') {
-			styleMenu.addToggleItem('Black reborn', grSet, 'styleBlackReborn', () => {
+			styleMenu.addToggleItem(Menu.i18nKey('Black reborn'), grSet, 'styleBlackReborn', () => {
 				grm.ui.setStyle('styleBlackReborn', grSet.styleBlackReborn);
 				grm.ui.updateStyle();
 			});
 		}
 		if (grSet.theme === 'reborn') {
-			styleMenu.addToggleItem('Reborn white', grSet, 'styleRebornWhite', () => {
+			styleMenu.addToggleItem(Menu.i18nKey('Reborn white'), grSet, 'styleRebornWhite', () => {
 				grm.ui.setStyle('styleRebornWhite', grSet.styleRebornWhite);
 				grm.ui.updateStyle();
 			});
-			styleMenu.addToggleItem('Reborn black', grSet, 'styleRebornBlack', () => {
+			styleMenu.addToggleItem(Menu.i18nKey('Reborn black'), grSet, 'styleRebornBlack', () => {
 				grm.ui.setStyle('styleRebornBlack', grSet.styleRebornBlack);
 				grm.ui.updateStyle();
 			});
-			styleMenu.addToggleItem('Reborn fusion', grSet, 'styleRebornFusion', () => {
+			styleMenu.addToggleItem(Menu.i18nKey('Reborn fusion'), grSet, 'styleRebornFusion', () => {
 				grm.ui.setStyle('styleRebornFusion', grSet.styleRebornFusion);
 				grm.ui.updateStyle();
 			});
-			styleMenu.addToggleItem('Reborn fusion 2', grSet, 'styleRebornFusion2', () => {
+			styleMenu.addToggleItem(Menu.i18nKey('Reborn fusion 2'), grSet, 'styleRebornFusion2', () => {
 				grm.ui.setStyle('styleRebornFusion2', grSet.styleRebornFusion2);
 				grm.ui.updateStyle();
 			});
-			styleMenu.addToggleItem('Reborn fusion accent', grSet, 'styleRebornFusionAccent', () => {
+			styleMenu.addToggleItem(Menu.i18nKey('Reborn fusion accent'), grSet, 'styleRebornFusionAccent', () => {
 				grm.ui.setStyle('styleRebornFusionAccent', grSet.styleRebornFusionAccent);
 				grm.ui.updateStyle();
 			});
 		}
 		if (grSet.theme === 'random') {
-			styleMenu.addToggleItem('Random pastel', grSet, 'styleRandomPastel', () => {
+			styleMenu.addToggleItem(Menu.i18nKey('Random pastel'), grSet, 'styleRandomPastel', () => {
 				grm.ui.setStyle('styleRandomPastel', grSet.styleRandomPastel);
 				grm.ui.updateStyle();
 			});
-			styleMenu.addToggleItem('Random dark', grSet, 'styleRandomDark', () => {
+			styleMenu.addToggleItem(Menu.i18nKey('Random dark'), grSet, 'styleRandomDark', () => {
 				grm.ui.setStyle('styleRandomDark', grSet.styleRandomDark);
 				grm.ui.updateStyle();
 			});
@@ -567,8 +568,8 @@ class TopMenuOptions {
 
 		// * STYLES - RANDOM AUTO COLOR * //
 		if (grSet.theme === 'random') {
-			const styleAutoColorMenu = new Menu('Auto color');
-			styleAutoColorMenu.addRadioItems(['Off', '5 sec', '10 sec', '15 sec', '30 sec', '45 sec', '1 min', '2 min', '3 min', '4 min', '5 min', 'New track'], grSet.styleRandomAutoColor,
+			const styleAutoColorMenu = new Menu(Menu.i18nKey('Auto color'));
+			styleAutoColorMenu.addRadioItems(Menu.i18nKeys(['Off', '5 sec', '10 sec', '15 sec', '30 sec', '45 sec', '1 min', '2 min', '3 min', '4 min', '5 min', 'New track']), grSet.styleRandomAutoColor,
 				['off', 5000, 10000, 15000, 30000, 45000, 60000, 120000, 180000, 240000, 300000, 'track'], (timer) => {
 				grm.ui.setStyle('styleRandomAutoColor', timer);
 				grm.colorManager.getRandomThemeAutoColor();
@@ -578,15 +579,15 @@ class TopMenuOptions {
 		}
 
 		// * STYLES - BUTTONS * //
-		const styleButtonsMenu = new Menu('Buttons');
-		const styleTopButtonsMenu = new Menu('Top menu');
-		styleTopButtonsMenu.addRadioItems(['Default', 'Filled', 'Bevel', 'Inner', 'Emboss', 'Minimal'], grSet.styleTopMenuButtons, ['default', 'filled', 'bevel', 'inner', 'emboss', 'minimal'], (style) => {
+		const styleButtonsMenu = new Menu(Menu.i18nKey('Buttons'));
+		const styleTopButtonsMenu = new Menu(Menu.i18nKey('Top menu'));
+		styleTopButtonsMenu.addRadioItems(Menu.i18nKeys(['Default', 'Filled', 'Bevel', 'Inner', 'Emboss', 'Minimal']), grSet.styleTopMenuButtons, ['default', 'filled', 'bevel', 'inner', 'emboss', 'minimal'], (style) => {
 			grm.ui.setStyle('styleTopMenuButtons', style);
 			grm.ui.updateStyle();
 		});
 		styleTopButtonsMenu.appendTo(styleButtonsMenu);
-		const styleTransportButtonsMenu = new Menu('Transport');
-		styleTransportButtonsMenu.addRadioItems(['Default', 'Bevel', 'Inner', 'Emboss', 'Minimal'], grSet.styleTransportButtons, ['default', 'bevel', 'inner', 'emboss', 'minimal'], (style) => {
+		const styleTransportButtonsMenu = new Menu(Menu.i18nKey('Transport'));
+		styleTransportButtonsMenu.addRadioItems(Menu.i18nKeys(['Default', 'Bevel', 'Inner', 'Emboss', 'Minimal']), grSet.styleTransportButtons, ['default', 'bevel', 'inner', 'emboss', 'minimal'], (style) => {
 			grm.ui.setStyle('styleTransportButtons', style);
 			grm.ui.updateStyle();
 		});
@@ -594,32 +595,32 @@ class TopMenuOptions {
 		styleButtonsMenu.appendTo(styleMenu);
 
 		// * STYLES - PROGRESS BAR * //
-		const styleProgressBarMenu = new Menu('Progress bar');
-		styleProgressBarMenu.createRadioSubMenu('Design', ['Default', 'Rounded', 'Lines', 'Blocks', 'Dots', 'Thin'], grSet.styleProgressBarDesign, ['default', 'rounded', 'lines', 'blocks', 'dots', 'thin'], (design) => {
+		const styleProgressBarMenu = new Menu(Menu.i18nKey('Progress bar'));
+		styleProgressBarMenu.createRadioSubMenu(Menu.i18nKey('Design'), Menu.i18nKeys(['Default', 'Rounded', 'Lines', 'Blocks', 'Dots', 'Thin']), grSet.styleProgressBarDesign, ['default', 'rounded', 'lines', 'blocks', 'dots', 'thin'], (design) => {
 			grm.ui.setStyle('styleProgressBarDesign', design);
 			grm.ui.updateStyle();
 		});
-		styleProgressBarMenu.createRadioSubMenu('Background', ['Default', 'Bevel', 'Inner'], grSet.styleProgressBar, ['default', 'bevel', 'inner'], (style) => {
+		styleProgressBarMenu.createRadioSubMenu(Menu.i18nKey('Background'), Menu.i18nKeys(['Default', 'Bevel', 'Inner']), grSet.styleProgressBar, ['default', 'bevel', 'inner'], (style) => {
 			grm.ui.setStyle('styleProgressBar', style);
 			grm.ui.updateStyle();
 		});
-		styleProgressBarMenu.createRadioSubMenu('Progress fill', ['Default', 'Bevel', 'Inner', 'Blend'], grSet.styleProgressBarFill, ['default', 'bevel', 'inner', 'blend'], (style) => {
+		styleProgressBarMenu.createRadioSubMenu(Menu.i18nKey('Progress fill'), Menu.i18nKeys(['Default', 'Bevel', 'Inner', 'Blend']), grSet.styleProgressBarFill, ['default', 'bevel', 'inner', 'blend'], (style) => {
 			grm.ui.setStyle('styleProgressBarFill', style);
 			grm.ui.updateStyle();
 		});
 		styleProgressBarMenu.appendTo(styleMenu);
 
 		// * STYLES - VOLUME BAR * //
-		const styleVolumeBarMenu = new Menu('Volume bar');
-		styleVolumeBarMenu.createRadioSubMenu('Design', ['Default', 'Rounded'], grSet.styleVolumeBarDesign, ['default', 'rounded'], (design) => {
+		const styleVolumeBarMenu = new Menu(Menu.i18nKey('Volume bar'));
+		styleVolumeBarMenu.createRadioSubMenu(Menu.i18nKey('Design'), Menu.i18nKeys(['Default', 'Rounded']), grSet.styleVolumeBarDesign, ['default', 'rounded'], (design) => {
 			grm.ui.setStyle('styleVolumeBarDesign', design);
 			grm.ui.updateStyle();
 		});
-		styleVolumeBarMenu.createRadioSubMenu('Background', ['Default', 'Bevel', 'Inner'], grSet.styleVolumeBar, ['default', 'bevel', 'inner'], (style) => {
+		styleVolumeBarMenu.createRadioSubMenu(Menu.i18nKey('Background'), Menu.i18nKeys(['Default', 'Bevel', 'Inner']), grSet.styleVolumeBar, ['default', 'bevel', 'inner'], (style) => {
 			grm.ui.setStyle('styleVolumeBar', style);
 			grm.ui.updateStyle();
 		});
-		styleVolumeBarMenu.createRadioSubMenu('Volume fill', ['Default', 'Bevel', 'Inner'], grSet.styleVolumeBarFill, ['default', 'bevel', 'inner'], (style) => {
+		styleVolumeBarMenu.createRadioSubMenu(Menu.i18nKey('Volume fill'), Menu.i18nKeys(['Default', 'Bevel', 'Inner']), grSet.styleVolumeBarFill, ['default', 'bevel', 'inner'], (style) => {
 			grm.ui.setStyle('styleVolumeBarFill', style);
 			grm.ui.updateStyle();
 		});
@@ -634,11 +635,11 @@ class TopMenuOptions {
 	 * @protected
 	 */
 	presetOptions(menu) {
-		const themePresetsMenu = new Menu('Preset');
-		const themePresetSelectModeMenu = new Menu('Select mode');
+		const themePresetsMenu = new Menu(Menu.i18nKey('Preset'));
+		const themePresetSelectModeMenu = new Menu(Menu.i18nKey('Select mode'));
 
 		const presetSelectMode = () => {
-			themePresetSelectModeMenu.addRadioItems(['Default', 'Harmonic', 'Theme'], grSet.presetSelectMode, ['default', 'harmonic', 'theme'], (mode) => {
+			themePresetSelectModeMenu.addRadioItems(Menu.i18nKeys(['Default', 'Harmonic', 'Theme']), grSet.presetSelectMode, ['default', 'harmonic', 'theme'], (mode) => {
 				grSet.presetSelectMode = mode;
 				if (mode === 'default') {
 					const msg = grm.msg.getMessage('menu', 'presetSelectModeDefault');
@@ -690,13 +691,13 @@ class TopMenuOptions {
 		if (grSet.presetSelectMode === 'harmonic') {
 			presetSelectMode();
 			themePresetSelectModeMenu.appendTo(themePresetsMenu);
-			const themePresetSelectMenu = new Menu('Select presets');
-			themePresetSelectMenu.addToggleItem('Neon blue', grSet, 'presetSelectNblue');
-			themePresetSelectMenu.addToggleItem('Neon green', grSet, 'presetSelectNgreen');
-			themePresetSelectMenu.addToggleItem('Neon red', grSet, 'presetSelectNred');
-			themePresetSelectMenu.addToggleItem('Neon gold', grSet, 'presetSelectNgold');
+			const themePresetSelectMenu = new Menu(Menu.i18nKey('Select presets'));
+			themePresetSelectMenu.addToggleItem(Menu.i18nKey('Neon blue'), grSet, 'presetSelectNblue');
+			themePresetSelectMenu.addToggleItem(Menu.i18nKey('Neon green'), grSet, 'presetSelectNgreen');
+			themePresetSelectMenu.addToggleItem(Menu.i18nKey('Neon red'), grSet, 'presetSelectNred');
+			themePresetSelectMenu.addToggleItem(Menu.i18nKey('Neon gold'), grSet, 'presetSelectNgold');
 			themePresetSelectMenu.appendTo(themePresetsMenu);
-			themePresetsMenu.addToggleItem('Indicator', grSet, 'presetIndicator');
+			themePresetsMenu.addToggleItem(Menu.i18nKey('Indicator'), grSet, 'presetIndicator');
 			themePresetsMenu.appendTo(menu);
 			return;
 		}
@@ -710,57 +711,57 @@ class TopMenuOptions {
 		};
 
 		// * WHITE THEME PRESETS * //
-		const themePresetsWhiteMenu = new Menu('White');
-		themePresetsWhiteMenu.addRadioItems(['Beveled', 'Black and white', 'Black and white blended', 'Black and white 2', 'Black and white 2 blended', 'Black and white reborn', 'Black and white reborn blended', 'Minimalized'], grSet.preset,
+		const themePresetsWhiteMenu = new Menu(Menu.i18nKey('White'));
+		themePresetsWhiteMenu.addRadioItems(Menu.i18nKeys(['Beveled', 'Black and white', 'Black and white blended', 'Black and white 2', 'Black and white 2 blended', 'Black and white reborn', 'Black and white reborn blended', 'Minimalized']), grSet.preset,
 			['whiteP01', 'whiteP02', 'whiteP03', 'whiteP04', 'whiteP05', 'whiteP06', 'whiteP07', 'whiteP08'], (preset) => {
 			applyThemePreset(preset);
 		});
 		themePresetsWhiteMenu.appendTo(themePresetsMenu);
 
 		// * BLACK THEME PRESETS * //
-		const themePresetsBlackMenu = new Menu('Black');
-		themePresetsBlackMenu.addRadioItems(['Beveled', 'Blended', 'Blended alternative', 'Blended alternative 2', 'Black reborn', 'Black reborn blended', 'Dark gray', 'Dark gray blended', 'Dark gray 2 blended', 'Minimalized'], grSet.preset,
+		const themePresetsBlackMenu = new Menu(Menu.i18nKey('Black'));
+		themePresetsBlackMenu.addRadioItems(Menu.i18nKeys(['Beveled', 'Blended', 'Blended alternative', 'Blended alternative 2', 'Black reborn', 'Black reborn blended', 'Dark gray', 'Dark gray blended', 'Dark gray 2 blended', 'Minimalized']), grSet.preset,
 			['blackP01', 'blackP02', 'blackP03', 'blackP04', 'blackP05', 'blackP06', 'blackP07', 'blackP08', 'blackP09', 'blackP10'], (preset) => {
 			applyThemePreset(preset);
 		});
 		themePresetsBlackMenu.appendTo(themePresetsMenu);
 
 		// * REBORN THEME PRESETS * //
-		const themePresetsRebornMenu = new Menu('Reborn');
-		themePresetsRebornMenu.addRadioItems(['Beveled', 'Blended', 'Blended 2', 'Gradiented', 'Gradiented 2', 'Minimalized', 'Minimalized blended'], grSet.preset,
+		const themePresetsRebornMenu = new Menu(Menu.i18nKey('Reborn'));
+		themePresetsRebornMenu.addRadioItems(Menu.i18nKeys(['Beveled', 'Blended', 'Blended 2', 'Gradiented', 'Gradiented 2', 'Minimalized', 'Minimalized blended']), grSet.preset,
 			['rebornP01', 'rebornP02', 'rebornP03', 'rebornP04', 'rebornP05', 'rebornP06', 'rebornP07'], (preset) => {
 			applyThemePreset(preset);
 		});
 		themePresetsRebornMenu.addSeparator();
-		themePresetsRebornMenu.addRadioItems(['Reborn white beveled', 'Reborn white blended', 'Reborn white blended 2'], grSet.preset,
+		themePresetsRebornMenu.addRadioItems(Menu.i18nKeys(['Reborn white beveled', 'Reborn white blended', 'Reborn white blended 2']), grSet.preset,
 			['rebornP08', 'rebornP09', 'rebornP10'], (preset) => {
 			applyThemePreset(preset);
 		});
 		themePresetsRebornMenu.addSeparator();
-		themePresetsRebornMenu.addRadioItems(['Reborn black beveled', 'Reborn black blended', 'Reborn black blended 2', 'Reborn black gradiented', 'Reborn black gradiented 2'], grSet.preset,
+		themePresetsRebornMenu.addRadioItems(Menu.i18nKeys(['Reborn black beveled', 'Reborn black blended', 'Reborn black blended 2', 'Reborn black gradiented', 'Reborn black gradiented 2']), grSet.preset,
 			['rebornP11', 'rebornP12', 'rebornP13', 'rebornP14', 'rebornP15'], (preset) => {
 			applyThemePreset(preset);
 		});
 		themePresetsRebornMenu.addSeparator();
-		themePresetsRebornMenu.addRadioItems(['Reborn fusion beveled', 'Reborn fusion blended', 'Reborn fusion blended 2', 'Reborn fusion gradiented', 'Reborn fusion gradiented 2'], grSet.preset,
+		themePresetsRebornMenu.addRadioItems(Menu.i18nKeys(['Reborn fusion beveled', 'Reborn fusion blended', 'Reborn fusion blended 2', 'Reborn fusion gradiented', 'Reborn fusion gradiented 2']), grSet.preset,
 			['rebornP16', 'rebornP17', 'rebornP18', 'rebornP19', 'rebornP20'], (preset) => {
 			applyThemePreset(preset);
 		});
 		themePresetsRebornMenu.addSeparator();
-		themePresetsRebornMenu.addRadioItems(['Reborn fusion 2 beveled', 'Reborn fusion 2 blended', 'Reborn fusion 2 blended 2', 'Reborn fusion 2 gradiented', 'Reborn fusion 2 gradiented 2'], grSet.preset,
+		themePresetsRebornMenu.addRadioItems(Menu.i18nKeys(['Reborn fusion 2 beveled', 'Reborn fusion 2 blended', 'Reborn fusion 2 blended 2', 'Reborn fusion 2 gradiented', 'Reborn fusion 2 gradiented 2']), grSet.preset,
 			['rebornP21', 'rebornP22', 'rebornP23', 'rebornP24', 'rebornP25'], (preset) => {
 			applyThemePreset(preset);
 		});
 		themePresetsRebornMenu.addSeparator();
-		themePresetsRebornMenu.addRadioItems(['Reborn fusion accent beveled', 'Reborn fusion accent blended', 'Reborn fusion accent blended 2', 'Reborn fusion accent gradiented', 'Reborn fusion accent gradiented 2'], grSet.preset,
+		themePresetsRebornMenu.addRadioItems(Menu.i18nKeys(['Reborn fusion accent beveled', 'Reborn fusion accent blended', 'Reborn fusion accent blended 2', 'Reborn fusion accent gradiented', 'Reborn fusion accent gradiented 2']), grSet.preset,
 			['rebornP26', 'rebornP27', 'rebornP28', 'rebornP29', 'rebornP30'], (preset) => {
 			applyThemePreset(preset);
 		});
 		themePresetsRebornMenu.appendTo(themePresetsMenu);
 
 		// * RANDOM THEME PRESETS * //
-		const themePresetsRandomMenu = new Menu('Random');
-		themePresetsRandomMenu.addRadioItems(['Beveled blended alternative', 'Beveled blended pastel', 'Beveled blended dark', 'Beveled blended auto dark', 'Beveled auto dark', 'Beveled dark', 'Gradiented', 'Gradiented 2', 'Minimalized', 'Minimalized blended'], grSet.preset,
+		const themePresetsRandomMenu = new Menu(Menu.i18nKey('Random'));
+		themePresetsRandomMenu.addRadioItems(Menu.i18nKeys(['Beveled blended alternative', 'Beveled blended pastel', 'Beveled blended dark', 'Beveled blended auto dark', 'Beveled auto dark', 'Beveled dark', 'Gradiented', 'Gradiented 2', 'Minimalized', 'Minimalized blended']), grSet.preset,
 			['randomP01', 'randomP02', 'randomP03', 'randomP04', 'randomP05', 'randomP06', 'randomP07', 'randomP08', 'randomP09', 'randomP10'], (preset) => {
 			applyThemePreset(preset);
 		});
@@ -768,32 +769,32 @@ class TopMenuOptions {
 		themePresetsMenu.addSeparator();
 
 		// * BLUE THEME PRESETS * //
-		const themePresetsBlueMenu = new Menu('Blue');
-		themePresetsBlueMenu.addRadioItems(['Beveled', 'Beveled 2', 'Gradiented', 'Gradiented 2', 'Minimalized'], grSet.preset,
+		const themePresetsBlueMenu = new Menu(Menu.i18nKey('Blue'));
+		themePresetsBlueMenu.addRadioItems(Menu.i18nKeys(['Beveled', 'Beveled 2', 'Gradiented', 'Gradiented 2', 'Minimalized']), grSet.preset,
 			['blueP01', 'blueP02', 'blueP03', 'blueP04', 'blueP05'], (preset) => {
 			applyThemePreset(preset);
 		});
 		themePresetsBlueMenu.appendTo(themePresetsMenu);
 
 		// * DARK BLUE THEME PRESETS * //
-		const themePresetsDarkblueMenu = new Menu('Dark blue');
-		themePresetsDarkblueMenu.addRadioItems(['Beveled', 'Beveled 2', 'Gradiented', 'Gradiented 2', 'Minimalized'], grSet.preset,
+		const themePresetsDarkblueMenu = new Menu(Menu.i18nKey('Dark blue'));
+		themePresetsDarkblueMenu.addRadioItems(Menu.i18nKeys(['Beveled', 'Beveled 2', 'Gradiented', 'Gradiented 2', 'Minimalized']), grSet.preset,
 			['darkblueP01', 'darkblueP02', 'darkblueP03', 'darkblueP04', 'darkblueP05'], (preset) => {
 			applyThemePreset(preset);
 		});
 		themePresetsDarkblueMenu.appendTo(themePresetsMenu);
 
 		// * RED THEME PRESETS * //
-		const themePresetsRedMenu = new Menu('Red');
-		themePresetsRedMenu.addRadioItems(['Beveled', 'Beveled 2', 'Gradiented', 'Gradiented 2', 'Minimalized'], grSet.preset,
+		const themePresetsRedMenu = new Menu(Menu.i18nKey('Red'));
+		themePresetsRedMenu.addRadioItems(Menu.i18nKeys(['Beveled', 'Beveled 2', 'Gradiented', 'Gradiented 2', 'Minimalized']), grSet.preset,
 			['redP01', 'redP02', 'redP03', 'redP04', 'redP05'], (preset) => {
 			applyThemePreset(preset);
 		});
 		themePresetsRedMenu.appendTo(themePresetsMenu);
 
 		// * CREAM THEME PRESETS * //
-		const themePresetsCreamMenu = new Menu('Cream');
-		themePresetsCreamMenu.addRadioItems(['Beveled', 'Beveled 2', 'Alternative', 'Alternative 2', 'Minimalized'], grSet.preset,
+		const themePresetsCreamMenu = new Menu(Menu.i18nKey('Cream'));
+		themePresetsCreamMenu.addRadioItems(Menu.i18nKeys(['Beveled', 'Beveled 2', 'Alternative', 'Alternative 2', 'Minimalized']), grSet.preset,
 			['creamP01', 'creamP02', 'creamP03', 'creamP04', 'creamP05'], (preset) => {
 			applyThemePreset(preset);
 		});
@@ -801,32 +802,32 @@ class TopMenuOptions {
 		themePresetsMenu.addSeparator();
 
 		// * NEON BLUE THEME PRESETS * //
-		const themePresetsNblueMenu = new Menu('Neon blue');
-		themePresetsNblueMenu.addRadioItems(['Beveled', 'Beveled 2', 'Blended', 'Blended 2', 'Alternative', 'Alternative 2', 'Dark gray', 'Dark gray blended', 'Dark gray 2 blended', 'Minimalized'], grSet.preset,
+		const themePresetsNblueMenu = new Menu(Menu.i18nKey('Neon blue'));
+		themePresetsNblueMenu.addRadioItems(Menu.i18nKeys(['Beveled', 'Beveled 2', 'Blended', 'Blended 2', 'Alternative', 'Alternative 2', 'Dark gray', 'Dark gray blended', 'Dark gray 2 blended', 'Minimalized']), grSet.preset,
 			['nblueP01', 'nblueP02', 'nblueP03', 'nblueP04', 'nblueP05', 'nblueP06', 'nblueP07', 'nblueP08', 'nblueP09', 'nblueP10'], (preset) => {
 			applyThemePreset(preset);
 		});
 		themePresetsNblueMenu.appendTo(themePresetsMenu);
 
 		// * NEON GREEN THEME PRESETS * //
-		const themePresetsNgreenMenu = new Menu('Neon green');
-		themePresetsNgreenMenu.addRadioItems(['Beveled', 'Beveled 2', 'Blended', 'Blended 2', 'Alternative', 'Alternative 2', 'Dark gray', 'Dark gray blended', 'Dark gray 2 blended', 'Minimalized'], grSet.preset,
+		const themePresetsNgreenMenu = new Menu(Menu.i18nKey('Neon green'));
+		themePresetsNgreenMenu.addRadioItems(Menu.i18nKeys(['Beveled', 'Beveled 2', 'Blended', 'Blended 2', 'Alternative', 'Alternative 2', 'Dark gray', 'Dark gray blended', 'Dark gray 2 blended', 'Minimalized']), grSet.preset,
 			['ngreenP01', 'ngreenP02', 'ngreenP03', 'ngreenP04', 'ngreenP05', 'ngreenP06', 'ngreenP07', 'ngreenP08', 'ngreenP09', 'ngreenP10'], (preset) => {
 			applyThemePreset(preset);
 		});
 		themePresetsNgreenMenu.appendTo(themePresetsMenu);
 
 		// * NEON RED THEME PRESETS * //
-		const themePresetsNredMenu = new Menu('Neon red');
-		themePresetsNredMenu.addRadioItems(['Beveled', 'Beveled 2', 'Blended', 'Blended 2', 'Alternative', 'Alternative 2', 'Dark gray', 'Dark gray blended', 'Dark gray 2 blended', 'Minimalized'], grSet.preset,
+		const themePresetsNredMenu = new Menu(Menu.i18nKey('Neon red'));
+		themePresetsNredMenu.addRadioItems(Menu.i18nKeys(['Beveled', 'Beveled 2', 'Blended', 'Blended 2', 'Alternative', 'Alternative 2', 'Dark gray', 'Dark gray blended', 'Dark gray 2 blended', 'Minimalized']), grSet.preset,
 			['nredP01', 'nredP02', 'nredP03', 'nredP04', 'nredP05', 'nredP06', 'nredP07', 'nredP08', 'nredP09', 'nredP10'], (preset) => {
 			applyThemePreset(preset);
 		});
 		themePresetsNredMenu.appendTo(themePresetsMenu);
 
 		// * NEON GOLD THEME PRESETS * //
-		const themePresetsNgoldMenu = new Menu('Neon gold');
-		themePresetsNgoldMenu.addRadioItems(['Beveled', 'Beveled 2', 'Blended', 'Blended 2', 'Alternative', 'Alternative 2', 'Dark gray', 'Dark gray blended', 'Dark gray 2 blended', 'Minimalized'], grSet.preset,
+		const themePresetsNgoldMenu = new Menu(Menu.i18nKey('Neon gold'));
+		themePresetsNgoldMenu.addRadioItems(Menu.i18nKeys(['Beveled', 'Beveled 2', 'Blended', 'Blended 2', 'Alternative', 'Alternative 2', 'Dark gray', 'Dark gray blended', 'Dark gray 2 blended', 'Minimalized']), grSet.preset,
 			['ngoldP01', 'ngoldP02', 'ngoldP03', 'ngoldP04', 'ngoldP05', 'ngoldP06', 'ngoldP07', 'ngoldP08', 'ngoldP09', 'ngoldP10'], (preset) => {
 			applyThemePreset(preset);
 		});
@@ -834,8 +835,8 @@ class TopMenuOptions {
 		themePresetsMenu.addSeparator();
 
 		// * CUSTOM THEME PRESETS * //
-		const themePresetsCustomMenu = new Menu('Custom');
-		themePresetsCustomMenu.addRadioItems(['Beveled', 'Beveled 2', 'Blended', 'Blended 2', 'Gradiented', 'Gradiented 2', 'Alternative', 'Alternative 2', 'Minimalized', 'Minimalized blended'], grSet.preset,
+		const themePresetsCustomMenu = new Menu(Menu.i18nKey('Custom'));
+		themePresetsCustomMenu.addRadioItems(Menu.i18nKeys(['Beveled', 'Beveled 2', 'Blended', 'Blended 2', 'Gradiented', 'Gradiented 2', 'Alternative', 'Alternative 2', 'Minimalized', 'Minimalized blended']), grSet.preset,
 			['customP01', 'customP02', 'customP03', 'customP04', 'customP05', 'customP06', 'customP07', 'customP08', 'customP09', 'customP10'], (preset) => {
 			applyThemePreset(preset);
 		});
@@ -843,8 +844,8 @@ class TopMenuOptions {
 		themePresetsMenu.addSeparator();
 
 		// * CUSTOM USER THEME PRESET * //
-		const themePresetUserMenu = new Menu('User preset');
-		themePresetUserMenu.addRadioItems(['User settings'], grSet.preset, ['user'], (preset) => {
+		const themePresetUserMenu = new Menu(Menu.i18nKey('User preset'));
+		themePresetUserMenu.addRadioItems(Menu.i18nKeys(['User settings']), grSet.preset, ['user'], (preset) => {
 			applyThemePreset(preset);
 			grm.ui.validateStyle(true);
 		});
@@ -856,35 +857,35 @@ class TopMenuOptions {
 		themePresetSelectModeMenu.appendTo(themePresetsMenu);
 
 		// * THEME PRESET SELECTION * //
-		const themePresetSelectMenu = new Menu('Select presets');
-		themePresetSelectMenu.addItem('Activate all', false, () => {
+		const themePresetSelectMenu = new Menu(Menu.i18nKey('Select presets'));
+		themePresetSelectMenu.addItem(Menu.i18nKey('Activate all'), false, () => {
 			grm.ui.setThemePresetSelection(true);
 		});
 		themePresetSelectMenu.addSeparator();
-		themePresetSelectMenu.addItem('Deactivate all', false, () => {
+		themePresetSelectMenu.addItem(Menu.i18nKey('Deactivate all'), false, () => {
 			grm.ui.setThemePresetSelection(false);
 		});
 		themePresetSelectMenu.addSeparator();
-		themePresetSelectMenu.addToggleItem('White',  grSet, 'presetSelectWhite');
-		themePresetSelectMenu.addToggleItem('Black',  grSet, 'presetSelectBlack');
-		themePresetSelectMenu.addToggleItem('Reborn', grSet, 'presetSelectReborn');
-		themePresetSelectMenu.addToggleItem('Random', grSet, 'presetSelectRandom');
+		themePresetSelectMenu.addToggleItem(Menu.i18nKey('White'),  grSet, 'presetSelectWhite');
+		themePresetSelectMenu.addToggleItem(Menu.i18nKey('Black'),  grSet, 'presetSelectBlack');
+		themePresetSelectMenu.addToggleItem(Menu.i18nKey('Reborn'), grSet, 'presetSelectReborn');
+		themePresetSelectMenu.addToggleItem(Menu.i18nKey('Random'), grSet, 'presetSelectRandom');
 		themePresetSelectMenu.addSeparator();
-		themePresetSelectMenu.addToggleItem('Blue', grSet, 'presetSelectBlue');
-		themePresetSelectMenu.addToggleItem('Dark blue', grSet, 'presetSelectDarkblue');
-		themePresetSelectMenu.addToggleItem('Red', grSet, 'presetSelectRed');
-		themePresetSelectMenu.addToggleItem('Cream', grSet, 'presetSelectCream');
+		themePresetSelectMenu.addToggleItem(Menu.i18nKey('Blue'), grSet, 'presetSelectBlue');
+		themePresetSelectMenu.addToggleItem(Menu.i18nKey('Dark blue'), grSet, 'presetSelectDarkblue');
+		themePresetSelectMenu.addToggleItem(Menu.i18nKey('Red'), grSet, 'presetSelectRed');
+		themePresetSelectMenu.addToggleItem(Menu.i18nKey('Cream'), grSet, 'presetSelectCream');
 		themePresetSelectMenu.addSeparator();
-		themePresetSelectMenu.addToggleItem('Neon blue', grSet, 'presetSelectNblue');
-		themePresetSelectMenu.addToggleItem('Neon green', grSet, 'presetSelectNgreen');
-		themePresetSelectMenu.addToggleItem('Neon red', grSet, 'presetSelectNred');
-		themePresetSelectMenu.addToggleItem('Neon gold', grSet, 'presetSelectNgold');
+		themePresetSelectMenu.addToggleItem(Menu.i18nKey('Neon blue'), grSet, 'presetSelectNblue');
+		themePresetSelectMenu.addToggleItem(Menu.i18nKey('Neon green'), grSet, 'presetSelectNgreen');
+		themePresetSelectMenu.addToggleItem(Menu.i18nKey('Neon red'), grSet, 'presetSelectNred');
+		themePresetSelectMenu.addToggleItem(Menu.i18nKey('Neon gold'), grSet, 'presetSelectNgold');
 		themePresetSelectMenu.addSeparator();
-		themePresetSelectMenu.addToggleItem('Custom', grSet, 'presetSelectCustom');
+		themePresetSelectMenu.addToggleItem(Menu.i18nKey('Custom'), grSet, 'presetSelectCustom');
 		themePresetSelectMenu.appendTo(themePresetsMenu, grSet.presetSelectMode === 'theme');
 
-		const themePresetAutoRandomModeMenu = new Menu('Auto random');
-		themePresetAutoRandomModeMenu.addRadioItems(['Off', '5 sec', '10 sec', '15 sec', '30 sec', '1 min', '5 min', '10 min', '15 min', '30 min', '60 min', 'New track', 'New album', 'Double-click'],
+		const themePresetAutoRandomModeMenu = new Menu(Menu.i18nKey('Auto random'));
+		themePresetAutoRandomModeMenu.addRadioItems(Menu.i18nKeys(['Off', '5 sec', '10 sec', '15 sec', '30 sec', '1 min', '5 min', '10 min', '15 min', '30 min', '60 min', 'New track', 'New album', 'Double-click']),
 			grSet.presetAutoRandomMode, ['off', 5000, 10000, 15000, 30000, 60000, 300000, 600000, 900000, 1800000, 3600000, 'track', 'album', 'dblclick'], (timer) => {
 			grSet.presetAutoRandomMode = timer;
 			if (!['off', 'track', 'album', 'dblclick'].includes(timer)) {
@@ -895,8 +896,8 @@ class TopMenuOptions {
 		}, grSet.presetSelectMode === 'harmonic');
 		themePresetAutoRandomModeMenu.appendTo(themePresetsMenu);
 		themePresetsMenu.addSeparator();
-		themePresetsMenu.addToggleItem('Indicator', grSet, 'presetIndicator');
-		themePresetsMenu.addItem('Info', false, () => { grm.preset.initThemePresetState(true); });
+		themePresetsMenu.addToggleItem(Menu.i18nKey('Indicator'), grSet, 'presetIndicator');
+		themePresetsMenu.addItem(Menu.i18nKey('Info'), false, () => { grm.preset.initThemePresetState(true); });
 
 		themePresetsMenu.appendTo(menu);
 	}
@@ -907,23 +908,23 @@ class TopMenuOptions {
 	 * @protected
 	 */
 	displayOptions(menu) {
-		const displayMenu = new Menu('Display');
+		const displayMenu = new Menu(Menu.i18nKey('Display'));
 
-		displayMenu.addItem('Auto-detect', false, () => { grm.display.autoDetectRes(); });
+		displayMenu.addItem(Menu.i18nKey('Auto-detect'), false, () => { grm.display.autoDetectRes(); });
 		displayMenu.addSeparator();
-		displayMenu.addRadioItems(['4K', 'QHD', 'HD'], grSet.displayRes, ['4K', 'QHD', 'HD'], (res) => {
+		displayMenu.addRadioItems(Menu.i18nKeys(['4K', 'QHD', 'HD']), grSet.displayRes, ['4K', 'QHD', 'HD'], (res) => {
 			grSet.displayRes = res;
 			grm.display.updatePlayerSize('small', true);
 		});
 		displayMenu.addSeparator();
-		displayMenu.createRadioSubMenu('Scaling', ['  50%', '  60%', '  70%', '  80%', '  90%', '100%', '110%', '120%', '130%', '140%', '150%'],
+		displayMenu.createRadioSubMenu(Menu.i18nKey('Scaling'), Menu.i18nKeys(['  50%', '  60%', '  70%', '  80%', '  90%', '100%', '110%', '120%', '130%', '140%', '150%']),
 			grSet.displayScale, [50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150], (scale) => {
 			grSet.displayScale = scale;
 			const size = grm.display.checkPlayerSize(grm.ui.ww, grm.ui.wh, grSet.layout, grSet.displayRes);
 			grm.display.updatePlayerSize(size, true);
 		});
 		displayMenu.addSeparator();
-		displayMenu.createRadioSubMenu('Brightness', ['   -50%', '   -40%', '   -30%', '   -25%', '   -20%', '   -15%', '   -10%', '     -5%', 'Default', '     +5%', '   +10%', '   +15%', '   +20%', '   +25%', '   +30%', '   +40%', '   +50%'],
+		displayMenu.createRadioSubMenu(Menu.i18nKey('Brightness'), Menu.i18nKeys(['   -50%', '   -40%', '   -30%', '   -25%', '   -20%', '   -15%', '   -10%', '     -5%', 'Default', '     +5%', '   +10%', '   +15%', '   +20%', '   +25%', '   +30%', '   +40%', '   +50%']),
 			grSet.themeBrightness, [-50, -40, -30, -25, -20, -15, -10, -5, 'default', 5, 10, 15, 20, 25, 30, 40, 50], (percent) => {
 			this.applyThemeSetting('themeBrightness', percent);
 			grm.ui.initThemeFull = true;
@@ -939,7 +940,7 @@ class TopMenuOptions {
 	 * @protected
 	 */
 	layoutOptions(menu) {
-		menu.createRadioSubMenu('Layout', ['Default', 'Artwork', 'Compact'], grSet.layout, ['default', 'artwork', 'compact'], (layout) => {
+		menu.createRadioSubMenu(Menu.i18nKey('Layout'), Menu.i18nKeys(['Default', 'Artwork', 'Compact']), grSet.layout, ['default', 'artwork', 'compact'], (layout) => {
 			grSet.layout = layout;
 			if (grSet.layout === 'artwork') {
 				grSet.showPanelOnStartup = 'cover';
@@ -958,7 +959,7 @@ class TopMenuOptions {
 	 * @protected
 	 */
 	playerSizeOptions(menu) {
-		menu.createRadioSubMenu('Player size', ['Small', 'Normal', 'Large'], grSet.playerSize, ['small', 'normal', 'large'], (size) => {
+		menu.createRadioSubMenu(Menu.i18nKey('Player size'), Menu.i18nKeys(['Small', 'Normal', 'Large']), grSet.playerSize, ['small', 'normal', 'large'], (size) => {
 			grSet.playerSize = size;
 			grSet.displayScale = 100;
 			grm.display.updatePlayerSize(grSet.playerSize);
@@ -971,75 +972,75 @@ class TopMenuOptions {
 	 * @protected
 	 */
 	fontSizeOptions(menu) {
-		const changeFontSizeMenu = new Menu('Font size');
-		const mainFontSizeMenu = new Menu('Main');
+		const changeFontSizeMenu = new Menu(Menu.i18nKey('Font size'));
+		const mainFontSizeMenu = new Menu(Menu.i18nKey('Main'));
 
 		// * MAIN - TOP MENU * //
-		mainFontSizeMenu.createRadioSubMenu('Top menu', ['  8px', '10px', '11px', HD_QHD_4K('12px (default)', '12px'), '13px', HD_QHD_4K('14px', '14px (default)'), '16px'], grSet.menuFontSize_layout, [8, 10, 11, 12, 13, 14, 16], (size) => {
+		mainFontSizeMenu.createRadioSubMenu(Menu.i18nKey('Top menu'), Menu.i18nKeys(['  8px', '10px', '11px', HD_QHD_4K('12px (default)', '12px'), '13px', HD_QHD_4K('14px', '14px (default)'), '16px']), grSet.menuFontSize_layout, [8, 10, 11, 12, 13, 14, 16], (size) => {
 			grm.display.setMenuFontSize(size);
 		});
 
 		// * MAIN - LOWER BAR * //
-		mainFontSizeMenu.createRadioSubMenu('Lower bar', grSet.layout !== 'default' ? ['10px', '12px', '14px', HD_QHD_4K('16px (default)', '16px'), HD_QHD_4K('18px', '18px (default)'), '20px', '22px', '24px', '26px'] :
-			['10px', '12px', '14px', '16px', HD_QHD_4K('18px (default)', '18px'), HD_QHD_4K('20px', '20px (default)'), '22px', '24px', '26px'], grSet.lowerBarFontSize_layout, [10, 12, 14, 16, 18, 20, 22, 24, 26], (size) => {
+		mainFontSizeMenu.createRadioSubMenu(Menu.i18nKey('Lower bar'), Menu.i18nKeys(grSet.layout !== 'default' ? ['10px', '12px', '14px', HD_QHD_4K('16px (default)', '16px'), HD_QHD_4K('18px', '18px (default)'), '20px', '22px', '24px', '26px'] :
+			['10px', '12px', '14px', '16px', HD_QHD_4K('18px (default)', '18px'), HD_QHD_4K('20px', '20px (default)'), '22px', '24px', '26px']), grSet.lowerBarFontSize_layout, [10, 12, 14, 16, 18, 20, 22, 24, 26], (size) => {
 			grm.display.setLowerBarFontSize(size);
 		});
 		mainFontSizeMenu.appendTo(changeFontSizeMenu);
 
 		// * MAIN - NOTIFICATION * //
-		mainFontSizeMenu.createRadioSubMenu('Notification', ['12px', '14px', '16px', HD_QHD_4K('18px (default)', '18px'), HD_QHD_4K('20px', '20px (default)'), '22px', '24px'], grSet.notificationFontSize_layout,
+		mainFontSizeMenu.createRadioSubMenu(Menu.i18nKey('Notification'), Menu.i18nKeys(['12px', '14px', '16px', HD_QHD_4K('18px (default)', '18px'), HD_QHD_4K('20px', '20px (default)'), '22px', '24px']), grSet.notificationFontSize_layout,
 			[12, 14, 16, 18, 20, 22, 24], (size) => {
 			grm.display.setNotificationFontSize(size);
 		});
 
 		// * MAIN - POPUP * //
-		mainFontSizeMenu.createRadioSubMenu('Popup', ['12px', '14px', HD_QHD_4K('16px (default)', '16px'), HD_QHD_4K('18px', '18px (default)'), '20px', '22px', '24px'], grSet.popupFontSize_layout,
+		mainFontSizeMenu.createRadioSubMenu(Menu.i18nKey('Popup'), Menu.i18nKeys(['12px', '14px', HD_QHD_4K('16px (default)', '16px'), HD_QHD_4K('18px', '18px (default)'), '20px', '22px', '24px']), grSet.popupFontSize_layout,
 			[12, 14, 16, 18, 20, 22, 24], (size) => {
 			grm.display.setPopupFontSize(size);
 		});
 
 		// * MAIN - TOOLTIP * //
-		mainFontSizeMenu.createRadioSubMenu('Tooltip', ['12px', '14px', HD_QHD_4K('16px (default)', '16px'), HD_QHD_4K('18px', '18px (default)'), '20px', '22px', '24px'], grSet.tooltipFontSize_layout,
+		mainFontSizeMenu.createRadioSubMenu(Menu.i18nKey('Tooltip'), Menu.i18nKeys(['12px', '14px', HD_QHD_4K('16px (default)', '16px'), HD_QHD_4K('18px', '18px (default)'), '20px', '22px', '24px']), grSet.tooltipFontSize_layout,
 			[12, 14, 16, 18, 20, 22, 24], (size) => {
 			grm.display.setTooltipFontSize(size);
 		});
 
 		// * DETAILS - ARTIST * //
-		const detailsFontSizeMenu = new Menu('Details');
-		detailsFontSizeMenu.createRadioSubMenu('Artist', ['10px', '11px', '12px', '13px', '14px', '15px', '16px', '17px', HD_QHD_4K('18px (default)', '18px'), '19px', HD_QHD_4K('20px', '20px (default)'), '22px', '24px'], grSet.gridArtistFontSize_layout,
+		const detailsFontSizeMenu = new Menu(Menu.i18nKey('Details'));
+		detailsFontSizeMenu.createRadioSubMenu(Menu.i18nKey('Artist'), Menu.i18nKeys(['10px', '11px', '12px', '13px', '14px', '15px', '16px', '17px', HD_QHD_4K('18px (default)', '18px'), '19px', HD_QHD_4K('20px', '20px (default)'), '22px', '24px']), grSet.gridArtistFontSize_layout,
 			[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24], (size) => {
 			grm.display.setGridArtistFontSize(size);
 		});
 
 		// * DETAILS - TITLE * //
-		detailsFontSizeMenu.createRadioSubMenu('Title', ['10px', '11px', '12px', '13px', '14px', '15px', '16px', '17px', HD_QHD_4K('18px (default)', '18px'), '19px', HD_QHD_4K('20px', '20px (default)'), '22px', '24px'], grSet.gridTrackNumFontSize_layout && grSet.gridTitleFontSize_layout,
+		detailsFontSizeMenu.createRadioSubMenu(Menu.i18nKey('Title'), Menu.i18nKeys(['10px', '11px', '12px', '13px', '14px', '15px', '16px', '17px', HD_QHD_4K('18px (default)', '18px'), '19px', HD_QHD_4K('20px', '20px (default)'), '22px', '24px']), grSet.gridTrackNumFontSize_layout && grSet.gridTitleFontSize_layout,
 			[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24], (size) => {
 			grm.display.setGridTitleFontSize(size);
 		});
 
 		// * DETAILS - ALBUM * //
-		detailsFontSizeMenu.createRadioSubMenu('Album', ['10px', '11px', '12px', '13px', '14px', '15px', '16px', '17px', HD_QHD_4K('18px (default)', '18px'), '19px', HD_QHD_4K('20px', '20px (default)'), '22px', '24px'], grSet.gridAlbumFontSize_layout,
+		detailsFontSizeMenu.createRadioSubMenu(Menu.i18nKey('Album'), Menu.i18nKeys(['10px', '11px', '12px', '13px', '14px', '15px', '16px', '17px', HD_QHD_4K('18px (default)', '18px'), '19px', HD_QHD_4K('20px', '20px (default)'), '22px', '24px']), grSet.gridAlbumFontSize_layout,
 			[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24], (size) => {
 			grm.display.setGridAlbumFontSize(size);
 		});
 
 		// * DETAILS - TAG NAME * //
-		detailsFontSizeMenu.createRadioSubMenu('Tag key', ['10px', '11px', '12px', '13px', '14px', '15px', '16px', HD_QHD_4K('17px (default)', '17px'), '18px', HD_QHD_4K('19px', '19px (default)'), '20px', '22px', '24px'], grSet.gridKeyFontSize_layout,
+		detailsFontSizeMenu.createRadioSubMenu(Menu.i18nKey('Tag key'), Menu.i18nKeys(['10px', '11px', '12px', '13px', '14px', '15px', '16px', HD_QHD_4K('17px (default)', '17px'), '18px', HD_QHD_4K('19px', '19px (default)'), '20px', '22px', '24px']), grSet.gridKeyFontSize_layout,
 			[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24], (size) => {
 			grm.display.setGridTagKeyFontSize(size);
 		});
 
 		// * DETAILS - TAG VALUE * //
-		detailsFontSizeMenu.createRadioSubMenu('Tag value', ['10px', '11px', '12px', '13px', '14px', '15px', '16px', HD_QHD_4K('17px (default)', '17px'), '18px', HD_QHD_4K('19px', '19px (default)'), '20px', '22px', '24px'], grSet.gridValueFontSize_layout,
+		detailsFontSizeMenu.createRadioSubMenu(Menu.i18nKey('Tag value'), Menu.i18nKeys(['10px', '11px', '12px', '13px', '14px', '15px', '16px', HD_QHD_4K('17px (default)', '17px'), '18px', HD_QHD_4K('19px', '19px (default)'), '20px', '22px', '24px']), grSet.gridValueFontSize_layout,
 			[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24], (size) => {
 			grm.display.setGridTagValueFontSize(size);
 		});
 		detailsFontSizeMenu.appendTo(changeFontSizeMenu);
 
 		// * PLAYLIST * //
-		changeFontSizeMenu.createRadioSubMenu('Playlist', grSet.layout === 'default' ?
+		changeFontSizeMenu.createRadioSubMenu(Menu.i18nKey('Playlist'), Menu.i18nKeys(grSet.layout === 'default' ?
 			HD_QHD_4K(['-1', '10px', '12px', '13px', '14px', '15px (default)', '16px', '18px', '20px', '22px', '+1'], ['-1', '10px', '12px', '13px', '14px', '15px', '16px', '17px (default)', '18px', '20px', '22px', '+1']) :
-			HD_QHD_4K(['10px', '12px', '13px', '14px', '15px (default)', '16px', '18px'], ['10px', '12px', '13px', '14px', '15px', '16px', '17px (default)', '18px']),
+			HD_QHD_4K(['10px', '12px', '13px', '14px', '15px (default)', '16px', '18px'], ['10px', '12px', '13px', '14px', '15px', '16px', '17px (default)', '18px'])),
 			grSet.playlistHeaderFontSize_layout, grSet.layout === 'default' ?
 			HD_QHD_4K([-1, 10, 12, 13, 14, 15, 16, 18, 20, 22, 1], [-1, 10, 12, 13, 14, 15, 16, 17, 18, 20, 22, 1]) :
 			HD_QHD_4K([10, 12, 13, 14, 15, 16, 18], [10, 12, 13, 14, 15, 16, 17, 18]), (size) => {
@@ -1047,19 +1048,19 @@ class TopMenuOptions {
 		});
 
 		// * LIBRARY * //
-		changeFontSizeMenu.createRadioSubMenu('Library', ['-1', '  8px', '10px', '11px', HD_QHD_4K('12px (default)', '12px'), '13px', HD_QHD_4K('14px', '14px (default)'), '16px', '18px', '+1'], grSet.libraryFontSize_layout,
+		changeFontSizeMenu.createRadioSubMenu(Menu.i18nKey('Library'), Menu.i18nKeys(['-1', '  8px', '10px', '11px', HD_QHD_4K('12px (default)', '12px'), '13px', HD_QHD_4K('14px', '14px (default)'), '16px', '18px', '+1']), grSet.libraryFontSize_layout,
 			[-1, 8, 10, 11, 12, 13, 14, 16, 18, 1], (size) => {
 			grm.display.setLibraryFontSize(size);
 		});
 
 		// * BIOGRAPHY * //
-		changeFontSizeMenu.createRadioSubMenu('Biography', ['-1', '  8px', '10px', '11px', HD_QHD_4K('12px (default)', '12px'), '13px', HD_QHD_4K('14px', '14px (default)'), '16px', '18px', '+1'], grSet.biographyFontSize_layout,
+		changeFontSizeMenu.createRadioSubMenu(Menu.i18nKey('Biography'), Menu.i18nKeys(['-1', '  8px', '10px', '11px', HD_QHD_4K('12px (default)', '12px'), '13px', HD_QHD_4K('14px', '14px (default)'), '16px', '18px', '+1']), grSet.biographyFontSize_layout,
 			[-1, 8, 10, 11, 12, 13, 14, 16, 18, 1], (size) => {
 			grm.display.setBiographyFontSize(size);
 		});
 
 		// * LYRICS * //
-		changeFontSizeMenu.createRadioSubMenu('Lyrics', ['-1', '10px', '12px', '14px', '16px', '18px', HD_QHD_4K('20px (default)', '20px'), HD_QHD_4K('22px', '22px (default)'), '24px', '26px', '28px', '30px', '+1'], grSet.lyricsFontSize_layout,
+		changeFontSizeMenu.createRadioSubMenu(Menu.i18nKey('Lyrics'), Menu.i18nKeys(['-1', '10px', '12px', '14px', '16px', '18px', HD_QHD_4K('20px (default)', '20px'), HD_QHD_4K('22px', '22px (default)'), '24px', '26px', '28px', '30px', '+1']), grSet.lyricsFontSize_layout,
 			[-1, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 1], (size) => {
 			grm.display.setLyricsFontSize(size);
 		});
@@ -1073,7 +1074,7 @@ class TopMenuOptions {
 	 * @protected
 	 */
 	playerControlsOptions(menu) {
-		const playerControlsMenu = new Menu('Player controls');
+		const playerControlsMenu = new Menu(Menu.i18nKey('Player controls'));
 
 		const playlistCallback = () => {
 			grm.ui.setPlaylistSize();
@@ -1093,45 +1094,45 @@ class TopMenuOptions {
 		};
 
 		// * TOP MENU * //
-		const playerControlsTopMenu = new Menu('Top menu');
-		const playerControlsTopMenuDefault = new Menu('Default');
-		playerControlsTopMenuDefault.addToggleItem('Details', grSet, 'showPanelDetails_default', () => { updateButtons(); });
-		playerControlsTopMenuDefault.addToggleItem('Library', grSet, 'showPanelLibrary_default', () => { updateButtons(); });
-		playerControlsTopMenuDefault.addToggleItem('Biography', grSet, 'showPanelBiography_default', () => { updateButtons(); });
-		playerControlsTopMenuDefault.addToggleItem('Lyrics', grSet, 'showPanelLyrics_default', () => { updateButtons(); });
-		playerControlsTopMenuDefault.addToggleItem('Rating', grSet, 'showPanelRating_default', () => { updateButtons(); });
+		const playerControlsTopMenu = new Menu(Menu.i18nKey('Top menu'));
+		const playerControlsTopMenuDefault = new Menu(Menu.i18nKey('Default'));
+		playerControlsTopMenuDefault.addToggleItem(Menu.i18nKey('Details'), grSet, 'showPanelDetails_default', () => { updateButtons(); });
+		playerControlsTopMenuDefault.addToggleItem(Menu.i18nKey('Library'), grSet, 'showPanelLibrary_default', () => { updateButtons(); });
+		playerControlsTopMenuDefault.addToggleItem(Menu.i18nKey('Biography'), grSet, 'showPanelBiography_default', () => { updateButtons(); });
+		playerControlsTopMenuDefault.addToggleItem(Menu.i18nKey('Lyrics'), grSet, 'showPanelLyrics_default', () => { updateButtons(); });
+		playerControlsTopMenuDefault.addToggleItem(Menu.i18nKey('Rating'), grSet, 'showPanelRating_default', () => { updateButtons(); });
 		playerControlsTopMenuDefault.appendTo(playerControlsTopMenu);
 
-		const playerControlsTopMenuArtwork = new Menu('Artwork');
-		playerControlsTopMenuArtwork.addToggleItem('Details', grSet, 'showPanelDetails_artwork', () => { updateButtons(); });
-		playerControlsTopMenuArtwork.addToggleItem('Playlist', grSet, 'showPanelPlaylist_artwork', () => { updateButtons(); });
-		playerControlsTopMenuArtwork.addToggleItem('Library', grSet, 'showPanelLibrary_artwork', () => { updateButtons(); });
-		playerControlsTopMenuArtwork.addToggleItem('Biography', grSet, 'showPanelBiography_artwork', () => { updateButtons(); });
-		playerControlsTopMenuArtwork.addToggleItem('Lyrics', grSet, 'showPanelLyrics_artwork', () => { updateButtons(); });
-		playerControlsTopMenuArtwork.addToggleItem('Rating', grSet, 'showPanelRating_artwork', () => { updateButtons(); });
+		const playerControlsTopMenuArtwork = new Menu(Menu.i18nKey('Artwork'));
+		playerControlsTopMenuArtwork.addToggleItem(Menu.i18nKey('Details'), grSet, 'showPanelDetails_artwork', () => { updateButtons(); });
+		playerControlsTopMenuArtwork.addToggleItem(Menu.i18nKey('Playlist'), grSet, 'showPanelPlaylist_artwork', () => { updateButtons(); });
+		playerControlsTopMenuArtwork.addToggleItem(Menu.i18nKey('Library'), grSet, 'showPanelLibrary_artwork', () => { updateButtons(); });
+		playerControlsTopMenuArtwork.addToggleItem(Menu.i18nKey('Biography'), grSet, 'showPanelBiography_artwork', () => { updateButtons(); });
+		playerControlsTopMenuArtwork.addToggleItem(Menu.i18nKey('Lyrics'), grSet, 'showPanelLyrics_artwork', () => { updateButtons(); });
+		playerControlsTopMenuArtwork.addToggleItem(Menu.i18nKey('Rating'), grSet, 'showPanelRating_artwork', () => { updateButtons(); });
 		playerControlsTopMenuArtwork.appendTo(playerControlsTopMenu);
 		playerControlsTopMenu.addSeparator();
 
-		playerControlsTopMenu.addRadioItems(['Align left', 'Align center'], grSet.topMenuAlignment, ['left', 'center'], (align) => {
+		playerControlsTopMenu.addRadioItems(Menu.i18nKeys(['Align left', 'Align center']), grSet.topMenuAlignment, ['left', 'center'], (align) => {
 			grSet.topMenuAlignment = align;
 			updateButtons();
 		});
 		playerControlsTopMenu.addSeparator();
-		playerControlsTopMenu.addToggleItem('Compact top menu', grSet, 'topMenuCompact', () => {
+		playerControlsTopMenu.addToggleItem(Menu.i18nKey('Compact top menu'), grSet, 'topMenuCompact', () => {
 			grSet.showTopMenuCompact = grSet.topMenuCompact;
 			updateButtons();
 		});
-		playerControlsTopMenu.addToggleItem('Compact top menu (symbol only)', grSet, 'topMenuCompactSymbolOnly', () => {
+		playerControlsTopMenu.addToggleItem(Menu.i18nKey('Compact top menu (symbol only)'), grSet, 'topMenuCompactSymbolOnly', () => {
 			updateButtons();
 		}, !grSet.topMenuCompact);
 		playerControlsTopMenu.appendTo(playerControlsMenu);
 
 		// * ALBUM ART * //
 		if (grSet.layout !== 'compact') {
-			const playerControlsAlbumArtMenu = new Menu('Album art');
-			const playerControlsAlbumArtNotPropMenu = new Menu('When player size is not proportional');
+			const playerControlsAlbumArtMenu = new Menu(Menu.i18nKey('Album art'));
+			const playerControlsAlbumArtNotPropMenu = new Menu(Menu.i18nKey('When player size is not proportional'));
 			if (grSet.layout === 'default') {
-				playerControlsAlbumArtNotPropMenu.addRadioItems(['Align album art left', 'Align album art left (margin)', 'Align album art center', 'Align album art right'], grSet.albumArtAlign, ['left', 'leftMargin', 'center', 'right'], (pos) => {
+				playerControlsAlbumArtNotPropMenu.addRadioItems(Menu.i18nKeys(['Align album art left', 'Align album art left (margin)', 'Align album art center', 'Align album art right']), grSet.albumArtAlign, ['left', 'leftMargin', 'center', 'right'], (pos) => {
 					grSet.albumArtAlign = pos;
 					grm.ui.loadAlbumArtFromList(grm.ui.albumArtIndex);
 					grm.ui.resizeArtwork(true);
@@ -1142,26 +1143,26 @@ class TopMenuOptions {
 				});
 				playerControlsAlbumArtNotPropMenu.addSeparator();
 			}
-			playerControlsAlbumArtNotPropMenu.addRadioItems(['Left album art bg', 'Full album art bg', 'No album art bg'], grSet.albumArtBg, ['left', 'full', 'none'], (type) => {
+			playerControlsAlbumArtNotPropMenu.addRadioItems(Menu.i18nKeys(['Left album art bg', 'Full album art bg', 'No album art bg']), grSet.albumArtBg, ['left', 'full', 'none'], (type) => {
 				grSet.albumArtBg = type;
 				window.Repaint();
 			});
 			playerControlsAlbumArtNotPropMenu.appendTo(playerControlsAlbumArtMenu);
-			const playerControlsAlbumArtScaleMenu = new Menu('When player size is maximized/fullscreen');
+			const playerControlsAlbumArtScaleMenu = new Menu(Menu.i18nKey('When player size is maximized/fullscreen'));
 			if (grSet.layout === 'default') {
-				playerControlsAlbumArtScaleMenu.addRadioItems(['Scale album art cropped', 'Scale album art stretched', 'Scale album art proportional'], grSet.albumArtScale, ['cropped', 'stretched', 'proportional'], (scale) => {
+				playerControlsAlbumArtScaleMenu.addRadioItems(Menu.i18nKeys(['Scale album art cropped', 'Scale album art stretched', 'Scale album art proportional']), grSet.albumArtScale, ['cropped', 'stretched', 'proportional'], (scale) => {
 					grSet.albumArtScale = scale;
 					grm.ui.fetchNewArtwork(grm.ui.initMetadb());
 					window.Repaint();
 				});
 				playerControlsAlbumArtScaleMenu.addSeparator();
-				playerControlsAlbumArtScaleMenu.addRadioItems([
+				playerControlsAlbumArtScaleMenu.addRadioItems(Menu.i18nKeys([
 					'Crop and stretch - always',
 					'Crop and stretch - limit aspect ratio 1.25x',
 					'Crop and stretch - limit aspect ratio 1.50x',
 					'Crop and stretch - limit aspect ratio 1.75x',
 					'Crop and stretch - limit aspect ratio 2.00x'
-				], grSet.albumArtAspectRatioLimit, [false, 1.25, 1.5, 1.75, 2], (factor) => {
+				]), grSet.albumArtAspectRatioLimit, [false, 1.25, 1.5, 1.75, 2], (factor) => {
 					grSet.albumArtAspectRatioLimit = factor;
 					grm.ui.fetchNewArtwork(grm.ui.initMetadb());
 					window.Repaint();
@@ -1169,26 +1170,26 @@ class TopMenuOptions {
 				playerControlsAlbumArtScaleMenu.appendTo(playerControlsAlbumArtMenu);
 			}
 			playerControlsAlbumArtMenu.addSeparator();
-			const cycleAlbumArtMenu = new Menu('Cycle album art');
-			cycleAlbumArtMenu.addToggleItem('Enabled', grSet, 'albumArtCycle', () => {
+			const cycleAlbumArtMenu = new Menu(Menu.i18nKey('Cycle album art'));
+			cycleAlbumArtMenu.addToggleItem(Menu.i18nKey('Enabled'), grSet, 'albumArtCycle', () => {
 				if (!grSet.albumArtCycle) {
 					grm.ui.clearTimer('albumArt');
 				} else {
 					grm.ui.displayAlbumArtImage('next', true);
 				}
 			});
-			cycleAlbumArtMenu.addToggleItem('Cycle with mouse wheel', grSet, 'albumArtCycleMouseWheel');
+			cycleAlbumArtMenu.addToggleItem(Menu.i18nKey('Cycle with mouse wheel'), grSet, 'albumArtCycleMouseWheel');
 			cycleAlbumArtMenu.addSeparator();
-			cycleAlbumArtMenu.createRadioSubMenu('Cycle time', ['  5 sec', '10 sec', '15 sec (default)', '30 sec', '60 sec'], grSet.albumArtCycleTime, [5, 10, 15, 30, 60], (time) => {
+			cycleAlbumArtMenu.createRadioSubMenu(Menu.i18nKey('Cycle time'), Menu.i18nKeys(['  5 sec', '10 sec', '15 sec (default)', '30 sec', '60 sec']), grSet.albumArtCycleTime, [5, 10, 15, 30, 60], (time) => {
 				grSet.albumArtCycleTime = time;
 				window.Repaint();
 			});
 			cycleAlbumArtMenu.appendTo(playerControlsAlbumArtMenu);
 			playerControlsAlbumArtMenu.addSeparator();
-			playerControlsAlbumArtMenu.addToggleItem('Filter album art images', grSet, 'filterAlbumArt', () => {
+			playerControlsAlbumArtMenu.addToggleItem(Menu.i18nKey('Filter album art images'), grSet, 'filterAlbumArt', () => {
 				window.Reload();
 			});
-			playerControlsAlbumArtMenu.addToggleItem('Load embedded album art first', grSet, 'loadEmbeddedAlbumArtFirst', () => {
+			playerControlsAlbumArtMenu.addToggleItem(Menu.i18nKey('Load embedded album art first'), grSet, 'loadEmbeddedAlbumArtFirst', () => {
 				const msg = grm.msg.getMessage('menu', 'loadEmbeddedAlbumArtFirst');
 				const msgFb = grm.msg.getMessage('menu', 'loadEmbeddedAlbumArtFirst', true);
 				grm.msg.showPopup(true, msgFb, msg, 'Yes', 'No', (confirmed) => {
@@ -1198,96 +1199,96 @@ class TopMenuOptions {
 			});
 			playerControlsAlbumArtMenu.addSeparator();
 
-			const showHiResAudioLogoMenu = new Menu('Show hi-res audio badge on album cover');
-			showHiResAudioLogoMenu.addToggleItem('Enabled', grSet, 'showHiResAudioBadge', () => { window.Repaint(); });
+			const showHiResAudioLogoMenu = new Menu(Menu.i18nKey('Show hi-res audio badge on album cover'));
+			showHiResAudioLogoMenu.addToggleItem(Menu.i18nKey('Enabled'), grSet, 'showHiResAudioBadge', () => { window.Repaint(); });
 			showHiResAudioLogoMenu.addSeparator();
-			showHiResAudioLogoMenu.addToggleItem('Round', grSet, 'hiResAudioBadgeRound', () => { window.Repaint(); }, !grSet.showHiResAudioBadge);
+			showHiResAudioLogoMenu.addToggleItem(Menu.i18nKey('Round'), grSet, 'hiResAudioBadgeRound', () => { window.Repaint(); }, !grSet.showHiResAudioBadge);
 			showHiResAudioLogoMenu.addSeparator();
-			showHiResAudioLogoMenu.addRadioItems(['Small', 'Normal', 'Large'], grSet.hiResAudioBadgeSize, ['small', 'normal', 'large'], (size) => {
+			showHiResAudioLogoMenu.addRadioItems(Menu.i18nKeys(['Small', 'Normal', 'Large']), grSet.hiResAudioBadgeSize, ['small', 'normal', 'large'], (size) => {
 				grSet.hiResAudioBadgeSize = size;
 				window.Repaint();
 			}, !grSet.showHiResAudioBadge);
 			showHiResAudioLogoMenu.addSeparator();
-			showHiResAudioLogoMenu.addRadioItems(['Top left', 'Top right', 'Bottom left', 'Bottom right'], grSet.hiResAudioBadgePos, ['topleft', 'topright', 'bottomleft', 'bottomright'], (pos) => {
+			showHiResAudioLogoMenu.addRadioItems(Menu.i18nKeys(['Top left', 'Top right', 'Bottom left', 'Bottom right']), grSet.hiResAudioBadgePos, ['topleft', 'topright', 'bottomleft', 'bottomright'], (pos) => {
 				grSet.hiResAudioBadgePos = pos;
 				window.Repaint();
 			}, !grSet.showHiResAudioBadge);
 			showHiResAudioLogoMenu.appendTo(playerControlsAlbumArtMenu);
-			playerControlsAlbumArtMenu.addToggleItem('Show pause on album cover', grSet, 'showPause', () => { window.Repaint(); });
+			playerControlsAlbumArtMenu.addToggleItem(Menu.i18nKey('Show pause on album cover'), grSet, 'showPause', () => { window.Repaint(); });
 			playerControlsAlbumArtMenu.appendTo(playerControlsMenu);
 		}
 
 		// * JUMP SEARCH * //
-		const playerControlsJumpSearchMenu = new Menu('Jump search');
-		playerControlsJumpSearchMenu.addToggleItem('Include library in playlist search query', grSet, 'jumpSearchIncludeLibrary');
-		playerControlsJumpSearchMenu.addToggleItem('Include playlist in library search query', grSet, 'jumpSearchIncludePlaylist');
+		const playerControlsJumpSearchMenu = new Menu(Menu.i18nKey('Jump search'));
+		playerControlsJumpSearchMenu.addToggleItem(Menu.i18nKey('Include library in playlist search query'), grSet, 'jumpSearchIncludeLibrary');
+		playerControlsJumpSearchMenu.addToggleItem(Menu.i18nKey('Include playlist in library search query'), grSet, 'jumpSearchIncludePlaylist');
 		playerControlsJumpSearchMenu.addSeparator();
-		playerControlsJumpSearchMenu.addToggleItem('Composer only in jump search query', grSet, 'jumpSearchComposerOnly');
+		playerControlsJumpSearchMenu.addToggleItem(Menu.i18nKey('Composer only in jump search query'), grSet, 'jumpSearchComposerOnly');
 		playerControlsJumpSearchMenu.addSeparator();
-		playerControlsJumpSearchMenu.addToggleItem('Disable jump search', grSet, 'jumpSearchDisabled');
+		playerControlsJumpSearchMenu.addToggleItem(Menu.i18nKey('Disable jump search'), grSet, 'jumpSearchDisabled');
 		playerControlsJumpSearchMenu.appendTo(playerControlsMenu);
 
 		// * SCROLLBAR * //
-		const playerControlsScrollbarMenu = new Menu('Scrollbar');
-		const playerControlsScrollbarPlaylistMenu = new Menu('Playlist');
-		const playerControlsScrollbarPlaylistStepsMenu = new Menu('Mouse wheel scroll steps');
-		playerControlsScrollbarPlaylistStepsMenu.addRadioItems(['1 Step', '2 Steps', '3 Steps (default)', '4 Steps', '5 Steps', '6 Steps', '7 Steps', '8 Steps', '9 Steps', '10 Steps'], grSet.playlistWheelScrollSteps, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], (steps) => {
+		const playerControlsScrollbarMenu = new Menu(Menu.i18nKey('Scrollbar'));
+		const playerControlsScrollbarPlaylistMenu = new Menu(Menu.i18nKey('Playlist'));
+		const playerControlsScrollbarPlaylistStepsMenu = new Menu(Menu.i18nKey('Mouse wheel scroll steps'));
+		playerControlsScrollbarPlaylistStepsMenu.addRadioItems(Menu.i18nKeys(['1 Step', '2 Steps', '3 Steps (default)', '4 Steps', '5 Steps', '6 Steps', '7 Steps', '8 Steps', '9 Steps', '10 Steps']), grSet.playlistWheelScrollSteps, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], (steps) => {
 			grSet.playlistWheelScrollSteps = steps;
 			playlistCallback();
 		});
 		playerControlsScrollbarPlaylistStepsMenu.appendTo(playerControlsScrollbarPlaylistMenu);
-		const playerControlsScrollbarPlaylistDurationMenu = new Menu('Mouse wheel scroll smooth duration');
-		playerControlsScrollbarPlaylistDurationMenu.addRadioItems(['100ms', '200ms', '300ms (default)', '400ms', '500ms', '600ms', '700ms', '800ms', '900ms', '1000ms'], grSet.playlistWheelScrollDuration, [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000], (duration) => {
+		const playerControlsScrollbarPlaylistDurationMenu = new Menu(Menu.i18nKey('Mouse wheel scroll smooth duration'));
+		playerControlsScrollbarPlaylistDurationMenu.addRadioItems(Menu.i18nKeys(['100ms', '200ms', '300ms (default)', '400ms', '500ms', '600ms', '700ms', '800ms', '900ms', '1000ms']), grSet.playlistWheelScrollDuration, [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000], (duration) => {
 			grSet.playlistWheelScrollDuration = duration;
 			playlistCallback();
 		});
 		playerControlsScrollbarPlaylistDurationMenu.appendTo(playerControlsScrollbarPlaylistMenu);
 		playerControlsScrollbarPlaylistMenu.addSeparator();
-		playerControlsScrollbarPlaylistMenu.addToggleItem('Auto-scroll to current playing song', grSet, 'playlistAutoScrollNowPlaying');
-		playerControlsScrollbarPlaylistMenu.addToggleItem('Auto-hide', grSet, 'playlistAutoHideScrollbar',  () => {
+		playerControlsScrollbarPlaylistMenu.addToggleItem(Menu.i18nKey('Auto-scroll to current playing song'), grSet, 'playlistAutoScrollNowPlaying');
+		playerControlsScrollbarPlaylistMenu.addToggleItem(Menu.i18nKey('Auto-hide'), grSet, 'playlistAutoHideScrollbar',  () => {
 			plSet.show_scrollbar = !grSet.playlistAutoHideScrollbar;
 			grm.ui.updatePlaylist();
 		});
-		playerControlsScrollbarPlaylistMenu.addToggleItem('Smooth scroll', grSet, 'playlistSmoothScrolling');
+		playerControlsScrollbarPlaylistMenu.addToggleItem(Menu.i18nKey('Smooth scroll'), grSet, 'playlistSmoothScrolling');
 		playerControlsScrollbarPlaylistMenu.appendTo(playerControlsScrollbarMenu);
 
-		const playerControlsScrollbarLibraryMenu = new Menu('Library');
-		const playerControlsScrollbarLibraryStepsMenu = new Menu('Mouse wheel scroll steps');
-		playerControlsScrollbarLibraryStepsMenu.addRadioItems(['1 Step', '2 Steps', '3 Steps (default)', '4 Steps', '5 Steps', '6 Steps', '7 Steps', '8 Steps', '9 Steps', '10 Steps'], libSet.scrollStep, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], (steps) => {
+		const playerControlsScrollbarLibraryMenu = new Menu(Menu.i18nKey('Library'));
+		const playerControlsScrollbarLibraryStepsMenu = new Menu(Menu.i18nKey('Mouse wheel scroll steps'));
+		playerControlsScrollbarLibraryStepsMenu.addRadioItems(Menu.i18nKeys(['1 Step', '2 Steps', '3 Steps (default)', '4 Steps', '5 Steps', '6 Steps', '7 Steps', '8 Steps', '9 Steps', '10 Steps']), libSet.scrollStep, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], (steps) => {
 			libSet.scrollStep = steps;
 			lib.panel.updateProp(1);
 		});
 		playerControlsScrollbarLibraryStepsMenu.appendTo(playerControlsScrollbarLibraryMenu);
-		const playerControlsScrollbarLibraryDurationMenu = new Menu('Mouse wheel scroll smooth duration');
-		playerControlsScrollbarLibraryDurationMenu.addRadioItems(['100ms', '200ms', '300ms', '400ms', '500ms (default)', '600ms', '700ms', '800ms', '900ms', '1000ms'], libSet.durationScroll, [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000], (duration) => {
+		const playerControlsScrollbarLibraryDurationMenu = new Menu(Menu.i18nKey('Mouse wheel scroll smooth duration'));
+		playerControlsScrollbarLibraryDurationMenu.addRadioItems(Menu.i18nKeys(['100ms', '200ms', '300ms', '400ms', '500ms (default)', '600ms', '700ms', '800ms', '900ms', '1000ms']), libSet.durationScroll, [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000], (duration) => {
 			libSet.durationScroll = duration;
 			lib.panel.updateProp(1);
 		});
 		playerControlsScrollbarLibraryDurationMenu.appendTo(playerControlsScrollbarLibraryMenu);
 		playerControlsScrollbarLibraryMenu.addSeparator();
-		playerControlsScrollbarLibraryMenu.addToggleItem('Auto-scroll to current playing song', grSet, 'libraryAutoScrollNowPlaying');
-		playerControlsScrollbarLibraryMenu.addToggleItem('Auto-hide', grSet, 'libraryAutoHideScrollbar', () => {
+		playerControlsScrollbarLibraryMenu.addToggleItem(Menu.i18nKey('Auto-scroll to current playing song'), grSet, 'libraryAutoScrollNowPlaying');
+		playerControlsScrollbarLibraryMenu.addToggleItem(Menu.i18nKey('Auto-hide'), grSet, 'libraryAutoHideScrollbar', () => {
 			libSet.sbarShow = grSet.libraryAutoHideScrollbar ? 1 : 2;
 			grm.ui.setLibrarySize();
 		});
-		playerControlsScrollbarLibraryMenu.addToggleItem('Smooth scroll', libSet, 'smooth');
+		playerControlsScrollbarLibraryMenu.addToggleItem(Menu.i18nKey('Smooth scroll'), libSet, 'smooth');
 		playerControlsScrollbarLibraryMenu.appendTo(playerControlsScrollbarMenu);
 
-		const playerControlsBiographyMenu = new Menu('Biography');
-		const playerControlsScrollbarBiographyStepsMenu = new Menu('Mouse wheel scroll steps');
-		playerControlsScrollbarBiographyStepsMenu.addRadioItems(['1 Step', '2 Steps', '3 Steps (default)', '4 Steps', '5 Steps', '6 Steps', '7 Steps', '8 Steps', '9 Steps', '10 Steps'], bioSet.scrollStep, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], (steps) => {
+		const playerControlsBiographyMenu = new Menu(Menu.i18nKey('Biography'));
+		const playerControlsScrollbarBiographyStepsMenu = new Menu(Menu.i18nKey('Mouse wheel scroll steps'));
+		playerControlsScrollbarBiographyStepsMenu.addRadioItems(Menu.i18nKeys(['1 Step', '2 Steps', '3 Steps (default)', '4 Steps', '5 Steps', '6 Steps', '7 Steps', '8 Steps', '9 Steps', '10 Steps']), bioSet.scrollStep, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], (steps) => {
 			bioSet.scrollStep = steps;
 			bio.ui.updateProp(1);
 		});
 		playerControlsScrollbarBiographyStepsMenu.appendTo(playerControlsBiographyMenu);
-		const playerControlsScrollbarBiographyDurationMenu = new Menu('Mouse wheel scroll smooth duration');
-		playerControlsScrollbarBiographyDurationMenu.addRadioItems(['100ms', '200ms', '300ms', '400ms', '500ms (default)', '600ms', '700ms', '800ms', '900ms', '1000ms'], bioSet.durationScroll, [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000], (duration) => {
+		const playerControlsScrollbarBiographyDurationMenu = new Menu(Menu.i18nKey('Mouse wheel scroll smooth duration'));
+		playerControlsScrollbarBiographyDurationMenu.addRadioItems(Menu.i18nKeys(['100ms', '200ms', '300ms', '400ms', '500ms (default)', '600ms', '700ms', '800ms', '900ms', '1000ms']), bioSet.durationScroll, [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000], (duration) => {
 			bioSet.durationScroll = duration;
 			bio.ui.updateProp(1);
 		});
 		playerControlsScrollbarBiographyDurationMenu.appendTo(playerControlsBiographyMenu);
 		playerControlsBiographyMenu.addSeparator();
-		playerControlsBiographyMenu.addToggleItem('Auto-hide', grSet, 'biographyAutoHideScrollbar', () => {
+		playerControlsBiographyMenu.addToggleItem(Menu.i18nKey('Auto-hide'), grSet, 'biographyAutoHideScrollbar', () => {
 			if (grSet.biographyAutoHideScrollbar) {
 				bioSet.sbarShow = 1;
 				bio.but.setScrollBtnsHide();
@@ -1297,39 +1298,39 @@ class TopMenuOptions {
 			}
 			bio.ui.updateProp(1);
 		});
-		playerControlsBiographyMenu.addToggleItem('Smooth scroll', bioSet, 'smooth');
+		playerControlsBiographyMenu.addToggleItem(Menu.i18nKey('Smooth scroll'), bioSet, 'smooth');
 		playerControlsBiographyMenu.appendTo(playerControlsScrollbarMenu);
 		playerControlsScrollbarMenu.appendTo(playerControlsMenu);
 
 		// * TOOLTIP * //
-		const playerControlsToolTipMenu = new Menu('Tooltip');
-		playerControlsToolTipMenu.addToggleItem('Show tooltips only on truncated text', grSet, 'showTooltipTruncated');
+		const playerControlsToolTipMenu = new Menu(Menu.i18nKey('Tooltip'));
+		playerControlsToolTipMenu.addToggleItem(Menu.i18nKey('Show tooltips only on truncated text'), grSet, 'showTooltipTruncated');
 		playerControlsToolTipMenu.addSeparator();
-		playerControlsToolTipMenu.addToggleItem('Show timeline tooltips', grSet, 'showTooltipTimeline');
+		playerControlsToolTipMenu.addToggleItem(Menu.i18nKey('Show timeline tooltips'), grSet, 'showTooltipTimeline');
 		playerControlsToolTipMenu.addSeparator();
-		const playerControlsVolumeToolTipMenu = new Menu('Show volume tooltips');
-		playerControlsVolumeToolTipMenu.addToggleItem('Enabled', grSet, 'showTooltipVolume');
+		const playerControlsVolumeToolTipMenu = new Menu(Menu.i18nKey('Show volume tooltips'));
+		playerControlsVolumeToolTipMenu.addToggleItem(Menu.i18nKey('Enabled'), grSet, 'showTooltipVolume');
 		playerControlsVolumeToolTipMenu.addSeparator();
-		playerControlsVolumeToolTipMenu.addToggleItem('Show volume in percent', grSet, 'showTooltipVolumeInPercent');
+		playerControlsVolumeToolTipMenu.addToggleItem(Menu.i18nKey('Show volume in percent'), grSet, 'showTooltipVolumeInPercent');
 		playerControlsVolumeToolTipMenu.appendTo(playerControlsToolTipMenu);
 		playerControlsToolTipMenu.addSeparator();
-		playerControlsToolTipMenu.addToggleItem('Show main tooltips', grSet, 'showTooltipMain');
-		playerControlsToolTipMenu.addToggleItem('Show library tooltips', grSet, 'showTooltipLibrary', () => {
+		playerControlsToolTipMenu.addToggleItem(Menu.i18nKey('Show main tooltips'), grSet, 'showTooltipMain');
+		playerControlsToolTipMenu.addToggleItem(Menu.i18nKey('Show library tooltips'), grSet, 'showTooltipLibrary', () => {
 			lib.but.tooltipLib.show = grSet.showTooltipLibrary || grSet.showTooltipTruncated;
 			grm.ui.setLibrarySize();
 		});
-		playerControlsToolTipMenu.addToggleItem('Show biography tooltips', grSet, 'showTooltipBiography', () => {
+		playerControlsToolTipMenu.addToggleItem(Menu.i18nKey('Show biography tooltips'), grSet, 'showTooltipBiography', () => {
 			bio.but.tooltipBio.show = grSet.showTooltipBiography || grSet.showTooltipTruncated;
 			grm.ui.setBiographySize();
 		});
 		playerControlsToolTipMenu.addSeparator();
-		playerControlsToolTipMenu.addToggleItem('Show styled tooltips', grSet, 'showStyledTooltips');
+		playerControlsToolTipMenu.addToggleItem(Menu.i18nKey('Show styled tooltips'), grSet, 'showStyledTooltips');
 		playerControlsToolTipMenu.appendTo(playerControlsMenu);
 
 		// * PANEL MENU * //
-		const playerControlsPanelMenu = new Menu('Panel');
-		const playerControlsPanelModeMenu = new Menu('Mode');
-		playerControlsPanelModeMenu.addToggleItem('Auto panel width', grSet, 'panelWidthAuto', () => {
+		const playerControlsPanelMenu = new Menu(Menu.i18nKey('Panel'));
+		const playerControlsPanelModeMenu = new Menu(Menu.i18nKey('Mode'));
+		playerControlsPanelModeMenu.addToggleItem(Menu.i18nKey('Auto panel width'), grSet, 'panelWidthAuto', () => {
 			grSet.albumArtAlign = grSet.panelWidthAuto ? 'left' : 'right';
 			grm.ui.resizeArtwork(true);
 			grm.ui.setPlaylistSize();
@@ -1338,70 +1339,70 @@ class TopMenuOptions {
 			if (grm.ui.displayCustomThemeMenu) grm.cthMenu.reinitCustomThemeMenu();
 			window.Repaint();
 		});
-		playerControlsPanelModeMenu.addToggleItem('Browse mode', grSet, 'panelBrowseMode', () => {
+		playerControlsPanelModeMenu.addToggleItem(Menu.i18nKey('Browse mode'), grSet, 'panelBrowseMode', () => {
 			grm.ui.initBrowserModeState();
 		});
 		playerControlsPanelModeMenu.appendTo(playerControlsPanelMenu);
 		playerControlsPanelMenu.addSeparator();
 		if (grSet.layout !== 'compact') {
-			const showPanelOnStartupMenu = new Menu('Show panel on startup');
-			showPanelOnStartupMenu.addRadioItems(grSet.layout === 'artwork' ? ['Cover', 'Playlist', 'Details', 'Library', 'Biography', 'Lyrics'] : ['Playlist', 'Details', 'Library', 'Biography', 'Lyrics'],
+			const showPanelOnStartupMenu = new Menu(Menu.i18nKey('Show panel on startup'));
+			showPanelOnStartupMenu.addRadioItems(Menu.i18nKeys(grSet.layout === 'artwork' ? ['Cover', 'Playlist', 'Details', 'Library', 'Biography', 'Lyrics'] : ['Playlist', 'Details', 'Library', 'Biography', 'Lyrics']),
 			grSet.showPanelOnStartup, grSet.layout === 'artwork' ? ['cover', 'playlist', 'details', 'library', 'biography', 'lyrics'] : ['playlist', 'details', 'library', 'biography', 'lyrics'], (panel) => {
 				grSet.showPanelOnStartup = panel;
 				window.Reload();
 			});
 			showPanelOnStartupMenu.appendTo(playerControlsPanelMenu);
 		}
-		playerControlsPanelMenu.addToggleItem('Show logo on preloader', grSet, 'showPreloaderLogo', () => { window.Repaint(); });
-		playerControlsPanelMenu.addToggleItem('Show weblinks in context menu', grSet, 'showWeblinks');
+		playerControlsPanelMenu.addToggleItem(Menu.i18nKey('Show logo on preloader'), grSet, 'showPreloaderLogo', () => { window.Repaint(); });
+		playerControlsPanelMenu.addToggleItem(Menu.i18nKey('Show weblinks in context menu'), grSet, 'showWeblinks');
 		playerControlsPanelMenu.addSeparator();
-		playerControlsPanelMenu.addToggleItem('Return to home on playback stop', grSet, 'returnToHomeOnPlaybackStop');
-		playerControlsPanelMenu.addToggleItem('Switch to playlist when adding songs', grSet, 'addTracksPlaylistSwitch');
+		playerControlsPanelMenu.addToggleItem(Menu.i18nKey('Return to home on playback stop'), grSet, 'returnToHomeOnPlaybackStop');
+		playerControlsPanelMenu.addToggleItem(Menu.i18nKey('Switch to playlist when adding songs'), grSet, 'addTracksPlaylistSwitch');
 		playerControlsPanelMenu.addSeparator();
-		playerControlsPanelMenu.addToggleItem('Hide middle panel shadow', grSet, 'hideMiddlePanelShadow', () => { window.Repaint(); });
+		playerControlsPanelMenu.addToggleItem(Menu.i18nKey('Hide middle panel shadow'), grSet, 'hideMiddlePanelShadow', () => { window.Repaint(); });
 		playerControlsPanelMenu.addSeparator();
-		playerControlsPanelMenu.addToggleItem('Lock player size', grSet, 'lockPlayerSize', () => { UIWizard.DisableWindowSizing = true; });
+		playerControlsPanelMenu.addToggleItem(Menu.i18nKey('Lock player size'), grSet, 'lockPlayerSize', () => { UIWizard.DisableWindowSizing = true; });
 		playerControlsPanelMenu.appendTo(playerControlsMenu);
 
 		// * LOWER BAR MENU * //
-		const playerControlsLowerBarMenu = new Menu('Lower bar');
+		const playerControlsLowerBarMenu = new Menu(Menu.i18nKey('Lower bar'));
 		// * TRANSPORT BUTTON SIZE * //
-		const transportSizeMenu = new Menu('Transport button size');
-		const transportSizeMenuDefault = new Menu('Default');
-		transportSizeMenuDefault.addRadioItems(['28px', '30px', HD_QHD_4K('32px (default)', '32px'), HD_QHD_4K('34px', '34px (default)'), '36px', '38px', '40px', '42px'], grSet.transportButtonSize_default, [28, 30, 32, 34, 36, 38, 40, 42], (size) => {
+		const transportSizeMenu = new Menu(Menu.i18nKey('Transport button size'));
+		const transportSizeMenuDefault = new Menu(Menu.i18nKey('Default'));
+		transportSizeMenuDefault.addRadioItems(Menu.i18nKeys(['28px', '30px', HD_QHD_4K('32px (default)', '32px'), HD_QHD_4K('34px', '34px (default)'), '36px', '38px', '40px', '42px']), grSet.transportButtonSize_default, [28, 30, 32, 34, 36, 38, 40, 42], (size) => {
 			grm.display.setTransportBtnSize(size);
 		});
 		transportSizeMenuDefault.appendTo(transportSizeMenu);
 
-		const transportSizeMenuArtwork = new Menu('Artwork');
-		transportSizeMenuArtwork.addRadioItems(['28px', '30px', HD_QHD_4K('32px (default)', '32px'), HD_QHD_4K('34px', '34px (default)'), '36px'], grSet.transportButtonSize_artwork, [28, 30, 32, 34, 36], (size) => {
+		const transportSizeMenuArtwork = new Menu(Menu.i18nKey('Artwork'));
+		transportSizeMenuArtwork.addRadioItems(Menu.i18nKeys(['28px', '30px', HD_QHD_4K('32px (default)', '32px'), HD_QHD_4K('34px', '34px (default)'), '36px']), grSet.transportButtonSize_artwork, [28, 30, 32, 34, 36], (size) => {
 			grm.display.setTransportBtnSize(size);
 		});
 		transportSizeMenuArtwork.appendTo(transportSizeMenu);
 
-		const transportSizeMenuCompact = new Menu('Compact');
-		transportSizeMenuCompact.addRadioItems(['28px', '30px', HD_QHD_4K('32px (default)', '32px'), HD_QHD_4K('34px', '34px (default)'), '36px'], grSet.transportButtonSize_compact, [28, 30, 32, 34, 36], (size) => {
+		const transportSizeMenuCompact = new Menu(Menu.i18nKey('Compact'));
+		transportSizeMenuCompact.addRadioItems(Menu.i18nKeys(['28px', '30px', HD_QHD_4K('32px (default)', '32px'), HD_QHD_4K('34px', '34px (default)'), '36px']), grSet.transportButtonSize_compact, [28, 30, 32, 34, 36], (size) => {
 			grm.display.setTransportBtnSize(size);
 		});
 		transportSizeMenuCompact.appendTo(transportSizeMenu);
 		transportSizeMenu.appendTo(playerControlsLowerBarMenu);
 
 		// * TRANSPORT BUTTON SPACING * //
-		const transportSpacingMenu = new Menu('Transport button spacing');
-		const transportSpacingMenuDefault = new Menu('Default');
-		transportSpacingMenuDefault.addRadioItems(['-1', '3px', '5px (default)', '7px', '10px', '15px', '+1'], grSet.transportButtonSpacing_default, [-1, 3, 5, 7, 10, 15, 1], (size) => {
+		const transportSpacingMenu = new Menu(Menu.i18nKey('Transport button spacing'));
+		const transportSpacingMenuDefault = new Menu(Menu.i18nKey('Default'));
+		transportSpacingMenuDefault.addRadioItems(Menu.i18nKeys(['-1', '3px', '5px (default)', '7px', '10px', '15px', '+1']), grSet.transportButtonSpacing_default, [-1, 3, 5, 7, 10, 15, 1], (size) => {
 			grm.display.setTransportBtnSpacing(size);
 		});
 		transportSpacingMenuDefault.appendTo(transportSpacingMenu);
 
-		const transportSpacingMenuArtwork = new Menu('Artwork');
-		transportSpacingMenuArtwork.addRadioItems(['-1', '3px', '5px (default)', '7px', '10px', '15px', '+1'], grSet.transportButtonSpacing_artwork, [-1, 3, 5, 7, 10, 15, 1], (size) => {
+		const transportSpacingMenuArtwork = new Menu(Menu.i18nKey('Artwork'));
+		transportSpacingMenuArtwork.addRadioItems(Menu.i18nKeys(['-1', '3px', '5px (default)', '7px', '10px', '15px', '+1']), grSet.transportButtonSpacing_artwork, [-1, 3, 5, 7, 10, 15, 1], (size) => {
 			grm.display.setTransportBtnSpacing(size);
 		});
 		transportSpacingMenuArtwork.appendTo(transportSpacingMenu);
 
-		const transportSpacingMenuCompact = new Menu('Compact');
-		transportSpacingMenuCompact.addRadioItems(['-1', '3px', '5px (default)', '7px', '10px', '15px', '+1'], grSet.transportButtonSpacing_compact, [-1, 3, 5, 7, 10, 15, 1], (size) => {
+		const transportSpacingMenuCompact = new Menu(Menu.i18nKey('Compact'));
+		transportSpacingMenuCompact.addRadioItems(Menu.i18nKeys(['-1', '3px', '5px (default)', '7px', '10px', '15px', '+1']), grSet.transportButtonSpacing_compact, [-1, 3, 5, 7, 10, 15, 1], (size) => {
 			grm.display.setTransportBtnSpacing(size);
 		});
 		transportSpacingMenuCompact.appendTo(transportSpacingMenu);
@@ -1409,70 +1410,70 @@ class TopMenuOptions {
 		playerControlsLowerBarMenu.addSeparator();
 
 		// * SHOW TRANSPORT CONTROLS * //
-		const transportControlsMenu = new Menu('Show transport controls');
-		transportControlsMenu.addToggleItem('Default', grSet, 'showTransportControls_default', () => {
+		const transportControlsMenu = new Menu(Menu.i18nKey('Show transport controls'));
+		transportControlsMenu.addToggleItem(Menu.i18nKey('Default'), grSet, 'showTransportControls_default', () => {
 			updateButtons();
 		});
-		transportControlsMenu.addToggleItem('Artwork', grSet, 'showTransportControls_artwork', () => {
+		transportControlsMenu.addToggleItem(Menu.i18nKey('Artwork'), grSet, 'showTransportControls_artwork', () => {
 			updateButtons();
 		});
-		transportControlsMenu.addToggleItem('Compact', grSet, 'showTransportControls_compact', () => {
+		transportControlsMenu.addToggleItem(Menu.i18nKey('Compact'), grSet, 'showTransportControls_compact', () => {
 			updateButtons();
 		});
 		transportControlsMenu.appendTo(playerControlsLowerBarMenu);
 
 		// * SHOW PLAYBACK ORDER BUTTON * //
-		const playbackOrderBtnMenu = new Menu('Show playback order button');
-		playbackOrderBtnMenu.addToggleItem('Default', grSet, 'showPlaybackOrderBtn_default', () => {
+		const playbackOrderBtnMenu = new Menu(Menu.i18nKey('Show playback order button'));
+		playbackOrderBtnMenu.addToggleItem(Menu.i18nKey('Default'), grSet, 'showPlaybackOrderBtn_default', () => {
 			updateButtons();
 		}, !grSet.showTransportControls_default);
-		playbackOrderBtnMenu.addToggleItem('Artwork', grSet, 'showPlaybackOrderBtn_artwork', () => {
+		playbackOrderBtnMenu.addToggleItem(Menu.i18nKey('Artwork'), grSet, 'showPlaybackOrderBtn_artwork', () => {
 			updateButtons();
 		}, !grSet.showTransportControls_artwork);
-		playbackOrderBtnMenu.addToggleItem('Compact', grSet, 'showPlaybackOrderBtn_compact', () => {
+		playbackOrderBtnMenu.addToggleItem(Menu.i18nKey('Compact'), grSet, 'showPlaybackOrderBtn_compact', () => {
 			updateButtons();
 		}, !grSet.showTransportControls_compact);
 		playbackOrderBtnMenu.appendTo(playerControlsLowerBarMenu);
 
 		// * SHOW RELOAD BUTTON * //
-		const reloadBtnMenu = new Menu('Show reload button');
-		reloadBtnMenu.addToggleItem('Default', grSet, 'showReloadBtn_default', () => {
+		const reloadBtnMenu = new Menu(Menu.i18nKey('Show reload button'));
+		reloadBtnMenu.addToggleItem(Menu.i18nKey('Default'), grSet, 'showReloadBtn_default', () => {
 			updateButtons();
 		}, !grSet.showTransportControls_default);
-		reloadBtnMenu.addToggleItem('Artwork', grSet, 'showReloadBtn_artwork', () => {
+		reloadBtnMenu.addToggleItem(Menu.i18nKey('Artwork'), grSet, 'showReloadBtn_artwork', () => {
 			updateButtons();
 		}, !grSet.showTransportControls_artwork);
-		reloadBtnMenu.addToggleItem('Compact', grSet, 'showReloadBtn_compact', () => {
+		reloadBtnMenu.addToggleItem(Menu.i18nKey('Compact'), grSet, 'showReloadBtn_compact', () => {
 			updateButtons();
 		}, !grSet.showTransportControls_compact);
 		reloadBtnMenu.appendTo(playerControlsLowerBarMenu);
 
 		// * SHOW ADD TRACKS BUTTON * //
-		const addTrackBtnMenu = new Menu('Show add tracks button');
-		addTrackBtnMenu.addToggleItem('Default', grSet, 'showAddTracksBtn_default', () => {
+		const addTrackBtnMenu = new Menu(Menu.i18nKey('Show add tracks button'));
+		addTrackBtnMenu.addToggleItem(Menu.i18nKey('Default'), grSet, 'showAddTracksBtn_default', () => {
 			updateButtons();
 		}, !grSet.showTransportControls_default);
-		addTrackBtnMenu.addToggleItem('Artwork', grSet, 'showAddTracksBtn_artwork', () => {
+		addTrackBtnMenu.addToggleItem(Menu.i18nKey('Artwork'), grSet, 'showAddTracksBtn_artwork', () => {
 			updateButtons();
 		}, !grSet.showTransportControls_artwork);
-		addTrackBtnMenu.addToggleItem('Compact', grSet, 'showAddTracksBtn_compact', () => {
+		addTrackBtnMenu.addToggleItem(Menu.i18nKey('Compact'), grSet, 'showAddTracksBtn_compact', () => {
 			updateButtons();
 		}, !grSet.showTransportControls_compact);
 		addTrackBtnMenu.appendTo(playerControlsLowerBarMenu);
 
 		// * SHOW VOLUME BUTTON * //
-		const volumeBtnMenu = new Menu('Show volume button');
-		volumeBtnMenu.addToggleItem('Default', grSet, 'showVolumeBtn_default', () => {
+		const volumeBtnMenu = new Menu(Menu.i18nKey('Show volume button'));
+		volumeBtnMenu.addToggleItem(Menu.i18nKey('Default'), grSet, 'showVolumeBtn_default', () => {
 			updateButtons();
 		}, !grSet.showTransportControls_default);
-		volumeBtnMenu.addToggleItem('Artwork', grSet, 'showVolumeBtn_artwork', () => {
+		volumeBtnMenu.addToggleItem(Menu.i18nKey('Artwork'), grSet, 'showVolumeBtn_artwork', () => {
 			updateButtons();
 		}, !grSet.showTransportControls_artwork);
-		volumeBtnMenu.addToggleItem('Compact', grSet, 'showVolumeBtn_compact', () => {
+		volumeBtnMenu.addToggleItem(Menu.i18nKey('Compact'), grSet, 'showVolumeBtn_compact', () => {
 			updateButtons();
 		}, !grSet.showTransportControls_compact);
 		volumeBtnMenu.addSeparator();
-		volumeBtnMenu.addToggleItem('Auto-hide bar', grSet, 'autoHideVolumeBar', () => {
+		volumeBtnMenu.addToggleItem(Menu.i18nKey('Auto-hide bar'), grSet, 'autoHideVolumeBar', () => {
 			grm.volBtn.toggleVolumeBar();
 			updateButtons();
 		});
@@ -1480,107 +1481,109 @@ class TopMenuOptions {
 		playerControlsLowerBarMenu.addSeparator();
 
 		// * SHOW PLAYBACK TIME IN LOWER BAR * //
-		const playbackTimeMenu = new Menu('Show playback time');
-		playbackTimeMenu.addToggleItem('Default', grSet, 'showPlaybackTime_default', () => {
+		const playbackTimeMenu = new Menu(Menu.i18nKey('Show playback time'));
+		playbackTimeMenu.addToggleItem(Menu.i18nKey('Default'), grSet, 'showPlaybackTime_default', () => {
 			updateButtons();
 		});
-		playbackTimeMenu.addToggleItem('Artwork', grSet, 'showPlaybackTime_artwork', () => {
+		playbackTimeMenu.addToggleItem(Menu.i18nKey('Artwork'), grSet, 'showPlaybackTime_artwork', () => {
 			updateButtons();
 		});
-		playbackTimeMenu.addToggleItem('Compact', grSet, 'showPlaybackTime_compact', () => {
+		playbackTimeMenu.addToggleItem(Menu.i18nKey('Compact'), grSet, 'showPlaybackTime_compact', () => {
 			updateButtons();
 		});
 		playbackTimeMenu.appendTo(playerControlsLowerBarMenu);
 
 		// * SHOW ARTIST IN LOWER BAR * //
-		const showArtistMenu = new Menu('Show artist');
-		showArtistMenu.addToggleItem('Default', grSet, 'showLowerBarArtist_default', () => { on_metadb_changed(); });
-		showArtistMenu.addToggleItem('Artwork', grSet, 'showLowerBarArtist_artwork', () => { on_metadb_changed(); });
-		showArtistMenu.addToggleItem('Compact', grSet, 'showLowerBarArtist_compact', () => { on_metadb_changed(); });
+		const showArtistMenu = new Menu(Menu.i18nKey('Show artist'));
+		showArtistMenu.addToggleItem(Menu.i18nKey('Default'), grSet, 'showLowerBarArtist_default', () => { on_metadb_changed(); });
+		showArtistMenu.addToggleItem(Menu.i18nKey('Artwork'), grSet, 'showLowerBarArtist_artwork', () => { on_metadb_changed(); });
+		showArtistMenu.addToggleItem(Menu.i18nKey('Compact'), grSet, 'showLowerBarArtist_compact', () => { on_metadb_changed(); });
 		showArtistMenu.appendTo(playerControlsLowerBarMenu);
 
 		// * SHOW TRACK NUMBER IN LOWER BAR * //
-		const showTrackNumberMenu = new Menu('Show track number');
-		showTrackNumberMenu.addToggleItem('Default', grSet, 'showLowerBarTrackNum_default', () => { on_metadb_changed(); });
-		showTrackNumberMenu.addToggleItem('Artwork', grSet, 'showLowerBarTrackNum_artwork', () => { on_metadb_changed(); });
-		showTrackNumberMenu.addToggleItem('Compact', grSet, 'showLowerBarTrackNum_compact', () => { on_metadb_changed(); });
+		const showTrackNumberMenu = new Menu(Menu.i18nKey('Show track number'));
+		showTrackNumberMenu.addToggleItem(Menu.i18nKey('Default'), grSet, 'showLowerBarTrackNum_default', () => { on_metadb_changed(); });
+		showTrackNumberMenu.addToggleItem(Menu.i18nKey('Artwork'), grSet, 'showLowerBarTrackNum_artwork', () => { on_metadb_changed(); });
+		showTrackNumberMenu.addToggleItem(Menu.i18nKey('Compact'), grSet, 'showLowerBarTrackNum_compact', () => { on_metadb_changed(); });
 		showTrackNumberMenu.appendTo(playerControlsLowerBarMenu);
 
 		// * SHOW TRACK TITLE IN LOWER BAR * //
-		const showTitleMenu = new Menu('Show track title');
-		showTitleMenu.addToggleItem('Default', grSet, 'showLowerBarTitle_default', () => { on_metadb_changed(); });
-		showTitleMenu.addToggleItem('Artwork', grSet, 'showLowerBarTitle_artwork', () => { on_metadb_changed(); });
-		showTitleMenu.addToggleItem('Compact', grSet, 'showLowerBarTitle_compact', () => { on_metadb_changed(); });
+		const showTitleMenu = new Menu(Menu.i18nKey('Show track title'));
+		showTitleMenu.addToggleItem(Menu.i18nKey('Default'), grSet, 'showLowerBarTitle_default', () => { on_metadb_changed(); });
+		showTitleMenu.addToggleItem(Menu.i18nKey('Artwork'), grSet, 'showLowerBarTitle_artwork', () => { on_metadb_changed(); });
+		showTitleMenu.addToggleItem(Menu.i18nKey('Compact'), grSet, 'showLowerBarTitle_compact', () => { on_metadb_changed(); });
 		showTitleMenu.appendTo(playerControlsLowerBarMenu);
 
 		// * SHOW COMPOSER IN LOWER BAR * //
-		const showComposerMenu = new Menu('Show composer');
-		showComposerMenu.addToggleItem('Default', grSet, 'showLowerBarComposer_default', () => { on_metadb_changed(); });
-		showComposerMenu.addToggleItem('Artwork', grSet, 'showLowerBarComposer_artwork', () => { on_metadb_changed(); });
-		showComposerMenu.addToggleItem('Compact', grSet, 'showLowerBarComposer_compact', () => { on_metadb_changed(); });
+		const showComposerMenu = new Menu(Menu.i18nKey('Show composer'));
+		showComposerMenu.addToggleItem(Menu.i18nKey('Default'), grSet, 'showLowerBarComposer_default', () => { on_metadb_changed(); });
+		showComposerMenu.addToggleItem(Menu.i18nKey('Artwork'), grSet, 'showLowerBarComposer_artwork', () => { on_metadb_changed(); });
+		showComposerMenu.addToggleItem(Menu.i18nKey('Compact'), grSet, 'showLowerBarComposer_compact', () => { on_metadb_changed(); });
 		showComposerMenu.appendTo(playerControlsLowerBarMenu);
 
 		// * SHOW ARTIST COUNTRY FLAGS IN LOWER BAR * //
-		const showArtistFlagsMenu = new Menu('Show artist country flags');
-		showArtistFlagsMenu.addToggleItem('Default', grSet, 'showLowerBarArtistFlags_default', () => { grm.ui.loadCountryFlags(); window.Repaint(); });
-		showArtistFlagsMenu.addToggleItem('Artwork', grSet, 'showLowerBarArtistFlags_artwork', () => { grm.ui.loadCountryFlags(); window.Repaint(); });
-		showArtistFlagsMenu.addToggleItem('Compact', grSet, 'showLowerBarArtistFlags_compact', () => { grm.ui.loadCountryFlags(); window.Repaint(); });
+		const showArtistFlagsMenu = new Menu(Menu.i18nKey('Show artist country flags'));
+		showArtistFlagsMenu.addToggleItem(Menu.i18nKey('Default'), grSet, 'showLowerBarArtistFlags_default', () => { grm.ui.loadCountryFlags(); window.Repaint(); });
+		showArtistFlagsMenu.addToggleItem(Menu.i18nKey('Artwork'), grSet, 'showLowerBarArtistFlags_artwork', () => { grm.ui.loadCountryFlags(); window.Repaint(); });
+		showArtistFlagsMenu.addToggleItem(Menu.i18nKey('Compact'), grSet, 'showLowerBarArtistFlags_compact', () => { grm.ui.loadCountryFlags(); window.Repaint(); });
 		showArtistFlagsMenu.appendTo(playerControlsLowerBarMenu);
 
 		// * SHOW SOFTWARE VERSION IN LOWER BAR * //
-		const showSoftwareVersionMenu = new Menu('Show software version');
-		showSoftwareVersionMenu.addToggleItem('Default', grSet, 'showLowerBarVersion_default', () => { grm.ui.clearLowerBarVersion(); });
-		showSoftwareVersionMenu.addToggleItem('Artwork', grSet, 'showLowerBarVersion_artwork', () => { grm.ui.clearLowerBarVersion(); });
-		showSoftwareVersionMenu.addToggleItem('Compact', grSet, 'showLowerBarVersion_compact', () => { grm.ui.clearLowerBarVersion(); });
+		const showSoftwareVersionMenu = new Menu(Menu.i18nKey('Show software version'));
+		showSoftwareVersionMenu.addToggleItem(Menu.i18nKey('Default'), grSet, 'showLowerBarVersion_default', () => { grm.ui.clearLowerBarVersion(); });
+		showSoftwareVersionMenu.addToggleItem(Menu.i18nKey('Artwork'), grSet, 'showLowerBarVersion_artwork', () => { grm.ui.clearLowerBarVersion(); });
+		showSoftwareVersionMenu.addToggleItem(Menu.i18nKey('Compact'), grSet, 'showLowerBarVersion_compact', () => { grm.ui.clearLowerBarVersion(); });
 		showSoftwareVersionMenu.appendTo(playerControlsLowerBarMenu);
 		playerControlsLowerBarMenu.addSeparator();
 
 		// * SHOW PROGRESS BAR * //
-		const progressBarMenu = new Menu('Show progress bar');
-		progressBarMenu.addToggleItem('Default', grSet, 'showProgressBar_default', () => { updateSeekbar(); });
-		progressBarMenu.addToggleItem('Artwork', grSet, 'showProgressBar_artwork', () => { updateSeekbar(); });
-		progressBarMenu.addToggleItem('Compact', grSet, 'showProgressBar_compact', () => { updateSeekbar(); });
+		const progressBarMenu = new Menu(Menu.i18nKey('Show progress bar'));
+		progressBarMenu.addToggleItem(Menu.i18nKey('Default'), grSet, 'showProgressBar_default', () => { updateSeekbar(); });
+		progressBarMenu.addToggleItem(Menu.i18nKey('Artwork'), grSet, 'showProgressBar_artwork', () => { updateSeekbar(); });
+		progressBarMenu.addToggleItem(Menu.i18nKey('Compact'), grSet, 'showProgressBar_compact', () => { updateSeekbar(); });
 		progressBarMenu.appendTo(playerControlsLowerBarMenu);
 
 		// * SHOW PEAKMETER BAR * //
-		const peakmeterBarMenu = new Menu('Show peakmeter bar');
-		peakmeterBarMenu.addToggleItem('Default', grSet, 'showPeakmeterBar_default', () => { updateSeekbar(); });
-		peakmeterBarMenu.addToggleItem('Artwork', grSet, 'showPeakmeterBar_artwork', () => { updateSeekbar(); });
-		peakmeterBarMenu.addToggleItem('Compact', grSet, 'showPeakmeterBar_compact', () => { updateSeekbar(); });
+		const peakmeterBarMenu = new Menu(Menu.i18nKey('Show peakmeter bar'));
+		peakmeterBarMenu.addToggleItem(Menu.i18nKey('Default'), grSet, 'showPeakmeterBar_default', () => { updateSeekbar(); });
+		peakmeterBarMenu.addToggleItem(Menu.i18nKey('Artwork'), grSet, 'showPeakmeterBar_artwork', () => { updateSeekbar(); });
+		peakmeterBarMenu.addToggleItem(Menu.i18nKey('Compact'), grSet, 'showPeakmeterBar_compact', () => { updateSeekbar(); });
 		peakmeterBarMenu.appendTo(playerControlsLowerBarMenu);
 
 		// * SHOW WAVEFORM BAR * //
-		const waveformBarMenu = new Menu('Show waveform bar');
-		waveformBarMenu.addToggleItem('Default', grSet, 'showWaveformBar_default', () => { updateSeekbar(); });
-		waveformBarMenu.addToggleItem('Artwork', grSet, 'showWaveformBar_artwork', () => { updateSeekbar(); });
-		waveformBarMenu.addToggleItem('Compact', grSet, 'showWaveformBar_compact', () => { updateSeekbar(); });
+		const waveformBarMenu = new Menu(Menu.i18nKey('Show waveform bar'));
+		waveformBarMenu.addToggleItem(Menu.i18nKey('Default'), grSet, 'showWaveformBar_default', () => { updateSeekbar(); });
+		waveformBarMenu.addToggleItem(Menu.i18nKey('Artwork'), grSet, 'showWaveformBar_artwork', () => { updateSeekbar(); });
+		waveformBarMenu.addToggleItem(Menu.i18nKey('Compact'), grSet, 'showWaveformBar_compact', () => { updateSeekbar(); });
 		waveformBarMenu.appendTo(playerControlsLowerBarMenu);
 		playerControlsLowerBarMenu.addSeparator();
 
 		// * ARTIST BUTTON CONTROLS * //
-		const lowerBarArtistBtnControlsMenu = new Menu('Artist button action');
-		lowerBarArtistBtnControlsMenu.addRadioItems(['Artist playlist', 'Open website'], grSet.lowerBarArtistBtnAction, ['playlist', 'website'], (type) => {
+		const lowerBarArtistBtnControlsMenu = new Menu(Menu.i18nKey('Artist button action'));
+		lowerBarArtistBtnControlsMenu.addRadioItems(Menu.i18nKeys(['Artist playlist', 'Open website']), grSet.lowerBarArtistBtnAction, ['playlist', 'website'], (type) => {
 			grSet.lowerBarArtistBtnAction = type;
 		});
 		lowerBarArtistBtnControlsMenu.addSeparator();
 
 		const { websiteLabels, websiteValues } = WebsiteGenerateLinks(grCfg.customWebsiteLinks); // Get labels and values for predefined and custom website links
-		lowerBarArtistBtnControlsMenu.addRadioItems(websiteLabels, grSet.lowerBarArtistBtnWebsite, websiteValues, (website) => {
+		const customWebsiteStart = websiteLabels.length - grCfg.customWebsiteLinks.length;
+		const websiteMenuLabels = websiteLabels.map((label, index) => index < customWebsiteStart ? Menu.i18nKey(label) : Menu.rawLabel(label));
+		lowerBarArtistBtnControlsMenu.addRadioItems(websiteMenuLabels, grSet.lowerBarArtistBtnWebsite, websiteValues, (website) => {
 			grSet.lowerBarArtistBtnWebsite = website;
 		});
 		lowerBarArtistBtnControlsMenu.appendTo(playerControlsLowerBarMenu);
 
 		// * ADD TRACKS BUTTON CONTROLS * //
-		const addTracksBtnControlsMenu = new Menu('Add tracks button');
-		addTracksBtnControlsMenu.addItem('Add tracks playlist', false, () => { grm.inputBox.addTracksPlaylist(); });
+		const addTracksBtnControlsMenu = new Menu(Menu.i18nKey('Add tracks button'));
+		addTracksBtnControlsMenu.addItem(Menu.i18nKey('Add tracks playlist'), false, () => { grm.inputBox.addTracksPlaylist(); });
 		addTracksBtnControlsMenu.addSeparator();
-		addTracksBtnControlsMenu.addRadioItems(['Selection', 'Nowplaying'], grSet.addTracksButtonAction, ['selection', 'nowplaying'], (action) => {
+		addTracksBtnControlsMenu.addRadioItems(Menu.i18nKeys(['Selection', 'Nowplaying']), grSet.addTracksButtonAction, ['selection', 'nowplaying'], (action) => {
 			grSet.addTracksButtonAction = action;
 		});
 		addTracksBtnControlsMenu.appendTo(playerControlsLowerBarMenu);
 
 		// * TIME BUTTON CONTROLS * //
-		playerControlsLowerBarMenu.createRadioSubMenu('Playback time display', ['Default', 'Remaining', 'Percent'],
+		playerControlsLowerBarMenu.createRadioSubMenu(Menu.i18nKey('Playback time display'), Menu.i18nKeys(['Default', 'Remaining', 'Percent']),
 			grSet.playbackTimeDisplay, ['default', 'remaining', 'percent'], (type) => {
 			grSet.playbackTimeDisplay = type;
 			window.Repaint();
@@ -1588,8 +1591,8 @@ class TopMenuOptions {
 		playerControlsLowerBarMenu.appendTo(playerControlsMenu);
 
 		// * SEEKBAR - PROGRESS BAR * //
-		const playerControlsSeekBarMenu = new Menu('Seekbar');
-		playerControlsSeekBarMenu.createRadioSubMenu('Type', ['Progress bar', 'Peakmeter bar', 'Waveform bar'], grSet.seekbar, ['progressbar', 'peakmeterbar', 'waveformbar'], (type) => {
+		const playerControlsSeekBarMenu = new Menu(Menu.i18nKey('Seekbar'));
+		playerControlsSeekBarMenu.createRadioSubMenu(Menu.i18nKey('Type'), Menu.i18nKeys(['Progress bar', 'Peakmeter bar', 'Waveform bar']), grSet.seekbar, ['progressbar', 'peakmeterbar', 'waveformbar'], (type) => {
 			grSet.seekbar = type;
 			grm.ui.clearCache('metrics');
 			grm.ui.setMainMetrics();
@@ -1606,22 +1609,22 @@ class TopMenuOptions {
 
 			window.Repaint();
 		});
-		const playerControlsProgressBarMenu = new Menu('Progress bar');
-		playerControlsProgressBarMenu.createRadioSubMenu('Style', ['Default', 'Rounded', 'Lines', 'Blocks', 'Dots', 'Thin'], grSet.styleProgressBarDesign, ['default', 'rounded', 'lines', 'blocks', 'dots', 'thin'], (style) => {
+		const playerControlsProgressBarMenu = new Menu(Menu.i18nKey('Progress bar'));
+		playerControlsProgressBarMenu.createRadioSubMenu(Menu.i18nKey('Style'), Menu.i18nKeys(['Default', 'Rounded', 'Lines', 'Blocks', 'Dots', 'Thin']), grSet.styleProgressBarDesign, ['default', 'rounded', 'lines', 'blocks', 'dots', 'thin'], (style) => {
 			grSet.styleProgressBarDesign = style;
 			grm.ui.setMainMetrics();
 			window.Repaint();
 		});
-		playerControlsProgressBarMenu.createRadioSubMenu('Mouse wheel seek speed', ['  1 sec', '  2 sec', '  3 sec', '  4 sec', '  5 sec (default)', '  6 sec', '  7 sec', '  8 sec', '  9 sec', '10 sec'], grSet.progressBarWheelSeekSpeed, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], (speed) => {
+		playerControlsProgressBarMenu.createRadioSubMenu(Menu.i18nKey('Mouse wheel seek speed'), Menu.i18nKeys(['  1 sec', '  2 sec', '  3 sec', '  4 sec', '  5 sec (default)', '  6 sec', '  7 sec', '  8 sec', '  9 sec', '10 sec']), grSet.progressBarWheelSeekSpeed, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], (speed) => {
 			grSet.progressBarWheelSeekSpeed = speed;
 		});
-		const playerControlsProgressBarRefreshMenu = new Menu('Refresh rate');
-		playerControlsProgressBarRefreshMenu.addRadioItems(['  1 fps ~ 1000 ms (very slow CPU)', '  2 fps ~ 500 ms', '  3 fps ~ 333 ms', '  4 fps ~ 250 ms', '  5 fps ~ 200 ms', '  6 fps ~ 166 ms', '  7 fps ~ 142 ms', '  8 fps ~ 125 ms', '  9 fps ~ 111 ms', '10 fps ~ 100 ms', '12 fps ~ 83 ms', '15 fps ~ 67 ms', '20 fps ~ 50 ms', '25 fps ~ 40 ms', '30 fps ~ 33 ms', '45 fps ~ 22 ms', '60 fps ~ 17 ms (very fast CPU)'], grSet.progressBarRefreshRate, [FPS._1, FPS._2, FPS._3, FPS._4, FPS._5, FPS._6, FPS._7, FPS._8, FPS._9, FPS._10, FPS._12, FPS._15, FPS._20, FPS._25, FPS._30, FPS._45, FPS._60], (rate) => {
+		const playerControlsProgressBarRefreshMenu = new Menu(Menu.i18nKey('Refresh rate'));
+		playerControlsProgressBarRefreshMenu.addRadioItems(Menu.i18nKeys(['  1 fps ~ 1000 ms (very slow CPU)', '  2 fps ~ 500 ms', '  3 fps ~ 333 ms', '  4 fps ~ 250 ms', '  5 fps ~ 200 ms', '  6 fps ~ 166 ms', '  7 fps ~ 142 ms', '  8 fps ~ 125 ms', '  9 fps ~ 111 ms', '10 fps ~ 100 ms', '12 fps ~ 83 ms', '15 fps ~ 67 ms', '20 fps ~ 50 ms', '25 fps ~ 40 ms', '30 fps ~ 33 ms', '45 fps ~ 22 ms', '60 fps ~ 17 ms (very fast CPU)']), grSet.progressBarRefreshRate, [FPS._1, FPS._2, FPS._3, FPS._4, FPS._5, FPS._6, FPS._7, FPS._8, FPS._9, FPS._10, FPS._12, FPS._15, FPS._20, FPS._25, FPS._30, FPS._45, FPS._60], (rate) => {
 			grSet.progressBarRefreshRate = rate;
 			grm.ui.setSeekbarRefresh(rate);
 		}, !grSet.showProgressBar_default || !grSet.showProgressBar_artwork || !grSet.showProgressBar_compact);
 		playerControlsProgressBarRefreshMenu.addSeparator();
-		playerControlsProgressBarRefreshMenu.addRadioItems(['Variable refresh rate (default)'], grSet.progressBarRefreshRate, ['variable'], (rate) => {
+		playerControlsProgressBarRefreshMenu.addRadioItems(Menu.i18nKeys(['Variable refresh rate (default)']), grSet.progressBarRefreshRate, ['variable'], (rate) => {
 			grSet.progressBarRefreshRate = rate;
 			grm.ui.setSeekbarRefresh();
 		}, !grSet.showProgressBar_default || !grSet.showProgressBar_artwork || !grSet.showProgressBar_compact);
@@ -1629,56 +1632,56 @@ class TopMenuOptions {
 		playerControlsProgressBarMenu.appendTo(playerControlsSeekBarMenu);
 
 		// * SEEKBAR - PEAKMETER BAR * //
-		const playerControlsPeakmeterBarMenu = new Menu('Peakmeter bar');
-		playerControlsPeakmeterBarMenu.createRadioSubMenu('Style', ['Horizontal', 'Horizontal center', 'Vertical'], grSet.peakmeterBarDesign, ['horizontal', 'horizontal_center', 'vertical'], (design) => {
+		const playerControlsPeakmeterBarMenu = new Menu(Menu.i18nKey('Peakmeter bar'));
+		playerControlsPeakmeterBarMenu.createRadioSubMenu(Menu.i18nKey('Style'), Menu.i18nKeys(['Horizontal', 'Horizontal center', 'Vertical']), grSet.peakmeterBarDesign, ['horizontal', 'horizontal_center', 'vertical'], (design) => {
 			grSet.peakmeterBarDesign = design;
 			window.Repaint();
 		});
 		if (grSet.peakmeterBarDesign === 'vertical') {
-			playerControlsPeakmeterBarMenu.createRadioSubMenu('Size', ['  0 px', '  2 px', '  4 px', '  6 px', '  8 px', '10 px', grSet.layout !== 'default' ? '12 px (default)' : '12 px', '14 px', '16 px', '18 px', grSet.layout !== 'default' ? '20 px' : '20 px (default)', '25 px', '30 px', '35 px', '40 px', 'Minimum'], grSet.peakmeterBarVertSize, [0, 2, 4, 6, 8, 10, 20, 25, 30, 35, 40, 'min'], (size) => {
+			playerControlsPeakmeterBarMenu.createRadioSubMenu(Menu.i18nKey('Size'), Menu.i18nKeys(['  0 px', '  2 px', '  4 px', '  6 px', '  8 px', '10 px', grSet.layout !== 'default' ? '12 px (default)' : '12 px', '14 px', '16 px', '18 px', grSet.layout !== 'default' ? '20 px' : '20 px (default)', '25 px', '30 px', '35 px', '40 px', 'Minimum']), grSet.peakmeterBarVertSize, [0, 2, 4, 6, 8, 10, 20, 25, 30, 35, 40, 'min'], (size) => {
 				grSet.peakmeterBarVertSize = size;
 				window.Repaint();
 			});
-			playerControlsPeakmeterBarMenu.createRadioSubMenu('Decibel range', ['2 to -20 db (default)', '2 to -15 db', '2 to -10 db', '3 to -20 db', '3 to -15 db', '3 to -10 db', '5 to -20 db', '5 to -15 db', '5 to -10 db'], grSet.peakmeterBarVertDbRange, [220, 215, 210, 320, 315, 310, 520, 515, 510], (range) => {
+			playerControlsPeakmeterBarMenu.createRadioSubMenu(Menu.i18nKey('Decibel range'), Menu.i18nKeys(['2 to -20 db (default)', '2 to -15 db', '2 to -10 db', '3 to -20 db', '3 to -15 db', '3 to -10 db', '5 to -20 db', '5 to -15 db', '5 to -10 db']), grSet.peakmeterBarVertDbRange, [220, 215, 210, 320, 315, 310, 520, 515, 510], (range) => {
 				grSet.peakmeterBarVertDbRange = range;
 				window.Repaint();
 			});
 		}
-		const playerControlsPeakmeterBarDisplayMenu = new Menu('Display');
+		const playerControlsPeakmeterBarDisplayMenu = new Menu(Menu.i18nKey('Display'));
 		if (grSet.peakmeterBarDesign === 'horizontal' || grSet.peakmeterBarDesign === 'horizontal_center') {
-			playerControlsPeakmeterBarDisplayMenu.addToggleItem('Show over bars', grSet, 'peakmeterBarOverBars', () => { window.Repaint(); });
+			playerControlsPeakmeterBarDisplayMenu.addToggleItem(Menu.i18nKey('Show over bars'), grSet, 'peakmeterBarOverBars', () => { window.Repaint(); });
 			playerControlsPeakmeterBarDisplayMenu.addSeparator();
-			playerControlsPeakmeterBarDisplayMenu.addToggleItem('Show outer bars', grSet, 'peakmeterBarOuterBars', () => { window.Repaint(); });
-			playerControlsPeakmeterBarDisplayMenu.addToggleItem('Show outer peaks', grSet, 'peakmeterBarOuterPeaks', () => { window.Repaint(); });
+			playerControlsPeakmeterBarDisplayMenu.addToggleItem(Menu.i18nKey('Show outer bars'), grSet, 'peakmeterBarOuterBars', () => { window.Repaint(); });
+			playerControlsPeakmeterBarDisplayMenu.addToggleItem(Menu.i18nKey('Show outer peaks'), grSet, 'peakmeterBarOuterPeaks', () => { window.Repaint(); });
 			playerControlsPeakmeterBarDisplayMenu.addSeparator();
-			playerControlsPeakmeterBarDisplayMenu.addToggleItem('Show main bars', grSet, 'peakmeterBarMainBars', () => { window.Repaint(); });
-			playerControlsPeakmeterBarDisplayMenu.addToggleItem('Show main peaks', grSet, 'peakmeterBarMainPeaks', () => { window.Repaint(); });
+			playerControlsPeakmeterBarDisplayMenu.addToggleItem(Menu.i18nKey('Show main bars'), grSet, 'peakmeterBarMainBars', () => { window.Repaint(); });
+			playerControlsPeakmeterBarDisplayMenu.addToggleItem(Menu.i18nKey('Show main peaks'), grSet, 'peakmeterBarMainPeaks', () => { window.Repaint(); });
 			playerControlsPeakmeterBarDisplayMenu.addSeparator();
-			playerControlsPeakmeterBarDisplayMenu.addToggleItem('Show middle bars', grSet, 'peakmeterBarMiddleBars', () => { window.Repaint(); });
+			playerControlsPeakmeterBarDisplayMenu.addToggleItem(Menu.i18nKey('Show middle bars'), grSet, 'peakmeterBarMiddleBars', () => { window.Repaint(); });
 		}
-		playerControlsPeakmeterBarDisplayMenu.addToggleItem('Show progress bar', grSet, 'peakmeterBarProgBar', () => { window.Repaint(); });
+		playerControlsPeakmeterBarDisplayMenu.addToggleItem(Menu.i18nKey('Show progress bar'), grSet, 'peakmeterBarProgBar', () => { window.Repaint(); });
 		if (grSet.peakmeterBarDesign === 'horizontal' || grSet.peakmeterBarDesign === 'horizontal_center') {
 			playerControlsPeakmeterBarDisplayMenu.addSeparator();
-			playerControlsPeakmeterBarDisplayMenu.addToggleItem('Show gaps', grSet, 'peakmeterBarGaps', () => { window.Repaint(); });
-			playerControlsPeakmeterBarDisplayMenu.addToggleItem('Show grid', grSet, 'peakmeterBarGrid', () => { grm.peakBar.on_size(grm.ui.ww, grm.ui.wh); window.Repaint(); });
+			playerControlsPeakmeterBarDisplayMenu.addToggleItem(Menu.i18nKey('Show gaps'), grSet, 'peakmeterBarGaps', () => { window.Repaint(); });
+			playerControlsPeakmeterBarDisplayMenu.addToggleItem(Menu.i18nKey('Show grid'), grSet, 'peakmeterBarGrid', () => { grm.peakBar.on_size(grm.ui.ww, grm.ui.wh); window.Repaint(); });
 		}
 		if (grSet.peakmeterBarDesign === 'vertical') {
-			playerControlsPeakmeterBarDisplayMenu.addToggleItem('Show peaks', grSet, 'peakmeterBarVertPeaks', () => { window.Repaint(); });
-			playerControlsPeakmeterBarDisplayMenu.addToggleItem('Show baseline', grSet, 'peakmeterBarVertBaseline', () => { window.Repaint(); });
+			playerControlsPeakmeterBarDisplayMenu.addToggleItem(Menu.i18nKey('Show peaks'), grSet, 'peakmeterBarVertPeaks', () => { window.Repaint(); });
+			playerControlsPeakmeterBarDisplayMenu.addToggleItem(Menu.i18nKey('Show baseline'), grSet, 'peakmeterBarVertBaseline', () => { window.Repaint(); });
 		}
-		playerControlsPeakmeterBarDisplayMenu.addToggleItem(grSet.layout !== 'default' ? 'Show info (only available in Default layout)' : 'Show info', grSet, 'peakmeterBarInfo', () => { window.Repaint(); });
+		playerControlsPeakmeterBarDisplayMenu.addToggleItem(Menu.i18nKey(grSet.layout !== 'default' ? 'Show info (only available in Default layout)' : 'Show info'), grSet, 'peakmeterBarInfo', () => { window.Repaint(); });
 		playerControlsPeakmeterBarDisplayMenu.appendTo(playerControlsPeakmeterBarMenu);
-		playerControlsPeakmeterBarMenu.createRadioSubMenu('Mouse wheel seek speed', ['  1 sec', '  2 sec', '  3 sec', '  4 sec', '  5 sec (default)', '  6 sec', '  7 sec', '  8 sec', '  9 sec', '10 sec'], grSet.peakmeterBarWheelSeekSpeed, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], (speed) => {
+		playerControlsPeakmeterBarMenu.createRadioSubMenu(Menu.i18nKey('Mouse wheel seek speed'), Menu.i18nKeys(['  1 sec', '  2 sec', '  3 sec', '  4 sec', '  5 sec (default)', '  6 sec', '  7 sec', '  8 sec', '  9 sec', '10 sec']), grSet.peakmeterBarWheelSeekSpeed, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], (speed) => {
 			grSet.peakmeterBarWheelSeekSpeed = speed;
 		});
-		const playerControlsPeakmeterBarRefreshMenu = new Menu('Refresh rate');
-		playerControlsPeakmeterBarRefreshMenu.addRadioItems(['  1 fps ~ 1000 ms (very slow CPU)', '  2 fps ~ 500 ms', '  3 fps ~ 333 ms', '  4 fps ~ 250 ms', '  5 fps ~ 200 ms', '  6 fps ~ 166 ms', '  7 fps ~ 142 ms', '  8 fps ~ 125 ms', '  9 fps ~ 111 ms', '10 fps ~ 100 ms', '12 fps ~ 83 ms', '15 fps ~ 67 ms', '20 fps ~ 50 ms', '25 fps ~ 40 ms', '30 fps ~ 33 ms', '45 fps ~ 22 ms', '60 fps ~ 17 ms (very fast CPU)'], grSet.peakmeterBarRefreshRate, [FPS._1, FPS._2, FPS._3, FPS._4, FPS._5, FPS._6, FPS._7, FPS._8, FPS._9, FPS._10, FPS._12, FPS._15, FPS._20, FPS._25, FPS._30, FPS._45, FPS._60], (rate) => {
+		const playerControlsPeakmeterBarRefreshMenu = new Menu(Menu.i18nKey('Refresh rate'));
+		playerControlsPeakmeterBarRefreshMenu.addRadioItems(Menu.i18nKeys(['  1 fps ~ 1000 ms (very slow CPU)', '  2 fps ~ 500 ms', '  3 fps ~ 333 ms', '  4 fps ~ 250 ms', '  5 fps ~ 200 ms', '  6 fps ~ 166 ms', '  7 fps ~ 142 ms', '  8 fps ~ 125 ms', '  9 fps ~ 111 ms', '10 fps ~ 100 ms', '12 fps ~ 83 ms', '15 fps ~ 67 ms', '20 fps ~ 50 ms', '25 fps ~ 40 ms', '30 fps ~ 33 ms', '45 fps ~ 22 ms', '60 fps ~ 17 ms (very fast CPU)']), grSet.peakmeterBarRefreshRate, [FPS._1, FPS._2, FPS._3, FPS._4, FPS._5, FPS._6, FPS._7, FPS._8, FPS._9, FPS._10, FPS._12, FPS._15, FPS._20, FPS._25, FPS._30, FPS._45, FPS._60], (rate) => {
 			grSet.peakmeterBarRefreshRate = rate;
 			this.audioWizard.SetMonitoringRefreshRate(rate);
 			grm.ui.setSeekbarRefresh(rate);
 		}, !grSet.showPeakmeterBar_default || !grSet.showPeakmeterBar_artwork || !grSet.showPeakmeterBar_compact);
 		playerControlsPeakmeterBarRefreshMenu.addSeparator();
-		playerControlsPeakmeterBarRefreshMenu.addRadioItems(['Variable refresh rate (default)'], grSet.peakmeterBarRefreshRate, ['variable'], (rate) => {
+		playerControlsPeakmeterBarRefreshMenu.addRadioItems(Menu.i18nKeys(['Variable refresh rate (default)']), grSet.peakmeterBarRefreshRate, ['variable'], (rate) => {
 			grSet.peakmeterBarRefreshRate = rate;
 			grm.ui.setSeekbarRefresh();
 		}, !grSet.showPeakmeterBar_default || !grSet.showPeakmeterBar_artwork || !grSet.showPeakmeterBar_compact);
@@ -1686,9 +1689,9 @@ class TopMenuOptions {
 		playerControlsPeakmeterBarMenu.appendTo(playerControlsSeekBarMenu);
 
 		// * SEEKBAR - WAVEFORM BAR * //
-		const playerControlsWaveformBarMenu = new Menu('Waveform bar');
-		const playerControlsWaveformBarAnalysisMenu = new Menu('Analysis');
-		playerControlsWaveformBarAnalysisMenu.addRadioItems(['RMS', 'RMS Peak', 'Sample Peak', 'Waveform'], grSet.waveformBarAnalysis, ['rms', 'rms_peak', 'sample_peak', 'waveform'], (type) => {
+		const playerControlsWaveformBarMenu = new Menu(Menu.i18nKey('Waveform bar'));
+		const playerControlsWaveformBarAnalysisMenu = new Menu(Menu.i18nKey('Analysis'));
+		playerControlsWaveformBarAnalysisMenu.addRadioItems(Menu.i18nKeys(['RMS', 'RMS Peak', 'Sample Peak', 'Waveform']), grSet.waveformBarAnalysis, ['rms', 'rms_peak', 'sample_peak', 'waveform'], (type) => {
 				grSet.waveformBarAnalysis = type;
 				grm.waveBar.updateConfig({ preset: { analysisMode: type } });
 				grm.waveBar.updateBar();
@@ -1696,7 +1699,7 @@ class TopMenuOptions {
 		});
 		playerControlsWaveformBarAnalysisMenu.addSeparator();
 		playerControlsWaveformBarAnalysisMenu.addRadioItems(
-			['Save mode - always', 'Save mode - library', 'Save mode - never'], grSet.waveformBarSaveMode, ['always', 'library', 'never'], (mode) => {
+			Menu.i18nKeys(['Save mode - always', 'Save mode - library', 'Save mode - never']), grSet.waveformBarSaveMode, ['always', 'library', 'never'], (mode) => {
 			grSet.waveformBarSaveMode = mode;
 			grm.waveBar.updateConfig({ analysis: { saveMode: mode } });
 			grm.waveBar.updateBar();
@@ -1705,26 +1708,26 @@ class TopMenuOptions {
 			grm.msg.showPopupNotice('menu', key);
 		}, grSet.waveformBarMode === 'visualizer');
 		playerControlsWaveformBarAnalysisMenu.addSeparator();
-		playerControlsWaveformBarAnalysisMenu.addItem('Show compatible extensions', false, () => {
+		playerControlsWaveformBarAnalysisMenu.addItem(Menu.i18nKey('Show compatible extensions'), false, () => {
 			fb.ShowPopupMessage(grm.waveBar.checkCompatibleFileExtensionReport().join(', '), `Mode: ${grm.waveBar.analysis.binaryMode}`);
 		}, grSet.waveformBarMode === 'visualizer');
 		playerControlsWaveformBarAnalysisMenu.addSeparator();
-		playerControlsWaveformBarAnalysisMenu.addToggleItem('Visualizer during analysis', grSet, 'waveformBarFallbackAnalysis', () => {
+		playerControlsWaveformBarAnalysisMenu.addToggleItem(Menu.i18nKey('Visualizer during analysis'), grSet, 'waveformBarFallbackAnalysis', () => {
 			grm.waveBar.updateConfig({ analysis: { visualizerFallbackAnalysis: grSet.waveformBarFallbackAnalysis } });
 		});
-		playerControlsWaveformBarAnalysisMenu.addToggleItem('Visualizer for incompatible files', grSet, 'waveformBarFallback', () => {
+		playerControlsWaveformBarAnalysisMenu.addToggleItem(Menu.i18nKey('Visualizer for incompatible files'), grSet, 'waveformBarFallback', () => {
 			grm.waveBar.updateConfig({ analysis: { visualizerFallback: grSet.waveformBarFallback } });
 		});
 		playerControlsWaveformBarAnalysisMenu.appendTo(playerControlsWaveformBarMenu);
 
-		playerControlsWaveformBarMenu.createRadioSubMenu('Mode', ['Audio Wizard', 'Visualizer'], grSet.waveformBarMode, ['audioWizard', 'visualizer'], (mode) => {
+		playerControlsWaveformBarMenu.createRadioSubMenu(Menu.i18nKey('Mode'), Menu.i18nKeys(['Audio Wizard', 'Visualizer']), grSet.waveformBarMode, ['audioWizard', 'visualizer'], (mode) => {
 			grSet.waveformBarMode = mode;
 			grm.waveBar.updateConfig({ analysis: { binaryMode: mode } });
 			grm.waveBar.updateBar();
 			window.Repaint();
 		});
 
-		playerControlsWaveformBarMenu.createRadioSubMenu('Resolution', ['Minimum', 'Very low', 'Low', 'Balanced', 'Standard (default)', 'High', 'Very high'], grSet.waveformBarResolution, [1, 5, 10, 15, 20, 50, 100], (res) => {
+		playerControlsWaveformBarMenu.createRadioSubMenu(Menu.i18nKey('Resolution'), Menu.i18nKeys(['Minimum', 'Very low', 'Low', 'Balanced', 'Standard (default)', 'High', 'Very high']), grSet.waveformBarResolution, [1, 5, 10, 15, 20, 50, 100], (res) => {
 			grSet.waveformBarResolution = res;
 
 			const handle = fb.GetNowPlaying();
@@ -1736,93 +1739,93 @@ class TopMenuOptions {
 			grm.waveBar.updateBar(true);
 		});
 
-		playerControlsWaveformBarMenu.createRadioSubMenu('Style', ['Waveform', 'Bars', 'Dots', 'Halfbars'], grSet.waveformBarDesign, ['waveform', 'bars', 'dots', 'halfbars'], (design) => {
+		playerControlsWaveformBarMenu.createRadioSubMenu(Menu.i18nKey('Style'), Menu.i18nKeys(['Waveform', 'Bars', 'Dots', 'Halfbars']), grSet.waveformBarDesign, ['waveform', 'bars', 'dots', 'halfbars'], (design) => {
 			grSet.waveformBarDesign = design;
 			grm.waveBar.updateConfig({ preset: { barDesign: design } });
 		});
 
-		const playerControlsWaveformBarSizeMenu = new Menu('Size');
-		playerControlsWaveformBarSizeMenu.createRadioSubMenu('Waveform', ['1', '2', '3', '4', '5'], grSet.waveformBarSizeWave, [1, 2, 3, 4, 5], (size) => {
+		const playerControlsWaveformBarSizeMenu = new Menu(Menu.i18nKey('Size'));
+		playerControlsWaveformBarSizeMenu.createRadioSubMenu(Menu.i18nKey('Waveform'), Menu.i18nKeys(['1', '2', '3', '4', '5']), grSet.waveformBarSizeWave, [1, 2, 3, 4, 5], (size) => {
 			grSet.waveformBarSizeWave = size;
 			grm.waveBar.updateConfig({ ui: { sizeWave: size } });
 		});
-		playerControlsWaveformBarSizeMenu.createRadioSubMenu('Bars', ['1', '2', '3', '4', '5'], grSet.waveformBarSizeBars, [1, 2, 3, 4, 5], (size) => {
+		playerControlsWaveformBarSizeMenu.createRadioSubMenu(Menu.i18nKey('Bars'), Menu.i18nKeys(['1', '2', '3', '4', '5']), grSet.waveformBarSizeBars, [1, 2, 3, 4, 5], (size) => {
 			grSet.waveformBarSizeBars = size;
 			grm.waveBar.updateConfig({ ui: { sizeBars: size } });
 		});
-		playerControlsWaveformBarSizeMenu.createRadioSubMenu('Dots', ['1', '2', '3', '4', '5'], grSet.waveformBarSizeDots, [1, 2, 3, 4, 5], (size) => {
+		playerControlsWaveformBarSizeMenu.createRadioSubMenu(Menu.i18nKey('Dots'), Menu.i18nKeys(['1', '2', '3', '4', '5']), grSet.waveformBarSizeDots, [1, 2, 3, 4, 5], (size) => {
 			grSet.waveformBarSizeDots = size;
 			grm.waveBar.updateConfig({ ui: { sizeDots: size } });
 		});
-		playerControlsWaveformBarSizeMenu.createRadioSubMenu('Halfbars', ['1', '2', '3', '4', '5'], grSet.waveformBarSizeHalf, [1, 2, 3, 4, 5], (size) => {
+		playerControlsWaveformBarSizeMenu.createRadioSubMenu(Menu.i18nKey('Halfbars'), Menu.i18nKeys(['1', '2', '3', '4', '5']), grSet.waveformBarSizeHalf, [1, 2, 3, 4, 5], (size) => {
 			grSet.waveformBarSizeHalf = size;
 			grm.waveBar.updateConfig({ ui: { sizeHalf: size } });
 		});
 		playerControlsWaveformBarSizeMenu.addSeparator();
-		playerControlsWaveformBarSizeMenu.addToggleItem('Normalize width', grSet, 'waveformBarSizeNormalize', () => {
+		playerControlsWaveformBarSizeMenu.addToggleItem(Menu.i18nKey('Normalize width'), grSet, 'waveformBarSizeNormalize', () => {
 			grm.waveBar.updateConfig({ ui: { sizeNormalizeWidth: grSet.waveformBarSizeNormalize } });
 		});
 		playerControlsWaveformBarSizeMenu.appendTo(playerControlsWaveformBarMenu);
 
-		const playerControlsWaveformBarDisplayMenu = new Menu(`Display${grSet.waveformBarPaint === 'full' && grSet.waveformBarMode !== 'visualizer' ? '\t(partial only)' : ''}`);
-		playerControlsWaveformBarDisplayMenu.addRadioItems(['Full', 'Partial'], grSet.waveformBarPaint, ['full', 'partial'], (paint) => {
+		const playerControlsWaveformBarDisplayMenu = new Menu(Menu.i18nKey(`Display${grSet.waveformBarPaint === 'full' && grSet.waveformBarMode !== 'visualizer' ? '\t(partial only)' : ''}`));
+		playerControlsWaveformBarDisplayMenu.addRadioItems(Menu.i18nKeys(['Full', 'Partial']), grSet.waveformBarPaint, ['full', 'partial'], (paint) => {
 			grSet.waveformBarPaint = paint;
 			grm.waveBar.updateConfig({ preset: { paintMode: paint } });
 		});
 		playerControlsWaveformBarDisplayMenu.addSeparator();
 
-		playerControlsWaveformBarDisplayMenu.addToggleItem(`Prepaint${grSet.waveformBarPaint === 'full' ? '\t(partial only)' : ''}`, grSet, 'waveformBarPrepaint', () => {
+		playerControlsWaveformBarDisplayMenu.addToggleItem(Menu.i18nKey(`Prepaint${grSet.waveformBarPaint === 'full' ? '\t(partial only)' : ''}`), grSet, 'waveformBarPrepaint', () => {
 			grm.waveBar.updateConfig({ preset: { prepaint: grSet.waveformBarPrepaint } });
 		}, grSet.waveformBarPaint === 'full');
 
 		const waveformBarPrepaintMenuDisabled = grSet.waveformBarPaint === 'full' || grSet.waveformBarMode === 'visualizer' || !grSet.waveformBarPrepaint;
-		playerControlsWaveformBarDisplayMenu.createRadioSubMenu('Prepaint front', ['  2 secs', '  5 secs', '10 secs', '     Full'], grSet.waveformBarPrepaintFront, [2, 5, 10, Infinity], (time) => {
+		playerControlsWaveformBarDisplayMenu.createRadioSubMenu(Menu.i18nKey('Prepaint front'), Menu.i18nKeys(['  2 secs', '  5 secs', '10 secs', '     Full']), grSet.waveformBarPrepaintFront, [2, 5, 10, Infinity], (time) => {
 			grSet.waveformBarPrepaintFront = time;
 			grm.waveBar.updateConfig({ preset: { prepaintFront: time } });
 		}, waveformBarPrepaintMenuDisabled);
 		playerControlsWaveformBarDisplayMenu.addSeparator();
 
-		playerControlsWaveformBarDisplayMenu.addToggleItem('Animate', grSet, 'waveformBarAnimate', () => {
+		playerControlsWaveformBarDisplayMenu.addToggleItem(Menu.i18nKey('Animate'), grSet, 'waveformBarAnimate', () => {
 			grm.waveBar.updateConfig({ preset: { animate: grSet.waveformBarAnimate } });
 		});
 
-		playerControlsWaveformBarDisplayMenu.addToggleItem(`Use BPM${grSet.waveformBarPaint === 'full' && grSet.waveformBarMode !== 'visualizer' ? '\t(partial only)' : ''}`, grSet, 'waveformBarBPM', () => {
+		playerControlsWaveformBarDisplayMenu.addToggleItem(Menu.i18nKey(`Use BPM${grSet.waveformBarPaint === 'full' && grSet.waveformBarMode !== 'visualizer' ? '\t(partial only)' : ''}`), grSet, 'waveformBarBPM', () => {
 			grm.waveBar.updateConfig({ preset: { useBPM: grSet.waveformBarBPM } });
 		}, !(grSet.waveformBarPaint === 'partial' && grSet.waveformBarPrepaint || grSet.waveformBarMode === 'visualizer'));
 
-		playerControlsWaveformBarDisplayMenu.addToggleItem('Invert halfbars', grSet, 'waveformBarInvertHalfbars', () => {
+		playerControlsWaveformBarDisplayMenu.addToggleItem(Menu.i18nKey('Invert halfbars'), grSet, 'waveformBarInvertHalfbars', () => {
 			grm.waveBar.updateConfig({ preset: { invertHalfbars: grSet.waveformBarInvertHalfbars } });
 		});
 		playerControlsWaveformBarDisplayMenu.addSeparator();
 
-		playerControlsWaveformBarDisplayMenu.addToggleItem('Show indicator', grSet, 'waveformBarIndicator', () => {
+		playerControlsWaveformBarDisplayMenu.addToggleItem(Menu.i18nKey('Show indicator'), grSet, 'waveformBarIndicator', () => {
 			grm.waveBar.updateConfig({ preset: { indicator: grSet.waveformBarIndicator } });
 		});
 		playerControlsWaveformBarDisplayMenu.appendTo(playerControlsWaveformBarMenu);
 
-		const playerControlsWaveformBarWheelMenu = new Menu('Mouse wheel');
-		playerControlsWaveformBarWheelMenu.createRadioSubMenu('Seek speed', grSet.waveformBarWheelSeekType === 'percentage' ?
+		const playerControlsWaveformBarWheelMenu = new Menu(Menu.i18nKey('Mouse wheel'));
+		playerControlsWaveformBarWheelMenu.createRadioSubMenu(Menu.i18nKey('Seek speed'), Menu.i18nKeys(grSet.waveformBarWheelSeekType === 'percentage' ?
 			['  1%', '  2%', '  3%', '  4%', '  5% (default)', '  6%', '  7%', '  8%', '  9%', '10%'] :
-			['  1 sec', '  2 sec', '  3 sec', '  4 sec', '  5 sec (default)', '  6 sec', '  7 sec', '  8 sec', '  9 sec', '10 sec'],
+			['  1 sec', '  2 sec', '  3 sec', '  4 sec', '  5 sec (default)', '  6 sec', '  7 sec', '  8 sec', '  9 sec', '10 sec']),
 			grSet.waveformBarWheelSeekSpeed, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], (speed) => {
 			grSet.waveformBarWheelSeekSpeed = speed;
 			grm.waveBar.updateConfig({ wheel: { seekSpeed: speed } });
 		});
-		playerControlsWaveformBarWheelMenu.createRadioSubMenu('Seek type', ['Seconds', 'Percentage'], grSet.waveformBarWheelSeekType, ['seconds', 'percentage'], (type) => {
+		playerControlsWaveformBarWheelMenu.createRadioSubMenu(Menu.i18nKey('Seek type'), Menu.i18nKeys(['Seconds', 'Percentage']), grSet.waveformBarWheelSeekType, ['seconds', 'percentage'], (type) => {
 			grSet.waveformBarWheelSeekType = type;
 			grm.waveBar.updateConfig({ wheel: { seekType: type } });
 		});
 		playerControlsWaveformBarWheelMenu.appendTo(playerControlsWaveformBarMenu);
 
-		const playerControlsWaveformBarRefreshMenu = new Menu(`Refresh rate${grSet.waveformBarPaint === 'full' && grSet.waveformBarMode !== 'visualizer' ? '\t(partial only)' : ''}`);
+		const playerControlsWaveformBarRefreshMenu = new Menu(Menu.i18nKey(`Refresh rate${grSet.waveformBarPaint === 'full' && grSet.waveformBarMode !== 'visualizer' ? '\t(partial only)' : ''}`));
 		const waveformBarRefreshMenuDisabled = grSet.waveformBarPaint === 'full' || grSet.waveformBarMode === 'visualizer' || !grSet.waveformBarPrepaint;
-		playerControlsWaveformBarRefreshMenu.addRadioItems(['  1 fps ~ 1000 ms (very slow CPU)', '  2 fps ~ 500 ms', '  3 fps ~ 333 ms', '  4 fps ~ 250 ms', '  5 fps ~ 200 ms', '  6 fps ~ 166 ms', '  7 fps ~ 142 ms', '  8 fps ~ 125 ms', '  9 fps ~ 111 ms', '10 fps ~ 100 ms', '12 fps ~ 83 ms', '15 fps ~ 67 ms', '20 fps ~ 50 ms', '25 fps ~ 40 ms', '30 fps ~ 33 ms', '45 fps ~ 22 ms', '60 fps ~ 17 ms (very fast CPU)'], grSet.waveformBarRefreshRate, [FPS._1, FPS._2, FPS._3, FPS._4, FPS._5, FPS._6, FPS._7, FPS._8, FPS._9, FPS._10, FPS._12, FPS._15, FPS._20, FPS._25, FPS._30, FPS._45, FPS._60], (rate) => {
+		playerControlsWaveformBarRefreshMenu.addRadioItems(Menu.i18nKeys(['  1 fps ~ 1000 ms (very slow CPU)', '  2 fps ~ 500 ms', '  3 fps ~ 333 ms', '  4 fps ~ 250 ms', '  5 fps ~ 200 ms', '  6 fps ~ 166 ms', '  7 fps ~ 142 ms', '  8 fps ~ 125 ms', '  9 fps ~ 111 ms', '10 fps ~ 100 ms', '12 fps ~ 83 ms', '15 fps ~ 67 ms', '20 fps ~ 50 ms', '25 fps ~ 40 ms', '30 fps ~ 33 ms', '45 fps ~ 22 ms', '60 fps ~ 17 ms (very fast CPU)']), grSet.waveformBarRefreshRate, [FPS._1, FPS._2, FPS._3, FPS._4, FPS._5, FPS._6, FPS._7, FPS._8, FPS._9, FPS._10, FPS._12, FPS._15, FPS._20, FPS._25, FPS._30, FPS._45, FPS._60], (rate) => {
 			grSet.waveformBarRefreshRate = rate;
 			grm.waveBar.updateConfig({ ui: { refreshRate: rate } });
 			grm.ui.setSeekbarRefresh(rate);
 		}, waveformBarRefreshMenuDisabled);
 		playerControlsWaveformBarRefreshMenu.addSeparator();
-		playerControlsWaveformBarRefreshMenu.addRadioItems(['Variable refresh rate (default)'], grSet.waveformBarRefreshRate, ['variable'], (rate) => {
+		playerControlsWaveformBarRefreshMenu.addRadioItems(Menu.i18nKeys(['Variable refresh rate (default)']), grSet.waveformBarRefreshRate, ['variable'], (rate) => {
 			grSet.waveformBarRefreshRate = rate;
 			grm.waveBar.updateConfig({ ui: { refreshRate: FPS._5 } });
 		}, waveformBarRefreshMenuDisabled);
@@ -1840,7 +1843,7 @@ class TopMenuOptions {
 	 * @protected
 	 */
 	playlistOptions(menu, context_menu) {
-		const playlistMenu = context_menu ? menu : new Menu('Playlist');
+		const playlistMenu = context_menu ? menu : new Menu(Menu.i18nKey('Playlist'));
 
 		const playlistCallback = () => {
 			grm.ui.setPlaylistSize();
@@ -1849,15 +1852,15 @@ class TopMenuOptions {
 
 		// * LAYOUT * //
 		if (grSet.layout === 'default') {
-			playlistMenu.createRadioSubMenu('Layout', ['Normal', 'Full'], grSet.playlistLayout, ['normal', 'full'], (width) => {
+			playlistMenu.createRadioSubMenu(Menu.i18nKey('Layout'), Menu.i18nKeys(['Normal', 'Full']), grSet.playlistLayout, ['normal', 'full'], (width) => {
 				grSet.playlistLayout = width;
 				grm.ui.initPlaylistLayoutState();
 			});
 		}
 
 		// * BACKGROUND * //
-		const playlistBackgroundMenu = new Menu('Background');
-		playlistBackgroundMenu.addToggleItem('Show image on background', grSet, 'playlistBgImg', () => {
+		const playlistBackgroundMenu = new Menu(Menu.i18nKey('Background'));
+		playlistBackgroundMenu.addToggleItem(Menu.i18nKey('Show image on background'), grSet, 'playlistBgImg', () => {
 			if (grSet.playlistBgImg) {
 				grm.bgImg.initBgImage('playlist');
 			} else {
@@ -1867,7 +1870,7 @@ class TopMenuOptions {
 			grm.ui.updatePlaylist();
 			window.Repaint();
 		});
-		playlistBackgroundMenu.addToggleItem('Show now playing rows only', grSet, 'playlistBgRowNowPlaying', () => {
+		playlistBackgroundMenu.addToggleItem(Menu.i18nKey('Show now playing rows only'), grSet, 'playlistBgRowNowPlaying', () => {
 			if (grSet.playlistBgRowNowPlaying) {
 				plSet.show_row_stripes = false;
 			}
@@ -1875,140 +1878,140 @@ class TopMenuOptions {
 			window.Repaint();
 		});
 		playlistBackgroundMenu.addSeparator();
-		playlistBackgroundMenu.addToggleItem('Cycle images', grSet, 'playlistBgImgCycle', () => {
+		playlistBackgroundMenu.addToggleItem(Menu.i18nKey('Cycle images'), grSet, 'playlistBgImgCycle', () => {
 			grm.bgImg.initBgImageCycle();
 			window.Repaint();
 		});
-		playlistBackgroundMenu.createRadioSubMenu('Cycle time', ['  5 sec', '10 sec', '15 sec (default)', '30 sec', '60 sec'], grSet.playlistBgImgCycleTime, [5, 10, 15, 30, 60], (time) => {
+		playlistBackgroundMenu.createRadioSubMenu(Menu.i18nKey('Cycle time'), Menu.i18nKeys(['  5 sec', '10 sec', '15 sec (default)', '30 sec', '60 sec']), grSet.playlistBgImgCycleTime, [5, 10, 15, 30, 60], (time) => {
 			grSet.playlistBgImgCycleTime = time;
 			grm.bgImg.initBgImageCycle();
 			window.Repaint();
 		});
 		playlistBackgroundMenu.addSeparator();
-		const playlistBackgroundImageSourceMenu = new Menu('Image source');
-		playlistBackgroundImageSourceMenu.addRadioItems(['Artist', 'Album', 'Custom'], grSet.playlistBgImgSource, ['artist', 'album', 'custom'], (source) => {
+		const playlistBackgroundImageSourceMenu = new Menu(Menu.i18nKey('Image source'));
+		playlistBackgroundImageSourceMenu.addRadioItems(Menu.i18nKeys(['Artist', 'Album', 'Custom']), grSet.playlistBgImgSource, ['artist', 'album', 'custom'], (source) => {
 			grSet.playlistBgImgSource = source;
 			grm.bgImg.initBgImage('playlist', true);
 			window.Repaint();
 		});
 		playlistBackgroundImageSourceMenu.addSeparator();
-		playlistBackgroundImageSourceMenu.addToggleItem('Filter album art images', grSet, 'playlistBgImgAlbumArtFilter', () => {
+		playlistBackgroundImageSourceMenu.addToggleItem(Menu.i18nKey('Filter album art images'), grSet, 'playlistBgImgAlbumArtFilter', () => {
 			window.Reload();
 		});
 		playlistBackgroundImageSourceMenu.appendTo(playlistBackgroundMenu);
-		playlistBackgroundMenu.createRadioSubMenu('Image scaling', ['Proportional', 'Filled', 'Stretched'], grSet.playlistBgImgScale, ['default', 'filled', 'stretched'], (scale) => {
+		playlistBackgroundMenu.createRadioSubMenu(Menu.i18nKey('Image scaling'), Menu.i18nKeys(['Proportional', 'Filled', 'Stretched']), grSet.playlistBgImgScale, ['default', 'filled', 'stretched'], (scale) => {
 			grSet.playlistBgImgScale = scale;
 			grm.bgImg.initBgImage('playlist', true);
 			window.Repaint();
 		});
-		playlistBackgroundMenu.createRadioSubMenu('Image opacity', ['100%', '90%', '80%', '70%', '60%', '50%', '40%', '30%', '20%', '10%'], grSet.playlistBgImgOpacity, [255, 230, 204, 178, 153, 128, 102, 76, 51, 25], value => {
+		playlistBackgroundMenu.createRadioSubMenu(Menu.i18nKey('Image opacity'), Menu.i18nKeys(['100%', '90%', '80%', '70%', '60%', '50%', '40%', '30%', '20%', '10%']), grSet.playlistBgImgOpacity, [255, 230, 204, 178, 153, 128, 102, 76, 51, 25], value => {
 			grSet.playlistBgImgOpacity = value;
 			window.Repaint();
 		});
 		playlistBackgroundMenu.addSeparator();
-		playlistBackgroundMenu.createRadioSubMenu('Row opacity', ['100%', '90%', '80%', '70%', '60%', '50%', '40%', '30%', '20%', '10%'], grSet.playlistBgRowOpacity, [255, 230, 204, 178, 153, 128, 102, 76, 51, 25], value => {
+		playlistBackgroundMenu.createRadioSubMenu(Menu.i18nKey('Row opacity'), Menu.i18nKeys(['100%', '90%', '80%', '70%', '60%', '50%', '40%', '30%', '20%', '10%']), grSet.playlistBgRowOpacity, [255, 230, 204, 178, 153, 128, 102, 76, 51, 25], value => {
 			grSet.playlistBgRowOpacity = value;
 			grm.ui.updatePlaylist();
 		});
 		playlistBackgroundMenu.appendTo(playlistMenu);
 
 		// * PLAYLIST MANAGER * //
-		const playlistManagerMenu = new Menu('Playlist manager');
-		const playlistManagerShowMenu = new Menu('Show playlist manager');
-		playlistManagerShowMenu.addToggleItem('Default', grSet, 'showPlaylistManager_default', playlistCallback);
-		playlistManagerShowMenu.addToggleItem('Artwork', grSet, 'showPlaylistManager_artwork', playlistCallback);
-		playlistManagerShowMenu.addToggleItem('Compact', grSet, 'showPlaylistManager_compact', playlistCallback);
+		const playlistManagerMenu = new Menu(Menu.i18nKey('Playlist manager'));
+		const playlistManagerShowMenu = new Menu(Menu.i18nKey('Show playlist manager'));
+		playlistManagerShowMenu.addToggleItem(Menu.i18nKey('Default'), grSet, 'showPlaylistManager_default', playlistCallback);
+		playlistManagerShowMenu.addToggleItem(Menu.i18nKey('Artwork'), grSet, 'showPlaylistManager_artwork', playlistCallback);
+		playlistManagerShowMenu.addToggleItem(Menu.i18nKey('Compact'), grSet, 'showPlaylistManager_compact', playlistCallback);
 		playlistManagerShowMenu.appendTo(playlistManagerMenu);
-		playlistManagerMenu.addToggleItem('Show playlist history', grSet, 'showPlaylistHistory',  () => { window.Repaint(); });
-		playlistManagerMenu.addToggleItem('Auto-hide', grSet, 'autoHidePlman',  () => { grm.ui.initTheme(); });
+		playlistManagerMenu.addToggleItem(Menu.i18nKey('Show playlist history'), grSet, 'showPlaylistHistory',  () => { window.Repaint(); });
+		playlistManagerMenu.addToggleItem(Menu.i18nKey('Auto-hide'), grSet, 'autoHidePlman',  () => { grm.ui.initTheme(); });
 		playlistManagerMenu.appendTo(playlistMenu);
 
 		// * ALBUM HEADER * //
-		const playlistAlbumMenu = new Menu('Album header');
-		const playlistAlbumArtMenu = new Menu('Album art');
-		playlistAlbumArtMenu.addToggleItem('Show', plSet, 'show_album_art', () => { grm.ui.updatePlaylist(); });
-		playlistAlbumArtMenu.addToggleItem('Auto-hide when no cover', plSet, 'auto_album_art', () => { grm.ui.updatePlaylist(); });
+		const playlistAlbumMenu = new Menu(Menu.i18nKey('Album header'));
+		const playlistAlbumArtMenu = new Menu(Menu.i18nKey('Album art'));
+		playlistAlbumArtMenu.addToggleItem(Menu.i18nKey('Show'), plSet, 'show_album_art', () => { grm.ui.updatePlaylist(); });
+		playlistAlbumArtMenu.addToggleItem(Menu.i18nKey('Auto-hide when no cover'), plSet, 'auto_album_art', () => { grm.ui.updatePlaylist(); });
 		playlistAlbumArtMenu.appendTo(playlistAlbumMenu);
 		playlistAlbumMenu.addSeparator();
 
-		playlistAlbumMenu.addToggleItem('Album header', plSet, 'show_header', () => {
+		playlistAlbumMenu.addToggleItem(Menu.i18nKey('Album header'), plSet, 'show_header', () => {
 			grm.ui.updatePlaylist();
 		});
-		playlistAlbumMenu.addToggleItem('Compact header', plSet, 'use_compact_header', () => {
+		playlistAlbumMenu.addToggleItem(Menu.i18nKey('Compact header'), plSet, 'use_compact_header', () => {
 			PlaylistRescale(true);
 			grm.ui.initPlaylist();
 			grm.ui.setPlaylistSize();
 			window.Repaint();
 		}, !plSet.show_header);
-		playlistAlbumMenu.addToggleItem('Auto collapse and expand', plSet, 'auto_collapse', () => {
+		playlistAlbumMenu.addToggleItem(Menu.i18nKey('Auto collapse and expand'), plSet, 'auto_collapse', () => {
 			grm.ui.initPlaylist();
 			grm.ui.setPlaylistSize();
 		});
 		playlistAlbumMenu.addSeparator();
-		playlistAlbumMenu.addToggleItem('Ctrl+click to follow hyperlinks', grSet, 'hyperlinksCtrlClick');
+		playlistAlbumMenu.addToggleItem(Menu.i18nKey('Ctrl+click to follow hyperlinks'), grSet, 'hyperlinksCtrlClick');
 		playlistAlbumMenu.addSeparator();
-		playlistAlbumMenu.addToggleItem('Flip header rows', grSet, 'headerFlipRows', () => {
+		playlistAlbumMenu.addToggleItem(Menu.i18nKey('Flip header rows'), grSet, 'headerFlipRows', () => {
 			grm.ui.initPlaylist();
 			grm.ui.setPlaylistSize();
 		});
 		playlistAlbumMenu.addSeparator();
-		playlistAlbumMenu.addToggleItem('Show disc sub-header', plSet, 'show_disc_header', () => { grm.ui.updatePlaylist(); });
-		playlistAlbumMenu.addToggleItem('Show group info', plSet, 'show_group_info', () => { pl.playlist.clear_cache(); grm.ui.updatePlaylist(); });
-		playlistAlbumMenu.addToggleItem('Show bit depth and sample rate always', grCfg.settings, 'playlistShowBitSampleAlways', () => { pl.playlist.clear_cache(); grm.ui.updatePlaylist(); });
-		playlistAlbumMenu.addToggleItem('Show long release date (YYYY-MM-DD)', grSet, 'showPlaylistFullDate', () => { grm.ui.updatePlaylist(); });
+		playlistAlbumMenu.addToggleItem(Menu.i18nKey('Show disc sub-header'), plSet, 'show_disc_header', () => { grm.ui.updatePlaylist(); });
+		playlistAlbumMenu.addToggleItem(Menu.i18nKey('Show group info'), plSet, 'show_group_info', () => { pl.playlist.clear_cache(); grm.ui.updatePlaylist(); });
+		playlistAlbumMenu.addToggleItem(Menu.i18nKey('Show bit depth and sample rate always'), grCfg.settings, 'playlistShowBitSampleAlways', () => { pl.playlist.clear_cache(); grm.ui.updatePlaylist(); });
+		playlistAlbumMenu.addToggleItem(Menu.i18nKey('Show long release date (YYYY-MM-DD)'), grSet, 'showPlaylistFullDate', () => { grm.ui.updatePlaylist(); });
 		playlistAlbumMenu.addSeparator();
-		playlistAlbumMenu.addToggleItem('Show rating', plSet, 'show_rating_header', () => {pl.playlist.clear_cache(); grm.ui.updatePlaylist(); });
-		playlistAlbumMenu.addToggleItem('Show PLR value', plSet, 'show_PLR_header', () => { pl.playlist.clear_cache(); grm.ui.updatePlaylist(); });
+		playlistAlbumMenu.addToggleItem(Menu.i18nKey('Show rating'), plSet, 'show_rating_header', () => {pl.playlist.clear_cache(); grm.ui.updatePlaylist(); });
+		playlistAlbumMenu.addToggleItem(Menu.i18nKey('Show PLR value'), plSet, 'show_PLR_header', () => { pl.playlist.clear_cache(); grm.ui.updatePlaylist(); });
 		playlistAlbumMenu.addSeparator();
-		playlistAlbumMenu.addItem('Customize header info', false, () => { grm.inputBox.playlistCustomHeaderInfo(); pl.playlist.clear_cache(); grm.ui.updatePlaylist(); });
+		playlistAlbumMenu.addItem(Menu.i18nKey('Customize header info'), false, () => { grm.inputBox.playlistCustomHeaderInfo(); pl.playlist.clear_cache(); grm.ui.updatePlaylist(); });
 		playlistAlbumMenu.appendTo(playlistMenu);
 
 		// * TRACK ROW * //
-		const rowsMenu = new Menu('Track row');
-		rowsMenu.addToggleItem('Show row stripes', plSet, 'show_row_stripes', () => {
+		const rowsMenu = new Menu(Menu.i18nKey('Track row'));
+		rowsMenu.addToggleItem(Menu.i18nKey('Show row stripes'), plSet, 'show_row_stripes', () => {
 			if (plSet.show_row_stripes) {
 				grSet.playlistBgRowNowPlaying = false;
 			}
 			playlistCallback();
 		});
 		rowsMenu.addSeparator();
-		rowsMenu.addToggleItem('Show play count', plSet, 'show_playcount', playlistCallback);
-		rowsMenu.addToggleItem('Show queue position', plSet, 'show_queue_position', playlistCallback);
+		rowsMenu.addToggleItem(Menu.i18nKey('Show play count'), plSet, 'show_playcount', playlistCallback);
+		rowsMenu.addToggleItem(Menu.i18nKey('Show queue position'), plSet, 'show_queue_position', playlistCallback);
 		rowsMenu.addSeparator();
-		rowsMenu.addToggleItem('Show rating', plSet, 'show_rating', playlistCallback);
-		rowsMenu.addToggleItem('Show rating from tags', plSet, 'use_rating_from_tags', () => {
+		rowsMenu.addToggleItem(Menu.i18nKey('Show rating'), plSet, 'show_rating', playlistCallback);
+		rowsMenu.addToggleItem(Menu.i18nKey('Show rating from tags'), plSet, 'use_rating_from_tags', () => {
 			pl.playlist.clear_cache();
 			grm.ui.updatePlaylist();
 		});
-		rowsMenu.addToggleItem('Show rating grid', grSet, 'showPlaylistRatingGrid', playlistCallback);
+		rowsMenu.addToggleItem(Menu.i18nKey('Show rating grid'), grSet, 'showPlaylistRatingGrid', playlistCallback);
 		rowsMenu.addSeparator();
-		rowsMenu.addToggleItem('Show PLR value', plSet, 'show_PLR', playlistCallback);
+		rowsMenu.addToggleItem(Menu.i18nKey('Show PLR value'), plSet, 'show_PLR', playlistCallback);
 		rowsMenu.addSeparator();
-		rowsMenu.addToggleItem('Show track numbers', grSet, 'showPlaylistTrackNumbers', () => { grSet.showPlaylistIndexNumbers = false; grm.ui.updatePlaylist(); });
-		rowsMenu.addToggleItem('Show index numbers', grSet, 'showPlaylistIndexNumbers', () => { grSet.showPlaylistTrackNumbers = false; grm.ui.updatePlaylist(); });
+		rowsMenu.addToggleItem(Menu.i18nKey('Show track numbers'), grSet, 'showPlaylistTrackNumbers', () => { grSet.showPlaylistIndexNumbers = false; grm.ui.updatePlaylist(); });
+		rowsMenu.addToggleItem(Menu.i18nKey('Show index numbers'), grSet, 'showPlaylistIndexNumbers', () => { grSet.showPlaylistTrackNumbers = false; grm.ui.updatePlaylist(); });
 		rowsMenu.addSeparator();
-		rowsMenu.addToggleItem('Show artist name on difference', grSet, 'showDifferentArtist', () => { grm.ui.updatePlaylist(); });
-		rowsMenu.addToggleItem('Show artist name in all rows', grSet, 'showArtistPlaylistRows', () => { grm.ui.updatePlaylist(); });
-		rowsMenu.addToggleItem('Show album title in all rows', grSet, 'showAlbumPlaylistRows', () => { grm.ui.updatePlaylist(); });
-		rowsMenu.addToggleItem('Show vinyl style numbering if available', grSet, 'showVinylNums', () => { grm.ui.updatePlaylist(); });
-		rowsMenu.addToggleItem('Show last.fm scrobbles on no local plays', grSet, 'lastFmScrobblesFallback', () => { grm.ui.updatePlaylist(); });
+		rowsMenu.addToggleItem(Menu.i18nKey('Show artist name on difference'), grSet, 'showDifferentArtist', () => { grm.ui.updatePlaylist(); });
+		rowsMenu.addToggleItem(Menu.i18nKey('Show artist name in all rows'), grSet, 'showArtistPlaylistRows', () => { grm.ui.updatePlaylist(); });
+		rowsMenu.addToggleItem(Menu.i18nKey('Show album title in all rows'), grSet, 'showAlbumPlaylistRows', () => { grm.ui.updatePlaylist(); });
+		rowsMenu.addToggleItem(Menu.i18nKey('Show vinyl style numbering if available'), grSet, 'showVinylNums', () => { grm.ui.updatePlaylist(); });
+		rowsMenu.addToggleItem(Menu.i18nKey('Show last.fm scrobbles on no local plays'), grSet, 'lastFmScrobblesFallback', () => { grm.ui.updatePlaylist(); });
 		rowsMenu.addSeparator();
-		rowsMenu.addToggleItem('Row mouse hover', grSet, 'playlistRowHover', () => { window.Repaint(); });
+		rowsMenu.addToggleItem(Menu.i18nKey('Row mouse hover'), grSet, 'playlistRowHover', () => { window.Repaint(); });
 		rowsMenu.addSeparator();
-		rowsMenu.createRadioSubMenu('Playback time display', ['Default', 'Remaining', 'Percent'],
+		rowsMenu.createRadioSubMenu(Menu.i18nKey('Playback time display'), Menu.i18nKeys(['Default', 'Remaining', 'Percent']),
 			grSet.playlistPlaybackTimeDisplay, ['default', 'remaining', 'percent'], (type) => {
 			grSet.playlistPlaybackTimeDisplay = type;
 			window.Repaint();
 		});
 		rowsMenu.addSeparator();
-		rowsMenu.addItem('Customize track row', false, () => { grm.inputBox.playlistCustomTrackRow(); grm.ui.updatePlaylist(); });
+		rowsMenu.addItem(Menu.i18nKey('Customize track row'), false, () => { grm.inputBox.playlistCustomTrackRow(); grm.ui.updatePlaylist(); });
 		rowsMenu.appendTo(playlistMenu);
 
 		// * SORT ORDER * //
-		const playlistSortOrderMenu = new Menu('Sort order');
-		playlistSortOrderMenu.addToggleItem('Always auto-sort', grSet, 'playlistSortOrderAuto');
+		const playlistSortOrderMenu = new Menu(Menu.i18nKey('Sort order'));
+		playlistSortOrderMenu.addToggleItem(Menu.i18nKey('Always auto-sort'), grSet, 'playlistSortOrderAuto');
 		playlistSortOrderMenu.addSeparator();
-		playlistSortOrderMenu.addItem('Sort by...', false, () => { fb.RunMainMenuCommand('Edit/Sort/Sort by...'); grm.ui.updatePlaylist(); });
+		playlistSortOrderMenu.addItem(Menu.i18nKey('Sort by...'), false, () => { fb.RunMainMenuCommand('Edit/Sort/Sort by...'); grm.ui.updatePlaylist(); });
 		playlistSortOrderMenu.addSeparator();
 
 		const setSorting = () => {
@@ -2026,14 +2029,14 @@ class TopMenuOptions {
 		// Remove direction from saved order for radio item checking
 		if (savedOrderWithDirection) savedOrder = savedOrder.slice(0, -4);
 
-		playlistSortOrderMenu.addRadioItems(['Order by ascending', 'Order by descending'], grSet.playlistSortOrderDirection, ['_asc', '_dsc'], (direction) => {
+		playlistSortOrderMenu.addRadioItems(Menu.i18nKeys(['Order by ascending', 'Order by descending']), grSet.playlistSortOrderDirection, ['_asc', '_dsc'], (direction) => {
 			grSet.playlistSortOrder = `${savedOrder}${savedOrderWithDirection ? direction : ''}`;
 			setSorting();
 		}, !savedOrderWithDirection);
 
 		playlistSortOrderMenu.addSeparator();
 
-		playlistSortOrderMenu.addRadioItems(['Default', 'Artist | date', 'Artist rating', 'Artist playcount', 'Album', 'Album rating', 'Album playcount', 'Track', 'Track number', 'Track rating', 'Track playcount', 'Year', 'Genre', 'Label', 'Country', 'File path', 'Custom'], savedOrder,
+		playlistSortOrderMenu.addRadioItems(Menu.i18nKeys(['Default', 'Artist | date', 'Artist rating', 'Artist playcount', 'Album', 'Album rating', 'Album playcount', 'Track', 'Track number', 'Track rating', 'Track playcount', 'Year', 'Genre', 'Label', 'Country', 'File path', 'Custom']), savedOrder,
 			['default', 'artistDate', 'artistRating', 'artistPlaycount', 'albumTitle', 'albumRating', 'albumPlaycount', 'trackTitle', 'trackNumber', 'trackRating', 'trackPlaycount', 'year', 'genre', 'label', 'country', 'filePath', 'custom'], (order) => {
 			savedOrderWithDirection = sortOrderWithDirection.includes(order);
 			savedOrder = order;
@@ -2043,12 +2046,12 @@ class TopMenuOptions {
 		}, false, !grSet.playlistSortOrderAuto);
 		playlistSortOrderMenu.addSeparator();
 
-		playlistSortOrderMenu.addItem('Randomize', false, () => { fb.RunMainMenuCommand('Edit/Sort/Randomize'); grm.ui.updatePlaylist(); });
-		playlistSortOrderMenu.addItem('Reverse', false, () => { fb.RunMainMenuCommand('Edit/Sort/Reverse'); grm.ui.updatePlaylist(); });
+		playlistSortOrderMenu.addItem(Menu.i18nKey('Randomize'), false, () => { fb.RunMainMenuCommand('Edit/Sort/Randomize'); grm.ui.updatePlaylist(); });
+		playlistSortOrderMenu.addItem(Menu.i18nKey('Reverse'), false, () => { fb.RunMainMenuCommand('Edit/Sort/Reverse'); grm.ui.updatePlaylist(); });
 		playlistSortOrderMenu.addSeparator();
-		playlistSortOrderMenu.addItem('Save', false, () => { fb.RunMainMenuCommand('File/Save playlist...'); grm.ui.updatePlaylist(); });
-		playlistSortOrderMenu.addItem('Load', false, () => { fb.RunMainMenuCommand('File/Load playlist...'); grm.ui.updatePlaylist(); });
-		playlistSortOrderMenu.addItem('Undo', false, () => { fb.RunMainMenuCommand('Edit/Undo'); grm.ui.updatePlaylist(); });
+		playlistSortOrderMenu.addItem(Menu.i18nKey('Save'), false, () => { fb.RunMainMenuCommand('File/Save playlist...'); grm.ui.updatePlaylist(); });
+		playlistSortOrderMenu.addItem(Menu.i18nKey('Load'), false, () => { fb.RunMainMenuCommand('File/Load playlist...'); grm.ui.updatePlaylist(); });
+		playlistSortOrderMenu.addItem(Menu.i18nKey('Undo'), false, () => { fb.RunMainMenuCommand('Edit/Undo'); grm.ui.updatePlaylist(); });
 
 		playlistSortOrderMenu.appendTo(playlistMenu);
 
@@ -2062,11 +2065,11 @@ class TopMenuOptions {
 	 * @protected
 	 */
 	detailsOptions(menu, context_menu) {
-		const detailsMenu = context_menu ? menu : new Menu('Details');
+		const detailsMenu = context_menu ? menu : new Menu(Menu.i18nKey('Details'));
 
 		if (grSet.layout === 'default') {
-			const discArtMenu = new Menu('Disc art');
-			const displayDiscArtMenu = new Menu('Disc art placeholder');
+			const discArtMenu = new Menu(Menu.i18nKey('Disc art'));
+			const displayDiscArtMenu = new Menu(Menu.i18nKey('Disc art placeholder'));
 
 			const setDiscArtStub = (discArt) => {
 				grSet.discArtStub = discArt;
@@ -2078,13 +2081,13 @@ class TopMenuOptions {
 			};
 
 			// * DISC ART PLACEHOLDER * //
-			displayDiscArtMenu.addToggleItem('Show placeholder if no disc art found', grSet, 'showDiscArtStub', () => {
+			displayDiscArtMenu.addToggleItem(Menu.i18nKey('Show placeholder if no disc art found'), grSet, 'showDiscArtStub', () => {
 				grSet.noDiscArtStub = false;
 				grm.ui.fetchNewArtwork(fb.GetNowPlaying());
 				window.Repaint();
 			}, !grSet.displayDiscArt);
 			displayDiscArtMenu.addSeparator();
-			displayDiscArtMenu.addToggleItem('No placeholder', grSet, 'noDiscArtStub', () => {
+			displayDiscArtMenu.addToggleItem(Menu.i18nKey('No placeholder'), grSet, 'noDiscArtStub', () => {
 				grSet.showDiscArtStub = false;
 				grm.details.discArt = grm.details.disposeDiscArt(grm.details.discArt);
 				grm.details.discArtCover = grm.details.disposeDiscArt(grm.details.discArtCover);
@@ -2094,30 +2097,30 @@ class TopMenuOptions {
 			}, !grSet.displayDiscArt);
 			displayDiscArtMenu.addSeparator();
 
-			const discArtCommonMenu = new Menu('Common');
-			discArtCommonMenu.addRadioItems(['Common - CD - Album cover', 'Common - CD - White', 'Common - CD - Black', 'Common - CD - Blank', 'Common - CD - Transparent'],
+			const discArtCommonMenu = new Menu(Menu.i18nKey('Common'));
+			discArtCommonMenu.addRadioItems(Menu.i18nKeys(['Common - CD - Album cover', 'Common - CD - White', 'Common - CD - Black', 'Common - CD - Blank', 'Common - CD - Transparent']),
 				grSet.discArtStub, ['cdAlbumCover', 'cdWhite', 'cdBlack', 'cdBlank', 'cdTrans'], (discArt) => {
 				setDiscArtStub(discArt);
 			}, !grSet.displayDiscArt);
-			discArtCommonMenu.addRadioItems(['Common - Vinyl - Album cover', 'Common - Vinyl - White', 'Common - Vinyl - Void', 'Common - Vinyl - Cold fusion', 'Common - Vinyl - Ring of fire', 'Common - Vinyl - Maple', 'Common - Vinyl - Black', 'Common - Vinyl - Black hole', 'Common - Vinyl - Ebony', 'Common - Vinyl - Transparent'],
+			discArtCommonMenu.addRadioItems(Menu.i18nKeys(['Common - Vinyl - Album cover', 'Common - Vinyl - White', 'Common - Vinyl - Void', 'Common - Vinyl - Cold fusion', 'Common - Vinyl - Ring of fire', 'Common - Vinyl - Maple', 'Common - Vinyl - Black', 'Common - Vinyl - Black hole', 'Common - Vinyl - Ebony', 'Common - Vinyl - Transparent']),
 				grSet.discArtStub, ['vinylAlbumCover', 'vinylWhite', 'vinylVoid', 'vinylColdFusion', 'vinylRingOfFire', 'vinylMaple', 'vinylBlack', 'vinylBlackHole', 'vinylEbony', 'vinylTrans'], (discArt) => {
 				setDiscArtStub(discArt);
 			}, !grSet.displayDiscArt);
 			discArtCommonMenu.appendTo(displayDiscArtMenu);
 
-			const discArtThemeMenu = new Menu('Theme');
-			discArtThemeMenu.addRadioItems(['Theme - CD - Blue', 'Theme - CD - Dark blue', 'Theme - CD - Red', 'Theme - CD - Cream', 'Theme - CD - Neon blue', 'Theme - CD - Neon green', 'Theme - CD - Neon red', 'Theme - CD - Neon gold'],
+			const discArtThemeMenu = new Menu(Menu.i18nKey('Theme'));
+			discArtThemeMenu.addRadioItems(Menu.i18nKeys(['Theme - CD - Blue', 'Theme - CD - Dark blue', 'Theme - CD - Red', 'Theme - CD - Cream', 'Theme - CD - Neon blue', 'Theme - CD - Neon green', 'Theme - CD - Neon red', 'Theme - CD - Neon gold']),
 				grSet.discArtStub, ['themeCdBlue', 'themeCdDarkBlue', 'themeCdRed', 'themeCdCream', 'themeCdNblue', 'themeCdNgreen', 'themeCdNred', 'themeCdNgold'], (discArt) => {
 				setDiscArtStub(discArt);
 			}, !grSet.displayDiscArt);
-			discArtThemeMenu.addRadioItems(['Theme - Vinyl - Blue', 'Theme - Vinyl - Dark blue', 'Theme - Vinyl - Red', 'Theme - Vinyl - Cream', 'Theme - Vinyl - Neon blue', 'Theme - Vinyl - Neon green', 'Theme - Vinyl - Neon red', 'Theme - Vinyl - Neon gold'],
+			discArtThemeMenu.addRadioItems(Menu.i18nKeys(['Theme - Vinyl - Blue', 'Theme - Vinyl - Dark blue', 'Theme - Vinyl - Red', 'Theme - Vinyl - Cream', 'Theme - Vinyl - Neon blue', 'Theme - Vinyl - Neon green', 'Theme - Vinyl - Neon red', 'Theme - Vinyl - Neon gold']),
 				grSet.discArtStub, ['themeVinylBlue', 'themeVinylDarkBlue', 'themeVinylRed', 'themeVinylCream', 'themeVinylNblue', 'themeVinylNgreen', 'themeVinylNred', 'themeVinylNgold'], (discArt) => {
 				setDiscArtStub(discArt);
 			}, !grSet.displayDiscArt);
 			discArtThemeMenu.appendTo(displayDiscArtMenu);
 
 			// * DISC ART CUSTOM PLACEHOLDERS * //
-			const discArtCustomMenu = new Menu('Custom');
+			const discArtCustomMenu = new Menu(Menu.i18nKey('Custom'));
 			const customDiscArtLabels = [];
 			const customDiscArtValues = [];
 			for (const key in grCfg.customDiscArtStub) {
@@ -2135,7 +2138,7 @@ class TopMenuOptions {
 					}
 				}
 			}
-			discArtCustomMenu.addRadioItems(customDiscArtLabels, grSet.discArtStub, customDiscArtValues, (discArt) => {
+			discArtCustomMenu.addRadioItems(customDiscArtLabels.map(Menu.rawLabel), grSet.discArtStub, customDiscArtValues, (discArt) => {
 				grSet.discArtStub = discArt;
 				grSet.noDiscArtStub = false;
 				grPath.discArtCustomStub = `${fb.ProfilePath}georgia-reborn\\images\\custom\\discart\\${grSet.discArtStub}.png`;
@@ -2150,7 +2153,7 @@ class TopMenuOptions {
 			displayDiscArtMenu.appendTo(discArtMenu);
 
 			// * DISC ART OPTIONS * //
-			discArtMenu.addToggleItem('Display disc art', grSet, 'displayDiscArt', () => {
+			discArtMenu.addToggleItem(Menu.i18nKey('Display disc art'), grSet, 'displayDiscArt', () => {
 				grm.details.clearCache('discArt');
 				grm.details.clearCache('metrics', 'cachedLabelLastLeftEdge'); // resize labels
 				grm.details.clearTimer();
@@ -2159,12 +2162,12 @@ class TopMenuOptions {
 				window.Repaint();
 			});
 
-			discArtMenu.addToggleItem('Display disc art above cover', grSet, 'discArtOnTop', () => {
+			discArtMenu.addToggleItem(Menu.i18nKey('Display disc art above cover'), grSet, 'discArtOnTop', () => {
 				grSet.detailsAlbumArtDiscAreaOpacity = 255;
 				window.Repaint();
 			}, !grSet.displayDiscArt);
 			discArtMenu.addSeparator();
-			discArtMenu.addToggleItem('Spin disc art while songs play (increases memory and CPU)', grSet, 'spinDiscArt', () => {
+			discArtMenu.addToggleItem(Menu.i18nKey('Spin disc art while songs play (increases memory and CPU)'), grSet, 'spinDiscArt', () => {
 				if (grSet.spinDiscArt) {
 					grm.details.setDiscArtRotationTimer();
 				} else {
@@ -2172,40 +2175,40 @@ class TopMenuOptions {
 					grm.details.discArtArray = [];
 				}
 			});
-			discArtMenu.createRadioSubMenu('# Rotation images (memory usage/rotational speed)', ['  36 (10 degrees)', '  45 (8 degrees)', '  60 (6 degrees)', '  72 (5 degrees) (default)', '  90 (4 degrees)', '120 (3 degrees)', '180 (2 degrees)'], grSet.spinDiscArtImageCount, [36, 45, 60, 72, 90, 120, 180], (count) => {
+			discArtMenu.createRadioSubMenu(Menu.i18nKey('# Rotation images (memory usage/rotational speed)'), Menu.i18nKeys(['  36 (10 degrees)', '  45 (8 degrees)', '  60 (6 degrees)', '  72 (5 degrees) (default)', '  90 (4 degrees)', '120 (3 degrees)', '180 (2 degrees)']), grSet.spinDiscArtImageCount, [36, 45, 60, 72, 90, 120, 180], (count) => {
 				grSet.spinDiscArtImageCount = count;
 				grm.artCache.discArtImgMaxRes = grm.artCache.setDiscArtMaxResolution(grSet.spinDiscArtImageCount);
 				grm.details.initDiscArt();
 				window.Repaint();
 			}, !grSet.spinDiscArt);
-			discArtMenu.createRadioSubMenu('Spinning disc art redraw speed', ['250ms (very slow CPU)', '200ms', '150ms', '125ms', '100ms', '  75ms (default)', '  50ms', '  40ms', '  30ms', '  20ms', '  10ms (very fast CPU)'], grSet.spinDiscArtRedrawInterval, [250, 200, 150, 125, 100, 75, 50, 40, 30, 20, 10], interval => {
+			discArtMenu.createRadioSubMenu(Menu.i18nKey('Spinning disc art redraw speed'), Menu.i18nKeys(['250ms (very slow CPU)', '200ms', '150ms', '125ms', '100ms', '  75ms (default)', '  50ms', '  40ms', '  30ms', '  20ms', '  10ms (very fast CPU)']), grSet.spinDiscArtRedrawInterval, [250, 200, 150, 125, 100, 75, 50, 40, 30, 20, 10], interval => {
 				grSet.spinDiscArtRedrawInterval = interval;
 				grm.details.setDiscArtRotationTimer();
 			}, !grSet.spinDiscArt);
 			discArtMenu.addSeparator();
-			discArtMenu.addToggleItem('Rotate disc art as tracks change', grSet, 'rotateDiscArt', () => { window.Repaint(); }, !grSet.displayDiscArt || grSet.spinDiscArt);
-			discArtMenu.createRadioSubMenu('Disc art rotation amount', ['2 degrees', '3 degrees', '4 degrees', '5 degrees'], parseInt(grSet.rotationAmt), [2, 3, 4, 5], (rot) => {
+			discArtMenu.addToggleItem(Menu.i18nKey('Rotate disc art as tracks change'), grSet, 'rotateDiscArt', () => { window.Repaint(); }, !grSet.displayDiscArt || grSet.spinDiscArt);
+			discArtMenu.createRadioSubMenu(Menu.i18nKey('Disc art rotation amount'), Menu.i18nKeys(['2 degrees', '3 degrees', '4 degrees', '5 degrees']), parseInt(grSet.rotationAmt), [2, 3, 4, 5], (rot) => {
 				grSet.rotationAmt = rot;
 				grm.details.setDiscArtRotation();
 				window.Repaint();
 			}, !grSet.rotateDiscArt || grSet.spinDiscArt);
 			discArtMenu.appendTo(detailsMenu);
 
-			discArtMenu.createRadioSubMenu('Disc art display amount', ['Auto (Needs enough width)', '50%  (Needs enough width, default)', '45%', '40%', '35%', '30%', '25%', '20%', '15%', '10%'], grSet.discArtDisplayAmount, [1, 0.5, 0.455, 0.4, 0.35, 0.3, 0.25, 0.2, 0.15, 0.1], amount => {
+			discArtMenu.createRadioSubMenu(Menu.i18nKey('Disc art display amount'), Menu.i18nKeys(['Auto (Needs enough width)', '50%  (Needs enough width, default)', '45%', '40%', '35%', '30%', '25%', '20%', '15%', '10%']), grSet.discArtDisplayAmount, [1, 0.5, 0.455, 0.4, 0.35, 0.3, 0.25, 0.2, 0.15, 0.1], amount => {
 				grSet.discArtDisplayAmount = amount;
 				grm.ui.resizeArtwork(true);
 				window.Repaint();
 			});
 
 			// * DISC ART ALBUM ART * //
-			const albumArtOpacityMenu = new Menu('Album art');
-			albumArtOpacityMenu.createRadioSubMenu('Full artwork opacity (fast CPU needed when disc art spinning)', ['100%', '90%', '80%', '70%', '60%', '50%', '40%', '30%', '20%', '10%'], grSet.detailsAlbumArtOpacity, [255, 230, 204, 178, 153, 128, 102, 76, 51, 25], value => {
+			const albumArtOpacityMenu = new Menu(Menu.i18nKey('Album art'));
+			albumArtOpacityMenu.createRadioSubMenu(Menu.i18nKey('Full artwork opacity (fast CPU needed when disc art spinning)'), Menu.i18nKeys(['100%', '90%', '80%', '70%', '60%', '50%', '40%', '30%', '20%', '10%']), grSet.detailsAlbumArtOpacity, [255, 230, 204, 178, 153, 128, 102, 76, 51, 25], value => {
 				grSet.detailsAlbumArtOpacity = value;
 				grSet.detailsAlbumArtDiscAreaOpacity = 255;
 				grSet.discArtOnTop = false;
 				window.Repaint();
 			});
-			albumArtOpacityMenu.createRadioSubMenu('Disc area opacity (very fast CPU needed when disc art spinning)', ['100%', '90%', '80%', '70%', '60%', '50%', '40%', '30%', '20%', '10%'], grSet.detailsAlbumArtDiscAreaOpacity, [255, 230, 204, 178, 153, 128, 102, 76, 51, 25], value => {
+			albumArtOpacityMenu.createRadioSubMenu(Menu.i18nKey('Disc area opacity (very fast CPU needed when disc art spinning)'), Menu.i18nKeys(['100%', '90%', '80%', '70%', '60%', '50%', '40%', '30%', '20%', '10%']), grSet.detailsAlbumArtDiscAreaOpacity, [255, 230, 204, 178, 153, 128, 102, 76, 51, 25], value => {
 				grSet.detailsAlbumArtDiscAreaOpacity = value;
 				grSet.detailsAlbumArtOpacity = 255;
 				grSet.discArtOnTop = false;
@@ -2215,15 +2218,15 @@ class TopMenuOptions {
 		}
 
 		// * METADATA GRID MENU * //
-		const detailsMetadataGridMenu = new Menu('Metadata grid');
-		const detailsShowArtistMenu = new Menu('Show artist');
-		detailsShowArtistMenu.addToggleItem('Default', grSet, 'showGridArtist_default', () => {
+		const detailsMetadataGridMenu = new Menu(Menu.i18nKey('Metadata grid'));
+		const detailsShowArtistMenu = new Menu(Menu.i18nKey('Show artist'));
+		detailsShowArtistMenu.addToggleItem(Menu.i18nKey('Default'), grSet, 'showGridArtist_default', () => {
 			grm.details.clearCache('metrics');
 			grm.ui.createFonts();
 			grm.details.updateGridPos();
 			window.Repaint();
 		});
-		detailsShowArtistMenu.addToggleItem('Artwork', grSet, 'showGridArtist_artwork', () => {
+		detailsShowArtistMenu.addToggleItem(Menu.i18nKey('Artwork'), grSet, 'showGridArtist_artwork', () => {
 			grm.details.clearCache('metrics');
 			grm.ui.createFonts();
 			grm.details.updateGridPos();
@@ -2232,14 +2235,14 @@ class TopMenuOptions {
 		detailsShowArtistMenu.appendTo(detailsMetadataGridMenu);
 
 		// * SHOW TRACK NUMBER IN DETAILS * //
-		const detailsShowTrackNumberMenu = new Menu('Show track number');
-		detailsShowTrackNumberMenu.addToggleItem('Default', grSet, 'showGridTrackNum_default', () => {
+		const detailsShowTrackNumberMenu = new Menu(Menu.i18nKey('Show track number'));
+		detailsShowTrackNumberMenu.addToggleItem(Menu.i18nKey('Default'), grSet, 'showGridTrackNum_default', () => {
 			grm.details.clearCache('metrics');
 			grm.ui.createFonts();
 			grm.details.updateGridPos();
 			window.Repaint();
 		});
-		detailsShowTrackNumberMenu.addToggleItem('Artwork', grSet, 'showGridTrackNum_artwork', () => {
+		detailsShowTrackNumberMenu.addToggleItem(Menu.i18nKey('Artwork'), grSet, 'showGridTrackNum_artwork', () => {
 			grm.details.clearCache('metrics');
 			grm.ui.createFonts();
 			grm.details.updateGridPos();
@@ -2248,15 +2251,15 @@ class TopMenuOptions {
 		detailsShowTrackNumberMenu.appendTo(detailsMetadataGridMenu);
 
 		// * SHOW TRACK TITLE IN DETAILS * //
-		const detailsShowTitleMenu = new Menu('Show track title');
-		detailsShowTitleMenu.addToggleItem('Default', grSet, 'showGridTitle_default', () => {
+		const detailsShowTitleMenu = new Menu(Menu.i18nKey('Show track title'));
+		detailsShowTitleMenu.addToggleItem(Menu.i18nKey('Default'), grSet, 'showGridTitle_default', () => {
 			grSet.showGridTrackNum_default = true;
 			grm.details.clearCache('metrics');
 			grm.ui.createFonts();
 			grm.details.updateGridPos();
 			window.Repaint();
 		});
-		detailsShowTitleMenu.addToggleItem('Artwork', grSet, 'showGridTitle_artwork', () => {
+		detailsShowTitleMenu.addToggleItem(Menu.i18nKey('Artwork'), grSet, 'showGridTitle_artwork', () => {
 			grSet.showGridTrackNum_artwork = true;
 			grm.details.clearCache('metrics');
 			grm.ui.createFonts();
@@ -2266,8 +2269,8 @@ class TopMenuOptions {
 		detailsShowTitleMenu.appendTo(detailsMetadataGridMenu);
 
 		// * SHOW PLAYING PLAYLIST IN DETAILS * //
-		const detailsShowPlaylingPlaylistMenu = new Menu('Show playing playlist');
-		detailsShowPlaylingPlaylistMenu.addToggleItem('Enable', grSet, 'showGridPlayingPlaylist', () => {
+		const detailsShowPlaylingPlaylistMenu = new Menu(Menu.i18nKey('Show playing playlist'));
+		detailsShowPlaylingPlaylistMenu.addToggleItem(Menu.i18nKey('Enable'), grSet, 'showGridPlayingPlaylist', () => {
 			on_playback_new_track(fb.GetNowPlaying());
 			grm.details.clearCache('metrics');
 			grm.ui.createFonts();
@@ -2276,25 +2279,25 @@ class TopMenuOptions {
 		detailsShowPlaylingPlaylistMenu.appendTo(detailsMetadataGridMenu);
 
 		// * SHOW TIMELINE IN DETAILS * //
-		const detailsShowTimelineMenu = new Menu('Show timeline');
-		detailsShowTimelineMenu.addToggleItem('Default', grSet, 'showGridTimeline_default', () => {
+		const detailsShowTimelineMenu = new Menu(Menu.i18nKey('Show timeline'));
+		detailsShowTimelineMenu.addToggleItem(Menu.i18nKey('Default'), grSet, 'showGridTimeline_default', () => {
 			grm.details.clearCache('metrics');
 			window.Repaint();
 		});
-		detailsShowTimelineMenu.addToggleItem('Artwork', grSet, 'showGridTimeline_artwork', () => {
+		detailsShowTimelineMenu.addToggleItem(Menu.i18nKey('Artwork'), grSet, 'showGridTimeline_artwork', () => {
 			grm.details.clearCache('metrics');
 			window.Repaint();
 		});
 		detailsShowTimelineMenu.appendTo(detailsMetadataGridMenu);
 
 		// * SHOW ARTIST COUNTRY FLAG IN DETAILS * //
-		const detailsShowArtistFlagsMenu = new Menu('Show artist country flags');
-		detailsShowArtistFlagsMenu.addToggleItem('Default', grSet, 'showGridArtistFlags_default', () => {
+		const detailsShowArtistFlagsMenu = new Menu(Menu.i18nKey('Show artist country flags'));
+		detailsShowArtistFlagsMenu.addToggleItem(Menu.i18nKey('Default'), grSet, 'showGridArtistFlags_default', () => {
 			grm.details.clearCache('metrics');
 			grm.ui.loadCountryFlags();
 			window.Repaint();
 		});
-		detailsShowArtistFlagsMenu.addToggleItem('Artwork', grSet, 'showGridArtistFlags_artwork', () => {
+		detailsShowArtistFlagsMenu.addToggleItem(Menu.i18nKey('Artwork'), grSet, 'showGridArtistFlags_artwork', () => {
 			grm.details.clearCache('metrics');
 			grm.ui.loadCountryFlags();
 			window.Repaint();
@@ -2302,14 +2305,14 @@ class TopMenuOptions {
 		detailsShowArtistFlagsMenu.appendTo(detailsMetadataGridMenu);
 
 		// * SHOW RELEASE COUNTRY FLAG IN DETAILS * //
-		const detailsShowReleaseFlagsMenu = new Menu('Show release country flags');
-		detailsShowReleaseFlagsMenu.createRadioSubMenu('Default', ['Disabled', 'Logo', 'Text + Logo'], grSet.showGridReleaseFlags_default, [false, 'logo', 'textlogo'], type => {
+		const detailsShowReleaseFlagsMenu = new Menu(Menu.i18nKey('Show release country flags'));
+		detailsShowReleaseFlagsMenu.createRadioSubMenu(Menu.i18nKey('Default'), Menu.i18nKeys(['Disabled', 'Logo', 'Text + Logo']), grSet.showGridReleaseFlags_default, [false, 'logo', 'textlogo'], type => {
 			grSet.showGridReleaseFlags_default = type;
 			grm.details.clearCache('metrics');
 			grm.details.loadGridReleaseCountryFlag();
 			window.Repaint();
 		});
-		detailsShowReleaseFlagsMenu.createRadioSubMenu('Artwork', ['Disabled', 'Logo', 'Text + Logo'], grSet.showGridReleaseFlags_artwork, [false, 'logo', 'textlogo'], type => {
+		detailsShowReleaseFlagsMenu.createRadioSubMenu(Menu.i18nKey('Artwork'), Menu.i18nKeys(['Disabled', 'Logo', 'Text + Logo']), grSet.showGridReleaseFlags_artwork, [false, 'logo', 'textlogo'], type => {
 			grSet.showGridReleaseFlags_artwork = type;
 			grm.details.clearCache('metrics');
 			grm.details.loadGridReleaseCountryFlag();
@@ -2318,14 +2321,14 @@ class TopMenuOptions {
 		detailsShowReleaseFlagsMenu.appendTo(detailsMetadataGridMenu);
 
 		// * SHOW CODEC LOGO IN DETAILS * //
-		const detailsShowCodecLogoMenu = new Menu('Show codec logo');
-		detailsShowCodecLogoMenu.createRadioSubMenu('Default', ['Disabled', 'Logo', 'Text + Logo'], grSet.showGridCodecLogo_default, [false, 'logo', 'textlogo'], type => {
+		const detailsShowCodecLogoMenu = new Menu(Menu.i18nKey('Show codec logo'));
+		detailsShowCodecLogoMenu.createRadioSubMenu(Menu.i18nKey('Default'), Menu.i18nKeys(['Disabled', 'Logo', 'Text + Logo']), grSet.showGridCodecLogo_default, [false, 'logo', 'textlogo'], type => {
 			grSet.showGridCodecLogo_default = type;
 			grm.details.clearCache('metrics');
 			grm.details.clearCache('codecLogo');
 			window.Repaint();
 		});
-		detailsShowCodecLogoMenu.createRadioSubMenu('Artwork', ['Disabled', 'Logo', 'Text + Logo'], grSet.showGridCodecLogo_artwork, [false, 'logo', 'textlogo'], type => {
+		detailsShowCodecLogoMenu.createRadioSubMenu(Menu.i18nKey('Artwork'), Menu.i18nKeys(['Disabled', 'Logo', 'Text + Logo']), grSet.showGridCodecLogo_artwork, [false, 'logo', 'textlogo'], type => {
 			grSet.showGridCodecLogo_artwork = type;
 			grm.details.clearCache('metrics');
 			grm.details.clearCache('codecLogo');
@@ -2334,14 +2337,14 @@ class TopMenuOptions {
 		detailsShowCodecLogoMenu.appendTo(detailsMetadataGridMenu);
 
 		// * SHOW CHANNEL LOGO IN DETAILS * //
-		const detailsShowChannelLogoMenu = new Menu('Show channel logo');
-		detailsShowChannelLogoMenu.createRadioSubMenu('Default', ['Disabled', 'Logo', 'Text + Logo'], grSet.showGridChannelLogo_default, [false, 'logo', 'textlogo'], type => {
+		const detailsShowChannelLogoMenu = new Menu(Menu.i18nKey('Show channel logo'));
+		detailsShowChannelLogoMenu.createRadioSubMenu(Menu.i18nKey('Default'), Menu.i18nKeys(['Disabled', 'Logo', 'Text + Logo']), grSet.showGridChannelLogo_default, [false, 'logo', 'textlogo'], type => {
 			grSet.showGridChannelLogo_default = type;
 			grm.details.clearCache('metrics');
 			grm.details.clearCache('channelLogo');
 			window.Repaint();
 		});
-		detailsShowChannelLogoMenu.createRadioSubMenu('Artwork', ['Disabled', 'Logo', 'Text + Logo'], grSet.showGridChannelLogo_artwork, [false, 'logo', 'textlogo'], type => {
+		detailsShowChannelLogoMenu.createRadioSubMenu(Menu.i18nKey('Artwork'), Menu.i18nKeys(['Disabled', 'Logo', 'Text + Logo']), grSet.showGridChannelLogo_artwork, [false, 'logo', 'textlogo'], type => {
 			grSet.showGridChannelLogo_artwork = type;
 			grm.details.clearCache('metrics');
 			grm.details.clearCache('channelLogo');
@@ -2350,28 +2353,28 @@ class TopMenuOptions {
 		detailsShowChannelLogoMenu.appendTo(detailsMetadataGridMenu);
 
 		detailsMetadataGridMenu.addSeparator();
-		detailsMetadataGridMenu.addToggleItem('Auto-hide full metadata on small player', grSet, 'autoHideGridMetadata', () => window.Repaint());
+		detailsMetadataGridMenu.addToggleItem(Menu.i18nKey('Auto-hide full metadata on small player'), grSet, 'autoHideGridMetadata', () => window.Repaint());
 
 		// * EDIT METADATA GRID IN DETAILS * //
 		if (fb.IsPlaying) {
 			detailsMetadataGridMenu.addSeparator();
-			detailsMetadataGridMenu.addItem(!grm.ui.displayMetadataGridMenu ? 'Edit metadata grid' : 'Close metadata grid menu', false, () => {
+			detailsMetadataGridMenu.addItem(Menu.i18nKey(!grm.ui.displayMetadataGridMenu ? 'Edit metadata grid' : 'Close metadata grid menu'), false, () => {
 				grm.details.initGridMenuState();
 			});
 		}
 		detailsMetadataGridMenu.appendTo(detailsMenu);
 
 		if (grSet.layout === 'default') {
-			const detailsBackgroundMenu = new Menu('Background');
+			const detailsBackgroundMenu = new Menu(Menu.i18nKey('Background'));
 			// * SHOW FULL BACKGROUND WHEN NO DISC ART IN DETAILS * //
-			detailsBackgroundMenu.addToggleItem('Show full background when no disc art', grSet, 'noDiscArtBg', () => {
+			detailsBackgroundMenu.addToggleItem(Menu.i18nKey('Show full background when no disc art'), grSet, 'noDiscArtBg', () => {
 				if (grSet.labelArtOnBg) {
 					grSet.labelArtOnBg = false;
 				}
 				window.Repaint();
 			});
 			// * SHOW LABEL ART ON BACKGROUND IN DETAILS * //
-			detailsBackgroundMenu.addToggleItem('Show label art on background', grSet, 'labelArtOnBg', () => window.Repaint(), grSet.noDiscArtBg);
+			detailsBackgroundMenu.addToggleItem(Menu.i18nKey('Show label art on background'), grSet, 'labelArtOnBg', () => window.Repaint(), grSet.noDiscArtBg);
 			detailsBackgroundMenu.appendTo(detailsMenu);
 		}
 
@@ -2385,37 +2388,37 @@ class TopMenuOptions {
 	 * @protected
 	 */
 	libraryOptions(menu, context_menu) {
-		const libraryMenu = context_menu ? menu : new Menu('Library');
+		const libraryMenu = context_menu ? menu : new Menu(Menu.i18nKey('Library'));
 
 		// * LAYOUT * //
 		if (grSet.layout === 'default') {
-			const libraryLayoutMenu = new Menu('Layout');
-			libraryLayoutMenu.addRadioItems(['Normal', 'Full', 'Split'], grSet.libraryLayout, ['normal', 'full', 'split'], (width) => {
+			const libraryLayoutMenu = new Menu(Menu.i18nKey('Layout'));
+			libraryLayoutMenu.addRadioItems(Menu.i18nKeys(['Normal', 'Full', 'Split']), grSet.libraryLayout, ['normal', 'full', 'split'], (width) => {
 				grSet.libraryLayout = width;
 				grm.ui.initLibraryLayoutState();
 			});
 			libraryLayoutMenu.addSeparator();
-			libraryLayoutMenu.addToggleItem('Use full preset', grSet, 'libraryLayoutFullPreset', () => { window.Repaint(); });
+			libraryLayoutMenu.addToggleItem(Menu.i18nKey('Use full preset'), grSet, 'libraryLayoutFullPreset', () => { window.Repaint(); });
 			libraryLayoutMenu.addSeparator();
-			libraryLayoutMenu.addToggleItem('Use split preset (collapse)', grSet, 'libraryLayoutSplitPreset', () => {
+			libraryLayoutMenu.addToggleItem(Menu.i18nKey('Use split preset (collapse)'), grSet, 'libraryLayoutSplitPreset', () => {
 				grm.ui.setLibrarySplitPreset(grSet.libraryLayoutSplitPreset ? 'libraryLayoutSplitPreset' : false);
 			});
-			libraryLayoutMenu.addToggleItem('Use split preset (text)', grSet, 'libraryLayoutSplitPreset2', () => {
+			libraryLayoutMenu.addToggleItem(Menu.i18nKey('Use split preset (text)'), grSet, 'libraryLayoutSplitPreset2', () => {
 				grm.ui.setLibrarySplitPreset(grSet.libraryLayoutSplitPreset2 ? 'libraryLayoutSplitPreset2' : false);
 			});
-			libraryLayoutMenu.addToggleItem('Use split preset (art grid)', grSet, 'libraryLayoutSplitPreset3', () => {
+			libraryLayoutMenu.addToggleItem(Menu.i18nKey('Use split preset (art grid)'), grSet, 'libraryLayoutSplitPreset3', () => {
 				grm.ui.setLibrarySplitPreset(grSet.libraryLayoutSplitPreset3 ? 'libraryLayoutSplitPreset3' : false);
 			});
-			libraryLayoutMenu.addToggleItem('Use split preset (art header)', grSet, 'libraryLayoutSplitPreset4', () => {
+			libraryLayoutMenu.addToggleItem(Menu.i18nKey('Use split preset (art header)'), grSet, 'libraryLayoutSplitPreset4', () => {
 				grm.ui.setLibrarySplitPreset(grSet.libraryLayoutSplitPreset4 ? 'libraryLayoutSplitPreset4' : false);
 			});
 			libraryLayoutMenu.appendTo(libraryMenu);
 		}
 
 		// * MODE * //
-		const libraryModeMenu = new Menu('Mode');
+		const libraryModeMenu = new Menu(Menu.i18nKey('Mode'));
 		grSet.libraryMode = lib.panel.imgView && libSet.artId === 4 ? 'artistGrid' : lib.panel.imgView && libSet.artId === 0 ? 'albumGrid' : 'tree';
-		libraryModeMenu.addRadioItems(['Tree', 'Album grid', 'Artist grid'], grSet.libraryMode, ['tree', 'albumGrid', 'artistGrid'], (mode) => {
+		libraryModeMenu.addRadioItems(Menu.i18nKeys(['Tree', 'Album grid', 'Artist grid']), grSet.libraryMode, ['tree', 'albumGrid', 'artistGrid'], (mode) => {
 			if (grSet.libraryDesign === 'flowMode') grSet.libraryLayout = 'full';
 			if (lib.panel.imgView) libSet.toggle('albumArtShow');
 			if (mode === 'tree') libSet.toggle('albumArtShow');
@@ -2425,14 +2428,14 @@ class TopMenuOptions {
 		libraryModeMenu.appendTo(libraryMenu);
 
 		// * DESIGN * //
-		libraryMenu.createRadioSubMenu('Design', ['Georgia-ReBORN', 'Traditional', 'Modern', 'Ultra-modern', 'Clean', 'List view', 'Covers (labels right)', 'Covers (labels bottom)', 'Covers (labels blend)', 'Flow mode'], grSet.libraryDesign,
+		libraryMenu.createRadioSubMenu(Menu.i18nKey('Design'), Menu.i18nKeys(['Georgia-ReBORN', 'Traditional', 'Modern', 'Ultra-modern', 'Clean', 'List view', 'Covers (labels right)', 'Covers (labels bottom)', 'Covers (labels blend)', 'Flow mode']), grSet.libraryDesign,
 			['reborn', 'traditional', 'modern', 'ultraModern', 'clean', 'facet', 'coversLabelsRight', 'coversLabelsBottom', 'coversLabelsBlend', 'flowMode'], (design) => {
 			grSet.libraryDesign = design;
 			grm.ui.setLibraryDesign();
 		});
 
 		// * THEME * //
-		libraryMenu.createRadioSubMenu('Theme', ['Georgia-ReBORN', 'Dark', 'Blend', 'Light', 'Random', 'Cover'], grSet.libraryTheme, [0, 1, 2, 3, 4, 5], (theme) => {
+		libraryMenu.createRadioSubMenu(Menu.i18nKey('Theme'), Menu.i18nKeys(['Georgia-ReBORN', 'Dark', 'Blend', 'Light', 'Random', 'Cover']), grSet.libraryTheme, [0, 1, 2, 3, 4, 5], (theme) => {
 			libSet.theme = grSet.libraryTheme = theme;
 			grm.ui.initTheme();
 			lib.call.on_colours_changed();
@@ -2440,89 +2443,89 @@ class TopMenuOptions {
 		});
 
 		// * ALBUM ART * //
-		const libraryAlbumArtMenu = new Menu('Album art');
-		const libraryThumbnailSizeMenu = new Menu('Thumbnail size');
-		libraryThumbnailSizeMenu.addRadioItems(['Auto (default)', 'Playlist', 'Mini', 'Small', 'Regular', 'Medium', 'Large', 'XL', 'XXL', 'MAX'], grSet.libraryThumbnailSize, ['auto', 'playlist', 0, 1, 2, 3, 4, 5, 6, 7], (thumbnailSize) => {
+		const libraryAlbumArtMenu = new Menu(Menu.i18nKey('Album art'));
+		const libraryThumbnailSizeMenu = new Menu(Menu.i18nKey('Thumbnail size'));
+		libraryThumbnailSizeMenu.addRadioItems(Menu.i18nKeys(['Auto (default)', 'Playlist', 'Mini', 'Small', 'Regular', 'Medium', 'Large', 'XL', 'XXL', 'MAX']), grSet.libraryThumbnailSize, ['auto', 'playlist', 0, 1, 2, 3, 4, 5, 6, 7], (thumbnailSize) => {
 			grSet.savedLibraryThumbnailSize = libSet.thumbNailSize = grSet.libraryThumbnailSize = thumbnailSize;
 			grm.ui.setLibrarySize();
 			window.Repaint();
 		});
 		libraryThumbnailSizeMenu.appendTo(libraryAlbumArtMenu);
 
-		const libraryThumbnailBorderMenu = new Menu('Thumbnail border');
-		libraryThumbnailBorderMenu.addRadioItems(['None', 'Border', 'Shadow'], grSet.libraryThumbnailBorder, ['none', 'border', 'shadow'], (type) => {
+		const libraryThumbnailBorderMenu = new Menu(Menu.i18nKey('Thumbnail border'));
+		libraryThumbnailBorderMenu.addRadioItems(Menu.i18nKeys(['None', 'Border', 'Shadow']), grSet.libraryThumbnailBorder, ['none', 'border', 'shadow'], (type) => {
 			grSet.libraryThumbnailBorder = type;
 			libSet.albumArtDropShadow = grSet.libraryThumbnailBorder === 'shadow';
 			lib.panel.updateProp(1);
 		});
 		libraryThumbnailBorderMenu.appendTo(libraryAlbumArtMenu);
 
-		const libraryAlbumArtOverlay = new Menu('Overlay');
-		libraryAlbumArtOverlay.addRadioItems(['None', 'Track count', 'Year'], libSet.itemOverlayType, [0, 1, 2], (type) => {
+		const libraryAlbumArtOverlay = new Menu(Menu.i18nKey('Overlay'));
+		libraryAlbumArtOverlay.addRadioItems(Menu.i18nKeys(['None', 'Track count', 'Year']), libSet.itemOverlayType, [0, 1, 2], (type) => {
 			libSet.itemOverlayType = type;
 			lib.panel.updateProp(1);
 		});
 		libraryAlbumArtOverlay.appendTo(libraryAlbumArtMenu);
 
-		const libraryAlbumArtIndex = new Menu('Index');
-		libraryAlbumArtIndex.addToggleItem('Show on scrollbar drag', libSet, 'albumArtLetter', () => { lib.panel.updateProp(1); });
+		const libraryAlbumArtIndex = new Menu(Menu.i18nKey('Index'));
+		libraryAlbumArtIndex.addToggleItem(Menu.i18nKey('Show on scrollbar drag'), libSet, 'albumArtLetter', () => { lib.panel.updateProp(1); });
 		libraryAlbumArtIndex.addSeparator();
-		libraryAlbumArtIndex.addRadioItems(['Artist', 'Alphabet'], libSet.albumArtLetterNo, [0, 1], (type) => {
+		libraryAlbumArtIndex.addRadioItems(Menu.i18nKeys(['Artist', 'Alphabet']), libSet.albumArtLetterNo, [0, 1], (type) => {
 			libSet.albumArtLetterNo = type;
 			lib.panel.updateProp(1);
 		});
 		libraryAlbumArtIndex.appendTo(libraryAlbumArtMenu);
 		libraryAlbumArtMenu.appendTo(libraryMenu);
 
-		const libraryViewMenu = new Menu('View');
-		libraryViewMenu.addRadioItems(['Front (default)', 'Back', 'Disc', 'Icon', 'Artist'], libSet.artId, [0, 1, 2, 3, 4], (view) => {
+		const libraryViewMenu = new Menu(Menu.i18nKey('View'));
+		libraryViewMenu.addRadioItems(Menu.i18nKeys(['Front (default)', 'Back', 'Disc', 'Icon', 'Artist']), libSet.artId, [0, 1, 2, 3, 4], (view) => {
 			libSet.artId = view;
 			lib.men.setAlbumart(view);
 			lib.panel.updateProp(1);
 		});
 		libraryViewMenu.addSeparator();
-		libraryViewMenu.addRadioItems(['Group: auto', 'Group: top level', 'Group: two levels'], libSet.albumArtGrpLevel, [0, 1, 2], (view) => {
+		libraryViewMenu.addRadioItems(Menu.i18nKeys(['Group: auto', 'Group: top level', 'Group: two levels']), libSet.albumArtGrpLevel, [0, 1, 2], (view) => {
 			libSet.albumArtGrpLevel = view;
 			lib.men.setAlbumart(view - 5);
 			lib.panel.updateProp(1);
 		});
 		libraryViewMenu.appendTo(libraryAlbumArtMenu);
 
-		const libraryImageMenu = new Menu('Image');
-		libraryImageMenu.createRadioSubMenu('Front', ['Regular', 'Auto-fill (default)', 'Circular'], libSet.imgStyleFront, [0, 1, 2], (style) => {
+		const libraryImageMenu = new Menu(Menu.i18nKey('Image'));
+		libraryImageMenu.createRadioSubMenu(Menu.i18nKey('Front'), Menu.i18nKeys(['Regular', 'Auto-fill (default)', 'Circular']), libSet.imgStyleFront, [0, 1, 2], (style) => {
 			libSet.imgStyleFront = style;
 			lib.panel.updateProp(1);
 		});
-		libraryImageMenu.createRadioSubMenu('Back', ['Regular', 'Auto-fill (default)', 'Circular'], libSet.imgStyleBack, [0, 1, 2], (style) => {
+		libraryImageMenu.createRadioSubMenu(Menu.i18nKey('Back'), Menu.i18nKeys(['Regular', 'Auto-fill (default)', 'Circular']), libSet.imgStyleBack, [0, 1, 2], (style) => {
 			libSet.imgStyleBack = style;
 			lib.panel.updateProp(1);
 		});
-		libraryImageMenu.createRadioSubMenu('Disc', ['Regular', 'Auto-fill (default)', 'Circular'], libSet.imgStyleDisc, [0, 1, 2], (style) => {
+		libraryImageMenu.createRadioSubMenu(Menu.i18nKey('Disc'), Menu.i18nKeys(['Regular', 'Auto-fill (default)', 'Circular']), libSet.imgStyleDisc, [0, 1, 2], (style) => {
 			libSet.imgStyleDisc = style;
 			lib.panel.updateProp(1);
 		});
-		libraryImageMenu.createRadioSubMenu('Icon', ['Regular', 'Auto-fill (default)', 'Circular'], libSet.imgStyleIcon, [0, 1, 2], (style) => {
+		libraryImageMenu.createRadioSubMenu(Menu.i18nKey('Icon'), Menu.i18nKeys(['Regular', 'Auto-fill (default)', 'Circular']), libSet.imgStyleIcon, [0, 1, 2], (style) => {
 			libSet.imgStyleIcon = style;
 			lib.panel.updateProp(1);
 		});
-		libraryImageMenu.createRadioSubMenu('Artist', ['Regular', 'Auto-fill (default)', 'Circular'], libSet.imgStyleArtist, [0, 1, 2], (style) => {
+		libraryImageMenu.createRadioSubMenu(Menu.i18nKey('Artist'), Menu.i18nKeys(['Regular', 'Auto-fill (default)', 'Circular']), libSet.imgStyleArtist, [0, 1, 2], (style) => {
 			libSet.imgStyleArtist = style;
 			lib.panel.updateProp(1);
 		});
 		libraryImageMenu.appendTo(libraryAlbumArtMenu);
 
-		const libraryLabelsMenu = new Menu('Labels');
-		libraryLabelsMenu.addRadioItems(['Bottom (default)', 'Right', 'Blend', 'Dark', 'None'], libSet.albumArtLabelType, [1, 2, 3, 4, 0], (style) => {
+		const libraryLabelsMenu = new Menu(Menu.i18nKey('Labels'));
+		libraryLabelsMenu.addRadioItems(Menu.i18nKeys(['Bottom (default)', 'Right', 'Blend', 'Dark', 'None']), libSet.albumArtLabelType, [1, 2, 3, 4, 0], (style) => {
 			grSet.savedLibraryAlbumArtLabelType = libSet.albumArtLabelType = style;
 			lib.panel.updateProp(1);
 		});
 		libraryLabelsMenu.addSeparator();
-		libraryLabelsMenu.addToggleItem('Flip', libSet, 'albumArtFlipLabels', () => {  lib.panel.updateProp(1); });
+		libraryLabelsMenu.addToggleItem(Menu.i18nKey('Flip'), libSet, 'albumArtFlipLabels', () => {  lib.panel.updateProp(1); });
 		libraryLabelsMenu.appendTo(libraryAlbumArtMenu);
 
 		// * BACKGROUND * //
-		const libraryBackgroundMenu = new Menu('Background');
-		libraryBackgroundMenu.addToggleItem('Show image on background', grSet, 'libraryBgImg', () => {
+		const libraryBackgroundMenu = new Menu(Menu.i18nKey('Background'));
+		libraryBackgroundMenu.addToggleItem(Menu.i18nKey('Show image on background'), grSet, 'libraryBgImg', () => {
 			if (grSet.libraryBgImg) {
 				grm.bgImg.initBgImage('library');
 			} else {
@@ -2532,46 +2535,46 @@ class TopMenuOptions {
 			window.Repaint();
 		});
 		libraryBackgroundMenu.addSeparator();
-		libraryBackgroundMenu.addToggleItem('Cycle images', grSet, 'libraryBgImgCycle', () => {
+		libraryBackgroundMenu.addToggleItem(Menu.i18nKey('Cycle images'), grSet, 'libraryBgImgCycle', () => {
 			grm.bgImg.initBgImageCycle();
 			window.Repaint();
 		});
-		libraryBackgroundMenu.createRadioSubMenu('Cycle time', ['  5 sec', '10 sec', '15 sec (default)', '30 sec', '60 sec'], grSet.libraryBgImgCycleTime, [5, 10, 15, 30, 60], (time) => {
+		libraryBackgroundMenu.createRadioSubMenu(Menu.i18nKey('Cycle time'), Menu.i18nKeys(['  5 sec', '10 sec', '15 sec (default)', '30 sec', '60 sec']), grSet.libraryBgImgCycleTime, [5, 10, 15, 30, 60], (time) => {
 			grSet.libraryBgImgCycleTime = time;
 			grm.bgImg.initBgImageCycle();
 			window.Repaint();
 		});
 		libraryBackgroundMenu.addSeparator();
-		const libraryBackgroundImageSourceMenu = new Menu('Image source');
-		libraryBackgroundImageSourceMenu.addRadioItems(['Artist', 'Album', 'Custom'], grSet.libraryBgImgSource, ['artist', 'album', 'custom'], (source) => {
+		const libraryBackgroundImageSourceMenu = new Menu(Menu.i18nKey('Image source'));
+		libraryBackgroundImageSourceMenu.addRadioItems(Menu.i18nKeys(['Artist', 'Album', 'Custom']), grSet.libraryBgImgSource, ['artist', 'album', 'custom'], (source) => {
 			grSet.libraryBgImgSource = source;
 			grm.bgImg.initBgImage('library', true);
 			window.Repaint();
 		});
 		libraryBackgroundImageSourceMenu.addSeparator();
-		libraryBackgroundImageSourceMenu.addToggleItem('Filter album art images', grSet, 'libraryBgImgAlbumArtFilter', () => {
+		libraryBackgroundImageSourceMenu.addToggleItem(Menu.i18nKey('Filter album art images'), grSet, 'libraryBgImgAlbumArtFilter', () => {
 			window.Reload();
 		});
 		libraryBackgroundImageSourceMenu.appendTo(libraryBackgroundMenu);
-		libraryBackgroundMenu.createRadioSubMenu('Image scaling', ['Proportional', 'Filled', 'Stretched'], grSet.libraryBgImgScale, ['default', 'filled', 'stretched'], (scale) => {
+		libraryBackgroundMenu.createRadioSubMenu(Menu.i18nKey('Image scaling'), Menu.i18nKeys(['Proportional', 'Filled', 'Stretched']), grSet.libraryBgImgScale, ['default', 'filled', 'stretched'], (scale) => {
 			grSet.libraryBgImgScale = scale;
 			grm.bgImg.initBgImage('library', true);
 			window.Repaint();
 		});
-		libraryBackgroundMenu.createRadioSubMenu('Image opacity', ['100%', '90%', '80%', '70%', '60%', '50%', '40%', '30%', '20%', '10%'], grSet.libraryBgImgOpacity, [255, 230, 204, 178, 153, 128, 102, 76, 51, 25], value => {
+		libraryBackgroundMenu.createRadioSubMenu(Menu.i18nKey('Image opacity'), Menu.i18nKeys(['100%', '90%', '80%', '70%', '60%', '50%', '40%', '30%', '20%', '10%']), grSet.libraryBgImgOpacity, [255, 230, 204, 178, 153, 128, 102, 76, 51, 25], value => {
 			grSet.libraryBgImgOpacity = value;
 			window.Repaint();
 		});
 		libraryBackgroundMenu.addSeparator();
-		libraryBackgroundMenu.createRadioSubMenu('Row opacity', ['100%', '90%', '80%', '70%', '60%', '50%', '40%', '30%', '20%', '10%'], grSet.libraryBgRowOpacity, [255, 230, 204, 178, 153, 128, 102, 76, 51, 25], value => {
+		libraryBackgroundMenu.createRadioSubMenu(Menu.i18nKey('Row opacity'), Menu.i18nKeys(['100%', '90%', '80%', '70%', '60%', '50%', '40%', '30%', '20%', '10%']), grSet.libraryBgRowOpacity, [255, 230, 204, 178, 153, 128, 102, 76, 51, 25], value => {
 			grSet.libraryBgRowOpacity = value;
 			window.Repaint();
 		});
 		libraryBackgroundMenu.appendTo(libraryMenu);
 
 		// * CONTROLS * //
-		const libraryControlsMenu = new Menu('Controls');
-		libraryControlsMenu.createRadioSubMenu('Action mode', ['Default', 'Browser', 'Player'], libSet.actionMode, [0, 1, 2], (mode) => {
+		const libraryControlsMenu = new Menu(Menu.i18nKey('Controls'));
+		libraryControlsMenu.createRadioSubMenu(Menu.i18nKey('Action mode'), Menu.i18nKeys(['Default', 'Browser', 'Player']), libSet.actionMode, [0, 1, 2], (mode) => {
 			libSet.actionMode = mode;
 
 			const setModeSettings = (mode) => {
@@ -2627,53 +2630,53 @@ class TopMenuOptions {
 			window.Repaint();
 		});
 		libraryControlsMenu.addSeparator();
-		libraryControlsMenu.createRadioSubMenu('Single-click action', ['Select', 'Send to playlist', 'Send to playlist and play', 'Send to playlist and play (add if playing)'], libSet.clickAction, [0, 1, 2, 3], (action) => {
+		libraryControlsMenu.createRadioSubMenu(Menu.i18nKey('Single-click action'), Menu.i18nKeys(['Select', 'Send to playlist', 'Send to playlist and play', 'Send to playlist and play (add if playing)']), libSet.clickAction, [0, 1, 2, 3], (action) => {
 			libSet.clickAction = action;
 			lib.panel.updateProp(1);
 		});
-		libraryControlsMenu.createRadioSubMenu('Double-click action', ['Send to playlist', 'Send to playlist and play', 'Expand/Collapse tree', 'Play only'], libSet.dblClickAction, [0, 1, 2, 3], (action) => {
+		libraryControlsMenu.createRadioSubMenu(Menu.i18nKey('Double-click action'), Menu.i18nKeys(['Send to playlist', 'Send to playlist and play', 'Expand/Collapse tree', 'Play only']), libSet.dblClickAction, [0, 1, 2, 3], (action) => {
 			libSet.dblClickAction = action;
 			lib.panel.updateProp(1);
 		});
-		libraryControlsMenu.createRadioSubMenu('Middle-click action', ['Add to default playlist', 'Add to current playlist', 'Add to playback queue (alt + double-click removes)'], libSet.mbtnClickAction, [0, 1, 2], (action) => {
+		libraryControlsMenu.createRadioSubMenu(Menu.i18nKey('Middle-click action'), Menu.i18nKeys(['Add to default playlist', 'Add to current playlist', 'Add to playback queue (alt + double-click removes)']), libSet.mbtnClickAction, [0, 1, 2], (action) => {
 			libSet.mbtnClickAction = action;
 			lib.panel.updateProp(1);
 		});
-		libraryControlsMenu.createRadioSubMenu('Alt + mouse click action', ['Add to default playlist', 'Add to current playlist', 'Add to playback queue (alt + double-click removes)'], libSet.altClickAction, [0, 1, 2], (action) => {
+		libraryControlsMenu.createRadioSubMenu(Menu.i18nKey('Alt + mouse click action'), Menu.i18nKeys(['Add to default playlist', 'Add to current playlist', 'Add to playback queue (alt + double-click removes)']), libSet.altClickAction, [0, 1, 2], (action) => {
 			libSet.altClickAction = action;
 			lib.panel.updateProp(1);
 		});
-		const libraryKeystrokeMenu = new Menu('Keystroke action');
-		libraryKeystrokeMenu.addToggleItem('Play on Enter or send from menu', libSet, 'autoPlay', () => { lib.panel.updateProp(1); });
+		const libraryKeystrokeMenu = new Menu(Menu.i18nKey('Keystroke action'));
+		libraryKeystrokeMenu.addToggleItem(Menu.i18nKey('Play on Enter or send from menu'), libSet, 'autoPlay', () => { lib.panel.updateProp(1); });
 		libraryKeystrokeMenu.addSeparator();
-		libraryKeystrokeMenu.addRadioItems(['Select', 'Send to Playlist'], libSet.keyAction, [0, 1], (action) => {
+		libraryKeystrokeMenu.addRadioItems(Menu.i18nKeys(['Select', 'Send to Playlist']), libSet.keyAction, [0, 1], (action) => {
 			libSet.keyAction = action;
 			lib.panel.updateProp(1);
 		});
 		libraryKeystrokeMenu.appendTo(libraryControlsMenu);
 		libraryControlsMenu.addSeparator();
-		libraryControlsMenu.addToggleItem('Always remember library state', libSet, 'rememberTree', () => { lib.panel.updateProp(1); });
-		libraryControlsMenu.addToggleItem('Always load View by same as tree', libSet, 'artTreeSameView', () => { lib.panel.updateProp(1); });
-		libraryControlsMenu.addToggleItem('Always load preset with current view pattern', libSet, 'presetLoadCurView', () => { lib.panel.updateProp(1); });
+		libraryControlsMenu.addToggleItem(Menu.i18nKey('Always remember library state'), libSet, 'rememberTree', () => { lib.panel.updateProp(1); });
+		libraryControlsMenu.addToggleItem(Menu.i18nKey('Always load View by same as tree'), libSet, 'artTreeSameView', () => { lib.panel.updateProp(1); });
+		libraryControlsMenu.addToggleItem(Menu.i18nKey('Always load preset with current view pattern'), libSet, 'presetLoadCurView', () => { lib.panel.updateProp(1); });
 		libraryControlsMenu.addSeparator();
-		libraryControlsMenu.addItem('Reset library zoom', false, () => { lib.panel.zoomReset();	});
+		libraryControlsMenu.addItem(Menu.i18nKey('Reset library zoom'), false, () => { lib.panel.zoomReset();	});
 		libraryControlsMenu.appendTo(libraryMenu);
 
 		// * TRACK ROW * //
-		const libraryTrackRowMenu = new Menu('Track row');
-		libraryTrackRowMenu.createRadioSubMenu('Node root type', ['Hide', 'All Music', 'View name', 'Summary item'], libSet.rootNode, [0, 1, 2, 3], (nodeIndex) => {
+		const libraryTrackRowMenu = new Menu(Menu.i18nKey('Track row'));
+		libraryTrackRowMenu.createRadioSubMenu(Menu.i18nKey('Node root type'), Menu.i18nKeys(['Hide', 'All Music', 'View name', 'Summary item']), libSet.rootNode, [0, 1, 2, 3], (nodeIndex) => {
 			libSet.rootNode = nodeIndex;
 			lib.panel.updateProp(1);
 		});
-		libraryTrackRowMenu.createRadioSubMenu('Node item counts', ['Hidden', '# Tracks', '# Sub-Items'], libSet.nodeCounts, [0, 1, 2], (nodeIndex) => {
+		libraryTrackRowMenu.createRadioSubMenu(Menu.i18nKey('Node item counts'), Menu.i18nKeys(['Hidden', '# Tracks', '# Sub-Items']), libSet.nodeCounts, [0, 1, 2], (nodeIndex) => {
 			libSet.nodeCounts = nodeIndex;
 			lib.panel.updateProp(1);
 		});
-		libraryTrackRowMenu.createRadioSubMenu('Node item counts position', ['Right', 'Left'], libSet.countsRight, [true, false], (nodeCounts) => {
+		libraryTrackRowMenu.createRadioSubMenu(Menu.i18nKey('Node item counts position'), Menu.i18nKeys(['Right', 'Left']), libSet.countsRight, [true, false], (nodeCounts) => {
 			libSet.countsRight = nodeCounts;
 			lib.panel.updateProp(1);
 		});
-		libraryTrackRowMenu.createRadioSubMenu('Node auto collapse', ['On', 'Off'], libSet.autoCollapse, [true, false], (nodeCollapse) => {
+		libraryTrackRowMenu.createRadioSubMenu(Menu.i18nKey('Node auto collapse'), Menu.i18nKeys(['On', 'Off']), libSet.autoCollapse, [true, false], (nodeCollapse) => {
 			libSet.autoCollapse = nodeCollapse;
 			if (libSet.autoCollapse) {
 				libSet.treeAutoExpand = false;
@@ -2681,7 +2684,7 @@ class TopMenuOptions {
 			}
 			lib.panel.updateProp(1);
 		});
-		libraryTrackRowMenu.createRadioSubMenu('Node auto expand', ['On', 'Off'], libSet.treeAutoExpand, [true, false], (nodeAutoExpand) => {
+		libraryTrackRowMenu.createRadioSubMenu(Menu.i18nKey('Node auto expand'), Menu.i18nKeys(['On', 'Off']), libSet.treeAutoExpand, [true, false], (nodeAutoExpand) => {
 			libSet.treeAutoExpand = nodeAutoExpand;
 			if (libSet.treeAutoExpand) {
 				libSet.autoCollapse = false;
@@ -2690,53 +2693,53 @@ class TopMenuOptions {
 			}
 			lib.panel.updateProp(1);
 		});
-		libraryTrackRowMenu.createRadioSubMenu('Node auto expand single items', ['On', 'Off'], libSet.treeAutoExpandSingle, [true, false], (nodeAutoExpandSingle) => {
+		libraryTrackRowMenu.createRadioSubMenu(Menu.i18nKey('Node auto expand single items'), Menu.i18nKeys(['On', 'Off']), libSet.treeAutoExpandSingle, [true, false], (nodeAutoExpandSingle) => {
 			libSet.treeAutoExpandSingle = nodeAutoExpandSingle;
 			lib.panel.updateProp(1);
 		});
 		libraryTrackRowMenu.addSeparator();
-		libraryTrackRowMenu.createRadioSubMenu('Statistics', ['Tracks', 'Bitrate', 'Duration', 'Total size', 'Rating', 'Popularity', 'Date', 'Playback queue', 'Playcount', 'First played', 'Last played', 'Added'], libSet.itemShowStatistics, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], (stats) => {
+		libraryTrackRowMenu.createRadioSubMenu(Menu.i18nKey('Statistics'), Menu.i18nKeys(['Tracks', 'Bitrate', 'Duration', 'Total size', 'Rating', 'Popularity', 'Date', 'Playback queue', 'Playcount', 'First played', 'Last played', 'Added']), libSet.itemShowStatistics, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], (stats) => {
 			libSet.itemShowStatistics = stats;
 			lib.panel.updateProp(1);
 		});
 		libraryTrackRowMenu.addSeparator();
-		libraryTrackRowMenu.addToggleItem('Show now playing', libSet, 'highLightNowplaying', () => { lib.panel.updateProp(1); });
-		libraryTrackRowMenu.addToggleItem('Show tracks when expanding nodes', libSet, 'showTracks', () => { lib.pop.collapseAll(); lib.panel.updateProp(1); });
-		libraryTrackRowMenu.addToggleItem('Show row stripes', libSet, 'rowStripes', () => { lib.panel.updateProp(1); });
+		libraryTrackRowMenu.addToggleItem(Menu.i18nKey('Show now playing'), libSet, 'highLightNowplaying', () => { lib.panel.updateProp(1); });
+		libraryTrackRowMenu.addToggleItem(Menu.i18nKey('Show tracks when expanding nodes'), libSet, 'showTracks', () => { lib.pop.collapseAll(); lib.panel.updateProp(1); });
+		libraryTrackRowMenu.addToggleItem(Menu.i18nKey('Show row stripes'), libSet, 'rowStripes', () => { lib.panel.updateProp(1); });
 		libraryTrackRowMenu.addSeparator();
-		libraryTrackRowMenu.addToggleItem('Row fully clickable', libSet, 'fullLineSelection', () => { lib.panel.updateProp(1); });
-		libraryTrackRowMenu.addToggleItem('Row mouse hover', grSet, 'libraryRowHover', () => { window.Repaint(); });
+		libraryTrackRowMenu.addToggleItem(Menu.i18nKey('Row fully clickable'), libSet, 'fullLineSelection', () => { lib.panel.updateProp(1); });
+		libraryTrackRowMenu.addToggleItem(Menu.i18nKey('Row mouse hover'), grSet, 'libraryRowHover', () => { window.Repaint(); });
 		libraryTrackRowMenu.appendTo(libraryMenu);
 
 		// * FILTER ORDER * //
-		const libraryFilterOrderMenu = new Menu('Filter order');
-		libraryFilterOrderMenu.addRadioItems(['No filter', 'Lossless', 'Lossy', 'Missing replaygain', 'Never played', 'Played often', 'Recently added', 'Recently played', 'Top rated', 'Nowplaying artist'], libSet.filterBy, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], (order) => {
+		const libraryFilterOrderMenu = new Menu(Menu.i18nKey('Filter order'));
+		libraryFilterOrderMenu.addRadioItems(Menu.i18nKeys(['No filter', 'Lossless', 'Lossy', 'Missing replaygain', 'Never played', 'Played often', 'Recently added', 'Recently played', 'Top rated', 'Nowplaying artist']), libSet.filterBy, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], (order) => {
 			libSet.filterBy = order;
 			lib.panel.set('Filter', order);
 		});
 		if (!DetectWine()) {
 			libraryFilterOrderMenu.addSeparator();
-			libraryFilterOrderMenu.addItem('Configure filters', false, () => { lib.panel.open('filters'); });
+			libraryFilterOrderMenu.addItem(Menu.i18nKey('Configure filters'), false, () => { lib.panel.open('filters'); });
 		}
 		libraryFilterOrderMenu.appendTo(libraryMenu);
 
 		// * SORT ORDER * //
-		const librarySortOrderMenu = new Menu('Sort order');
-		librarySortOrderMenu.addRadioItems(['Default', 'Ascending (hide year)', 'Ascending (show year)', 'Descending (hide year)', 'Descending (show year)'], libSet.sortOrder, [0, 1, 2, 3, 4], (order) => {
+		const librarySortOrderMenu = new Menu(Menu.i18nKey('Sort order'));
+		librarySortOrderMenu.addRadioItems(Menu.i18nKeys(['Default', 'Ascending (hide year)', 'Ascending (show year)', 'Descending (hide year)', 'Descending (show year)']), libSet.sortOrder, [0, 1, 2, 3, 4], (order) => {
 			libSet.sortOrder = order;
 			const d = {};
 			lib.men.getSortData(d);
 			lib.men.sortByDate(libSet.sortOrder, d);
 		});
 		librarySortOrderMenu.addSeparator();
-		librarySortOrderMenu.addRadioItems(['Action: year after album', 'Action: year before album'], libSet.yearBeforeAlbum, [false, true], (year) => {
+		librarySortOrderMenu.addRadioItems(Menu.i18nKeys(['Action: year after album', 'Action: year before album']), libSet.yearBeforeAlbum, [false, true], (year) => {
 			libSet.yearBeforeAlbum = year;
 		});
 		librarySortOrderMenu.appendTo(libraryMenu);
 
 		// * VIEW ORDER * //
-		const libraryViewOrderMenu = new Menu('View order');
-		libraryViewOrderMenu.addRadioItems(['Artist', 'Album artist', 'Album artist | album', 'Album', 'Composer', 'Country', 'Country | Genre', 'Genre', 'Label', 'Year', 'Folder structure'], lib.panel.imgView ? libSet.albumArtViewBy : libSet.treeViewBy, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], (order) => {
+		const libraryViewOrderMenu = new Menu(Menu.i18nKey('View order'));
+		libraryViewOrderMenu.addRadioItems(Menu.i18nKeys(['Artist', 'Album artist', 'Album artist | album', 'Album', 'Composer', 'Country', 'Country | Genre', 'Genre', 'Label', 'Year', 'Folder structure']), lib.panel.imgView ? libSet.albumArtViewBy : libSet.treeViewBy, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], (order) => {
 			if (libSet.albumArtShow) {
 				libSet.albumArtViewBy = order;
 			} else {
@@ -2749,17 +2752,17 @@ class TopMenuOptions {
 		});
 		if (!DetectWine()) {
 			libraryViewOrderMenu.addSeparator();
-			libraryViewOrderMenu.addItem('Configure views', false, () => { lib.panel.open('views'); });
+			libraryViewOrderMenu.addItem(Menu.i18nKey('Configure views'), false, () => { lib.panel.open('views'); });
 		}
 		libraryViewOrderMenu.appendTo(libraryMenu);
 
 		// * SOURCE * //
-		const librarySourceMenu = new Menu('Source');
-		librarySourceMenu.addRadioItems(['Library'], libSet.fixedPlaylist ? '' : libSet.libSource, [1], (src) => {
+		const librarySourceMenu = new Menu(Menu.i18nKey('Source'));
+		librarySourceMenu.addRadioItems(Menu.i18nKeys(['Library']), libSet.fixedPlaylist ? '' : libSet.libSource, [1], (src) => {
 			lib.men.setSource(0);
 		});
-		const libraryPlaylistSourceMenu = new Menu('Playlist');
-		libraryPlaylistSourceMenu.addRadioItems(['Active playlist'], libSet.fixedPlaylist ? '' : libSet.libSource, [0], (src) => {
+		const libraryPlaylistSourceMenu = new Menu(Menu.i18nKey('Playlist'));
+		libraryPlaylistSourceMenu.addRadioItems(Menu.i18nKeys(['Active playlist']), libSet.fixedPlaylist ? '' : libSet.libSource, [0], (src) => {
 			lib.men.setSource(2);
 			lib.men.setActivePlaylist();
 		});
@@ -2768,10 +2771,10 @@ class TopMenuOptions {
 		const pl_ix = libSet.fixedPlaylist ? plman.FindPlaylist(libSet.fixedPlaylistName) : -1;
 		for (let j = 0; j < pl_no; j++) {
 			const n = `# ${j * 30 + 1} - ${Math.min(lib.men.pl.length, 30 + j * 30)}${30 + j * 30 > pl_ix && ((j * 30) - 1) < pl_ix ? '  >>>' : ''}`;
-			const libraryPlaylistSourceItems = new Menu(n);
+			const libraryPlaylistSourceItems = new Menu(Menu.rawLabel(n));
 
 				for (let i = j * 30; i < Math.min(lib.men.pl.length, 30 + j * 30); i++) {
-					libraryPlaylistSourceItems.addRadioItems([lib.men.pl[i].menuName], libSet.fixedPlaylist ? lib.men.pl[pl_ix].menuName : '', [lib.men.pl[i].menuName], () => {
+					libraryPlaylistSourceItems.addRadioItems([Menu.rawLabel(lib.men.pl[i].menuName)], libSet.fixedPlaylist ? lib.men.pl[pl_ix].menuName : '', [lib.men.pl[i].menuName], () => {
 						lib.men.setSource(2);
 						lib.men.setFixedPlaylist(i);
 					});
@@ -2782,7 +2785,7 @@ class TopMenuOptions {
 		librarySourceMenu.appendTo(libraryMenu);
 
 		// * LIBRARY EXPLORER * //
-		const libraryExplorerMenu = new Menu('Explorer');
+		const libraryExplorerMenu = new Menu(Menu.i18nKey('Explorer'));
 		const updateLibraryExplorerSettings = () => {
 			lib.panel.updateProp(1);
 			lib.ex.main.setSettings();
@@ -2792,25 +2795,25 @@ class TopMenuOptions {
 		};
 
 		// * ARTWORK * //
-		const libraryExplorerArtworkMenu = new Menu('Artwork');
-		libraryExplorerArtworkMenu.createRadioSubMenu('Album image scaling', ['Cropped', 'Stretched', 'Proportional'], libSet.explorerAlbumImgScaling, ['cropped', 'stretched', 'proportional'], (mode) => {
+		const libraryExplorerArtworkMenu = new Menu(Menu.i18nKey('Artwork'));
+		libraryExplorerArtworkMenu.createRadioSubMenu(Menu.i18nKey('Album image scaling'), Menu.i18nKeys(['Cropped', 'Stretched', 'Proportional']), libSet.explorerAlbumImgScaling, ['cropped', 'stretched', 'proportional'], (mode) => {
 			libSet.explorerAlbumImgScaling = mode;
 			updateLibraryExplorerSettings();
 		});
-		libraryExplorerArtworkMenu.createRadioSubMenu('Album thumb scaling' , ['Cropped', 'Stretched', 'Proportional'], libSet.explorerAlbumThumbImgScaling, ['cropped', 'stretched', 'proportional'], (mode) => {
+		libraryExplorerArtworkMenu.createRadioSubMenu(Menu.i18nKey('Album thumb scaling') , Menu.i18nKeys(['Cropped', 'Stretched', 'Proportional']), libSet.explorerAlbumThumbImgScaling, ['cropped', 'stretched', 'proportional'], (mode) => {
 			libSet.explorerAlbumThumbImgScaling = mode;
 			updateLibraryExplorerSettings();
 		});
-		libraryExplorerArtworkMenu.createRadioSubMenu('Artist image scaling', ['Cropped', 'Stretched', 'Proportional'], libSet.explorerArtistImgScaling, ['cropped', 'stretched', 'proportional'], (mode) => {
+		libraryExplorerArtworkMenu.createRadioSubMenu(Menu.i18nKey('Artist image scaling'), Menu.i18nKeys(['Cropped', 'Stretched', 'Proportional']), libSet.explorerArtistImgScaling, ['cropped', 'stretched', 'proportional'], (mode) => {
 			libSet.explorerArtistImgScaling = mode;
 			updateLibraryExplorerSettings();
 		});
-		libraryExplorerArtworkMenu.createRadioSubMenu('Artist thumb scaling', ['Cropped', 'Stretched', 'Proportional'], libSet.explorerArtistThumbImgScaling, ['cropped', 'stretched', 'proportional'], (mode) => {
+		libraryExplorerArtworkMenu.createRadioSubMenu(Menu.i18nKey('Artist thumb scaling'), Menu.i18nKeys(['Cropped', 'Stretched', 'Proportional']), libSet.explorerArtistThumbImgScaling, ['cropped', 'stretched', 'proportional'], (mode) => {
 			libSet.explorerArtistThumbImgScaling = mode;
 			updateLibraryExplorerSettings();
 		});
 		libraryExplorerArtworkMenu.addSeparator();
-		libraryExplorerArtworkMenu.addToggleItem('Full theme color change on new artwork', libSet, 'explorerFullThemeColorChange', () => {
+		libraryExplorerArtworkMenu.addToggleItem(Menu.i18nKey('Full theme color change on new artwork'), libSet, 'explorerFullThemeColorChange', () => {
 			if (!libSet.explorerFullThemeColorChange) {
 				updateLibraryExplorerSettings();
 				return;
@@ -2825,7 +2828,7 @@ class TopMenuOptions {
 			});
 		});
 		libraryExplorerArtworkMenu.addSeparator();
-		libraryExplorerArtworkMenu.addToggleItem('Artwork cycle', libSet, 'explorerArtworkCycle', () => {
+		libraryExplorerArtworkMenu.addToggleItem(Menu.i18nKey('Artwork cycle'), libSet, 'explorerArtworkCycle', () => {
 			updateLibraryExplorerSettings();
 			if (libSet.explorerArtworkCycle) {
 				lib.ex.main.artworkCycleStop();
@@ -2834,7 +2837,7 @@ class TopMenuOptions {
 				lib.ex.main.artworkCycleStop();
 			}
 		});
-		libraryExplorerArtworkMenu.createRadioSubMenu('Artwork cycle time', ['  5 sec', '10 sec', '15 sec (default)', '30 sec', '60 sec'], libSet.explorerArtworkCycleTime, [5000, 10000, 15000, 30000, 60000], (time) => {
+		libraryExplorerArtworkMenu.createRadioSubMenu(Menu.i18nKey('Artwork cycle time'), Menu.i18nKeys(['  5 sec', '10 sec', '15 sec (default)', '30 sec', '60 sec']), libSet.explorerArtworkCycleTime, [5000, 10000, 15000, 30000, 60000], (time) => {
 			libSet.explorerArtworkCycleTime = time;
 			updateLibraryExplorerSettings();
 			if (libSet.explorerArtworkCycle) {
@@ -2845,51 +2848,51 @@ class TopMenuOptions {
 		libraryExplorerArtworkMenu.appendTo(libraryExplorerMenu);
 
 		// * CONTROLS * //
-		const libraryExplorerControlsMenu = new Menu('Controls');
-		libraryExplorerControlsMenu.addToggleItem('Keep playlist when playing', libSet, 'explorerPlaybackKeepPlaylist', () => {
+		const libraryExplorerControlsMenu = new Menu(Menu.i18nKey('Controls'));
+		libraryExplorerControlsMenu.addToggleItem(Menu.i18nKey('Keep playlist when playing'), libSet, 'explorerPlaybackKeepPlaylist', () => {
 			updateLibraryExplorerSettings();
 		});
-		libraryExplorerControlsMenu.addToggleItem('Close on outside mouse wheel', libSet, 'explorerWheelOutsideClose', () => {
+		libraryExplorerControlsMenu.addToggleItem(Menu.i18nKey('Close on outside mouse wheel'), libSet, 'explorerWheelOutsideClose', () => {
 			updateLibraryExplorerSettings();
 		});
 		libraryExplorerControlsMenu.appendTo(libraryExplorerMenu);
 
 		// * DISPLAY * //
-		const libraryExplorerDisplayMenu = new Menu('Display');
-		libraryExplorerDisplayMenu.addToggleItem('Display explorer in tree view', libSet, 'explorerTreeView', () => {
+		const libraryExplorerDisplayMenu = new Menu(Menu.i18nKey('Display'));
+		libraryExplorerDisplayMenu.addToggleItem(Menu.i18nKey('Display explorer in tree view'), libSet, 'explorerTreeView', () => {
 			updateLibraryExplorerSettings();
 		});
-		libraryExplorerDisplayMenu.addToggleItem('Display close button always', libSet, 'explorerCloseButtonAlways', () => {
+		libraryExplorerDisplayMenu.addToggleItem(Menu.i18nKey('Display close button always'), libSet, 'explorerCloseButtonAlways', () => {
 			updateLibraryExplorerSettings();
 		});
-		libraryExplorerDisplayMenu.addToggleItem('Display tab icons only', libSet, 'explorerTabIconsOnly', () => {
+		libraryExplorerDisplayMenu.addToggleItem(Menu.i18nKey('Display tab icons only'), libSet, 'explorerTabIconsOnly', () => {
 			updateLibraryExplorerSettings();
 		});
-		libraryExplorerDisplayMenu.addToggleItem('Display tab icon NowPlaying', libSet, 'explorerTabIconNowPlaying', () => {
+		libraryExplorerDisplayMenu.addToggleItem(Menu.i18nKey('Display tab icon NowPlaying'), libSet, 'explorerTabIconNowPlaying', () => {
 			updateLibraryExplorerSettings();
 		});
-		libraryExplorerDisplayMenu.addToggleItem('Display link icon in grid', libSet, 'explorerExternalLinkIcon', () => {
+		libraryExplorerDisplayMenu.addToggleItem(Menu.i18nKey('Display link icon in grid'), libSet, 'explorerExternalLinkIcon', () => {
 			updateLibraryExplorerSettings();
 			lib.ex.cache.clearCache('thumbnail');
 		});
-		libraryExplorerDisplayMenu.createRadioSubMenu('Album year in grid', ['Overlay', 'Text', 'Disable'], libSet.explorerAlbumYearType, ['overlay', 'text', 'disable'], (type) => {
+		libraryExplorerDisplayMenu.createRadioSubMenu(Menu.i18nKey('Album year in grid'), Menu.i18nKeys(['Overlay', 'Text', 'Disable']), libSet.explorerAlbumYearType, ['overlay', 'text', 'disable'], (type) => {
 			libSet.explorerAlbumYearType = type;
 			updateLibraryExplorerSettings();
 		});
-		libraryExplorerDisplayMenu.addToggleItem('Show track rating grid', libSet, 'explorerShowTrackRatingGrid', () => {
+		libraryExplorerDisplayMenu.addToggleItem(Menu.i18nKey('Show track rating grid'), libSet, 'explorerShowTrackRatingGrid', () => {
 			updateLibraryExplorerSettings();
 		});
-		libraryExplorerDisplayMenu.addToggleItem('Show artist name on difference', libSet, 'explorerShowDifferentArtist', () => {
+		libraryExplorerDisplayMenu.addToggleItem(Menu.i18nKey('Show artist name on difference'), libSet, 'explorerShowDifferentArtist', () => {
 			updateLibraryExplorerSettings();
 		});
-		libraryExplorerDisplayMenu.addToggleItem('Show disc sub-header', libSet, 'explorerShowDiscHeader', () => {
+		libraryExplorerDisplayMenu.addToggleItem(Menu.i18nKey('Show disc sub-header'), libSet, 'explorerShowDiscHeader', () => {
 			updateLibraryExplorerSettings();
 		});
 		libraryExplorerDisplayMenu.appendTo(libraryExplorerMenu);
 
 		// * DOWNLOADS * //
-		const libraryExplorerDownloadsMenu = new Menu('Downloads');
-		libraryExplorerDownloadsMenu.createRadioSubMenu('Album image auto-downloads', ['Enabled', 'Disabled'], libSet.explorerAlbumImageDLAuto, [true, false], (state) => {
+		const libraryExplorerDownloadsMenu = new Menu(Menu.i18nKey('Downloads'));
+		libraryExplorerDownloadsMenu.createRadioSubMenu(Menu.i18nKey('Album image auto-downloads'), Menu.i18nKeys(['Enabled', 'Disabled']), libSet.explorerAlbumImageDLAuto, [true, false], (state) => {
 			libSet.explorerAlbumImageDLAuto = state;
 
 			if (!libSet.explorerAlbumImageDLAuto) {
@@ -2905,15 +2908,15 @@ class TopMenuOptions {
 				updateLibraryExplorerSettings();
 			});
 		});
-		libraryExplorerDownloadsMenu.createRadioSubMenu('Album image download quality', ['Medium quality (smaller cache)', 'Original quality (larger cache)'], libSet.explorerAlbumImageDLQuality, ['medium', 'original'], (quality) => {
+		libraryExplorerDownloadsMenu.createRadioSubMenu(Menu.i18nKey('Album image download quality'), Menu.i18nKeys(['Medium quality (smaller cache)', 'Original quality (larger cache)']), libSet.explorerAlbumImageDLQuality, ['medium', 'original'], (quality) => {
 			libSet.explorerAlbumImageDLQuality = quality;
 			updateLibraryExplorerSettings();
 		});
-		libraryExplorerDownloadsMenu.createRadioSubMenu('Album image name saved in album folder', ['Cover', 'Folder', 'Front'], libSet.explorerAlbumImageNameMoveToDir, ['cover', 'folder', 'front'], (name) => {
+		libraryExplorerDownloadsMenu.createRadioSubMenu(Menu.i18nKey('Album image name saved in album folder'), Menu.i18nKeys(['Cover', 'Folder', 'Front']), libSet.explorerAlbumImageNameMoveToDir, ['cover', 'folder', 'front'], (name) => {
 			libSet.explorerAlbumImageNameMoveToDir = name;
 			updateLibraryExplorerSettings();
 		});
-		libraryExplorerDownloadsMenu.createRadioSubMenu('Album image post-download action', ['Disabled (from cache)', 'Embed into tracks', 'Move to album folder'], libSet.explorerAlbumImageAutoAction, ['disabled', 'embed', 'move'], (action) => {
+		libraryExplorerDownloadsMenu.createRadioSubMenu(Menu.i18nKey('Album image post-download action'), Menu.i18nKeys(['Disabled (from cache)', 'Embed into tracks', 'Move to album folder']), libSet.explorerAlbumImageAutoAction, ['disabled', 'embed', 'move'], (action) => {
 			libSet.explorerAlbumImageAutoAction = action;
 
 			if (libSet.explorerAlbumImageAutoAction === 'disabled') {
@@ -2931,7 +2934,7 @@ class TopMenuOptions {
 			});
 		});
 		libraryExplorerDownloadsMenu.addSeparator();
-		libraryExplorerDownloadsMenu.createRadioSubMenu('Artist image auto-downloads', ['Enabled', 'Disabled'], libSet.explorerArtistImageDLAuto, [true, false], (state) => {
+		libraryExplorerDownloadsMenu.createRadioSubMenu(Menu.i18nKey('Artist image auto-downloads'), Menu.i18nKeys(['Enabled', 'Disabled']), libSet.explorerArtistImageDLAuto, [true, false], (state) => {
 			libSet.explorerArtistImageDLAuto = state;
 
 			if (!libSet.explorerArtistImageDLAuto) {
@@ -2947,16 +2950,16 @@ class TopMenuOptions {
 				updateLibraryExplorerSettings();
 			});
 		});
-		libraryExplorerDownloadsMenu.createRadioSubMenu('Artist image download count', [' 1 image (smaller cache)', ' 5 images', '10 images', '15 images', '20 images (larger cache)'], libSet.explorerArtistImageDLCount, [1, 5, 10, 15, 20], (count) => {
+		libraryExplorerDownloadsMenu.createRadioSubMenu(Menu.i18nKey('Artist image download count'), Menu.i18nKeys([' 1 image (smaller cache)', ' 5 images', '10 images', '15 images', '20 images (larger cache)']), libSet.explorerArtistImageDLCount, [1, 5, 10, 15, 20], (count) => {
 			libSet.explorerArtistImageDLCount = count;
 			updateLibraryExplorerSettings();
 		});
-		libraryExplorerDownloadsMenu.createRadioSubMenu('Artist image download quality', ['Medium quality (smaller cache)', 'Original quality (larger cache)'], libSet.explorerArtistImageDLQuality, ['medium', 'original'], (quality) => {
+		libraryExplorerDownloadsMenu.createRadioSubMenu(Menu.i18nKey('Artist image download quality'), Menu.i18nKeys(['Medium quality (smaller cache)', 'Original quality (larger cache)']), libSet.explorerArtistImageDLQuality, ['medium', 'original'], (quality) => {
 			libSet.explorerArtistImageDLQuality = quality;
 			updateLibraryExplorerSettings();
 		});
 		libraryExplorerDownloadsMenu.addSeparator();
-		libraryExplorerDownloadsMenu.createRadioSubMenu('Missing releases image auto-downloads', ['Enabled', 'Disabled'], libSet.explorerMissingReleasesImageDLAuto, [true, false], (state) => {
+		libraryExplorerDownloadsMenu.createRadioSubMenu(Menu.i18nKey('Missing releases image auto-downloads'), Menu.i18nKeys(['Enabled', 'Disabled']), libSet.explorerMissingReleasesImageDLAuto, [true, false], (state) => {
 			libSet.explorerMissingReleasesImageDLAuto = state;
 
 			if (!libSet.explorerMissingReleasesImageDLAuto) {
@@ -2972,7 +2975,7 @@ class TopMenuOptions {
 				updateLibraryExplorerSettings();
 			});
 		});
-		libraryExplorerDownloadsMenu.createRadioSubMenu('Similar artist image auto-downloads', ['Enabled', 'Disabled'], libSet.explorerSimilarArtistImageDLAuto, [true, false], (state) => {
+		libraryExplorerDownloadsMenu.createRadioSubMenu(Menu.i18nKey('Similar artist image auto-downloads'), Menu.i18nKeys(['Enabled', 'Disabled']), libSet.explorerSimilarArtistImageDLAuto, [true, false], (state) => {
 			libSet.explorerSimilarArtistImageDLAuto = state;
 
 			if (!libSet.explorerSimilarArtistImageDLAuto) {
@@ -2991,34 +2994,34 @@ class TopMenuOptions {
 		libraryExplorerDownloadsMenu.appendTo(libraryExplorerMenu);
 
 		// * MISSING RELEASES * //
-		const libraryExplorerMissingReleasesMenu = new Menu('Missing Releases');
-		libraryExplorerMissingReleasesMenu.createRadioSubMenu('Source', ['Discogs', 'Last.fm', 'MusicBrainz'], libSet.explorerMissingReleasesFetchSource, ['discogs', 'lastfm', 'musicbrainz'], (source) => {
+		const libraryExplorerMissingReleasesMenu = new Menu(Menu.i18nKey('Missing Releases'));
+		libraryExplorerMissingReleasesMenu.createRadioSubMenu(Menu.i18nKey('Source'), Menu.i18nKeys(['Discogs', 'Last.fm', 'MusicBrainz']), libSet.explorerMissingReleasesFetchSource, ['discogs', 'lastfm', 'musicbrainz'], (source) => {
 			libSet.explorerMissingReleasesFetchSource = source;
 			updateLibraryExplorerSettings();
 		});
 		libraryExplorerMissingReleasesMenu.appendTo(libraryExplorerMenu);
 
 		// * POPULARITY * //
-		const libraryExplorerPopularityMenu = new Menu('Popularity');
-		libraryExplorerPopularityMenu.createRadioSubMenu('Source', ['Last.fm', 'ListenBrainz'], libSet.explorerPopularityFetchSource, ['lastfm', 'listenbrainz'], (source) => {
+		const libraryExplorerPopularityMenu = new Menu(Menu.i18nKey('Popularity'));
+		libraryExplorerPopularityMenu.createRadioSubMenu(Menu.i18nKey('Source'), Menu.i18nKeys(['Last.fm', 'ListenBrainz']), libSet.explorerPopularityFetchSource, ['lastfm', 'listenbrainz'], (source) => {
 			libSet.explorerPopularityFetchSource = source;
 			updateLibraryExplorerSettings();
 		});
 		libraryExplorerPopularityMenu.appendTo(libraryExplorerMenu);
 
 		// * SIMILAR ARTISTS * //
-		const libraryExplorerSimilarArtistMenu = new Menu('Similar Artists');
-		libraryExplorerSimilarArtistMenu.createRadioSubMenu('View', ['Local', 'External'], libSet.explorerSimilarArtistView, ['local', 'external'], (view) => {
+		const libraryExplorerSimilarArtistMenu = new Menu(Menu.i18nKey('Similar Artists'));
+		libraryExplorerSimilarArtistMenu.createRadioSubMenu(Menu.i18nKey('View'), Menu.i18nKeys(['Local', 'External']), libSet.explorerSimilarArtistView, ['local', 'external'], (view) => {
 			libSet.explorerSimilarArtistView = view;
 			updateLibraryExplorerSettings();
 			lib.ex.similar.loadSimilarArtistView(lib.ex.data.artistOrigName, lib.ex.main.state.artistIndex);
 		});
-		libraryExplorerSimilarArtistMenu.createRadioSubMenu('Source', ['Last.fm', 'ListenBrainz'], libSet.explorerSimilarArtistFetchSource, ['lastfm', 'listenbrainz'], (source) => {
+		libraryExplorerSimilarArtistMenu.createRadioSubMenu(Menu.i18nKey('Source'), Menu.i18nKeys(['Last.fm', 'ListenBrainz']), libSet.explorerSimilarArtistFetchSource, ['lastfm', 'listenbrainz'], (source) => {
 			libSet.explorerSimilarArtistFetchSource = source;
 			updateLibraryExplorerSettings();
 			lib.ex.similar.loadSimilarArtistView(lib.ex.data.artistOrigName, lib.ex.main.state.artistIndex);
 		});
-		libraryExplorerSimilarArtistMenu.createRadioSubMenu('Fetch limit (external)', ['10', '25', '50', '100', '250'], libSet.explorerSimilarArtistFetchLimitExternal, [10, 25, 50, 100, 250], (limit) => {
+		libraryExplorerSimilarArtistMenu.createRadioSubMenu(Menu.i18nKey('Fetch limit (external)'), Menu.i18nKeys(['10', '25', '50', '100', '250']), libSet.explorerSimilarArtistFetchLimitExternal, [10, 25, 50, 100, 250], (limit) => {
 			libSet.explorerSimilarArtistFetchLimitExternal = limit;
 			updateLibraryExplorerSettings();
 			lib.ex.similar.loadSimilarArtistView(lib.ex.data.artistOrigName, lib.ex.main.state.artistIndex);
@@ -3026,38 +3029,38 @@ class TopMenuOptions {
 		libraryExplorerSimilarArtistMenu.appendTo(libraryExplorerMenu);
 
 		// * SORT * //
-		const libraryExplorerSortMenu = new Menu('Sort');
-		const libraryExplorerSortAlbumViewMenu = new Menu('Album view');
-		libraryExplorerSortAlbumViewMenu.addRadioItems(['Ascending', 'Descending'], libSet.explorerSortDirAlbum, ['ASC', 'DSC'], (sort) => {
+		const libraryExplorerSortMenu = new Menu(Menu.i18nKey('Sort'));
+		const libraryExplorerSortAlbumViewMenu = new Menu(Menu.i18nKey('Album view'));
+		libraryExplorerSortAlbumViewMenu.addRadioItems(Menu.i18nKeys(['Ascending', 'Descending']), libSet.explorerSortDirAlbum, ['ASC', 'DSC'], (sort) => {
 			libSet.explorerSortDirAlbum = sort;
 			updateLibraryExplorerSettings();
 		});
 		libraryExplorerSortAlbumViewMenu.addSeparator();
-		libraryExplorerSortAlbumViewMenu.addRadioItems(['Track number', 'Track title', 'Track rating', 'Playcount', 'Queue', 'Added', 'First played', 'Last played'], libSet.explorerSortArtist, ['Track number', 'Track title', 'Track rating', 'Playcount', 'Queue', 'Added', 'First played', 'Last played'], (sort) => {
+		libraryExplorerSortAlbumViewMenu.addRadioItems(Menu.i18nKeys(['Track number', 'Track title', 'Track rating', 'Playcount', 'Queue', 'Added', 'First played', 'Last played']), libSet.explorerSortArtist, ['Track number', 'Track title', 'Track rating', 'Playcount', 'Queue', 'Added', 'First played', 'Last played'], (sort) => {
 			libSet.explorerSortArtist = sort;
 			updateLibraryExplorerSettings();
 		});
 		libraryExplorerSortAlbumViewMenu.appendTo(libraryExplorerSortMenu);
 
-		const libraryExplorerSortArtistViewMenu = new Menu('Artist view');
-		libraryExplorerSortArtistViewMenu.addRadioItems(['Ascending', 'Descending'], libSet.explorerSortDirArtist, ['ASC', 'DSC'], (sort) => {
+		const libraryExplorerSortArtistViewMenu = new Menu(Menu.i18nKey('Artist view'));
+		libraryExplorerSortArtistViewMenu.addRadioItems(Menu.i18nKeys(['Ascending', 'Descending']), libSet.explorerSortDirArtist, ['ASC', 'DSC'], (sort) => {
 			libSet.explorerSortDirArtist = sort;
 			updateLibraryExplorerSettings();
 		});
 		libraryExplorerSortArtistViewMenu.addSeparator();
-		libraryExplorerSortArtistViewMenu.addRadioItems(['Album title', 'Album rating', 'Playcount', 'Track count', 'Year', 'Added', 'First played', 'Last played'], libSet.explorerSortArtist, ['Album title', 'Album rating', 'Playcount', 'Track count', 'Year', 'Added', 'First played', 'Last played'], (sort) => {
+		libraryExplorerSortArtistViewMenu.addRadioItems(Menu.i18nKeys(['Album title', 'Album rating', 'Playcount', 'Track count', 'Year', 'Added', 'First played', 'Last played']), libSet.explorerSortArtist, ['Album title', 'Album rating', 'Playcount', 'Track count', 'Year', 'Added', 'First played', 'Last played'], (sort) => {
 			libSet.explorerSortArtist = sort;
 			updateLibraryExplorerSettings();
 		});
 		libraryExplorerSortArtistViewMenu.appendTo(libraryExplorerSortMenu);
 
-		const libraryExplorerSortSimilarArtistViewMenu = new Menu('Similar artist view');
-		libraryExplorerSortSimilarArtistViewMenu.addRadioItems(['Ascending', 'Descending'], libSet.explorerSortDirSimilar, ['ASC', 'DSC'], (sort) => {
+		const libraryExplorerSortSimilarArtistViewMenu = new Menu(Menu.i18nKey('Similar artist view'));
+		libraryExplorerSortSimilarArtistViewMenu.addRadioItems(Menu.i18nKeys(['Ascending', 'Descending']), libSet.explorerSortDirSimilar, ['ASC', 'DSC'], (sort) => {
 			libSet.explorerSortDirSimilar = sort;
 			updateLibraryExplorerSettings();
 		});
 		libraryExplorerSortSimilarArtistViewMenu.addSeparator();
-		libraryExplorerSortSimilarArtistViewMenu.addRadioItems(['Similarity', 'Artist name', 'Playcount', 'Track count', 'Added', 'First played', 'Last played'], libSet.explorerSortArtist, ['Similarity', 'Artist name', 'Playcount', 'Track count', 'Added', 'First played', 'Last played'], (sort) => {
+		libraryExplorerSortSimilarArtistViewMenu.addRadioItems(Menu.i18nKeys(['Similarity', 'Artist name', 'Playcount', 'Track count', 'Added', 'First played', 'Last played']), libSet.explorerSortArtist, ['Similarity', 'Artist name', 'Playcount', 'Track count', 'Added', 'First played', 'Last played'], (sort) => {
 			libSet.explorerSortArtist = sort;
 			updateLibraryExplorerSettings();
 		});
@@ -3065,23 +3068,23 @@ class TopMenuOptions {
 		libraryExplorerSortMenu.appendTo(libraryExplorerMenu);
 
 		// * STATS* //
-		const libraryExplorerStatsMenu = new Menu('Stats');
-		const libraryExplorerStatsAlbumViewMenu = new Menu('Album view');
-		libraryExplorerStatsAlbumViewMenu.addRadioItems(['Bitrate', 'Duration', 'Total Size', 'Rating', 'Date', 'Queue', 'Playcount', 'Track Count', 'First Played', 'Last Played', 'Added'], libSet.explorerStatsAlbum, ['bitrate', 'duration', 'size', 'rating', 'popularity', 'date', 'queue', 'playcount', 'trackcount', 'firstPlayed', 'lastPlayed', 'added'], (stats) => {
+		const libraryExplorerStatsMenu = new Menu(Menu.i18nKey('Stats'));
+		const libraryExplorerStatsAlbumViewMenu = new Menu(Menu.i18nKey('Album view'));
+		libraryExplorerStatsAlbumViewMenu.addRadioItems(Menu.i18nKeys(['Bitrate', 'Duration', 'Total Size', 'Rating', 'Date', 'Queue', 'Playcount', 'Track Count', 'First Played', 'Last Played', 'Added']), libSet.explorerStatsAlbum, ['bitrate', 'duration', 'size', 'rating', 'popularity', 'date', 'queue', 'playcount', 'trackcount', 'firstPlayed', 'lastPlayed', 'added'], (stats) => {
 			libSet.explorerStatsAlbum = stats;
 			updateLibraryExplorerSettings();
 		});
 		libraryExplorerStatsAlbumViewMenu.appendTo(libraryExplorerStatsMenu);
 
-		const libraryExplorerStatsArtistViewMenu = new Menu('Artist view');
-		libraryExplorerStatsArtistViewMenu.addRadioItems(['Bitrate', 'Duration', 'Total Size', 'Rating', 'Date', 'Queue', 'Playcount', 'Track Count', 'First Played', 'Last Played', 'Added'], libSet.explorerStatsArtist, ['bitrate', 'duration', 'size', 'rating', 'popularity', 'date', 'queue', 'playcount', 'trackcount', 'firstPlayed', 'lastPlayed', 'added'], (stats) => {
+		const libraryExplorerStatsArtistViewMenu = new Menu(Menu.i18nKey('Artist view'));
+		libraryExplorerStatsArtistViewMenu.addRadioItems(Menu.i18nKeys(['Bitrate', 'Duration', 'Total Size', 'Rating', 'Date', 'Queue', 'Playcount', 'Track Count', 'First Played', 'Last Played', 'Added']), libSet.explorerStatsArtist, ['bitrate', 'duration', 'size', 'rating', 'popularity', 'date', 'queue', 'playcount', 'trackcount', 'firstPlayed', 'lastPlayed', 'added'], (stats) => {
 			libSet.explorerStatsArtist = stats;
 			updateLibraryExplorerSettings();
 		});
 		libraryExplorerStatsArtistViewMenu.appendTo(libraryExplorerStatsMenu);
 
-		const libraryExplorerStatsSimilarArtistViewMenu = new Menu('Similar artist view');
-		libraryExplorerStatsSimilarArtistViewMenu.addRadioItems(['Bitrate', 'Duration', 'Total Size', 'Rating', 'Date', 'Queue', 'Playcount', 'Track Count', 'First Played', 'Last Played', 'Added'], libSet.explorerStatsSimilar, ['bitrate', 'duration', 'size', 'rating', 'popularity', 'date', 'queue', 'playcount', 'trackcount', 'firstPlayed', 'lastPlayed', 'added'], (stats) => {
+		const libraryExplorerStatsSimilarArtistViewMenu = new Menu(Menu.i18nKey('Similar artist view'));
+		libraryExplorerStatsSimilarArtistViewMenu.addRadioItems(Menu.i18nKeys(['Bitrate', 'Duration', 'Total Size', 'Rating', 'Date', 'Queue', 'Playcount', 'Track Count', 'First Played', 'Last Played', 'Added']), libSet.explorerStatsSimilar, ['bitrate', 'duration', 'size', 'rating', 'popularity', 'date', 'queue', 'playcount', 'trackcount', 'firstPlayed', 'lastPlayed', 'added'], (stats) => {
 			libSet.explorerStatsSimilar = stats;
 			updateLibraryExplorerSettings();
 		});
@@ -3100,37 +3103,37 @@ class TopMenuOptions {
 	 * @protected
 	 */
 	biographyOptions(menu, context_menu) {
-		const biographyMenu = context_menu ? menu : new Menu('Biography');
-		const biographyLayoutMenu = new Menu('Layout');
+		const biographyMenu = context_menu ? menu : new Menu(Menu.i18nKey('Biography'));
+		const biographyLayoutMenu = new Menu(Menu.i18nKey('Layout'));
 
 		// * LAYOUT * //
 		if (grSet.layout === 'default') {
-			biographyLayoutMenu.addRadioItems(['Normal', 'Full'], grSet.biographyLayout, ['normal', 'full'], (width) => {
+			biographyLayoutMenu.addRadioItems(Menu.i18nKeys(['Normal', 'Full']), grSet.biographyLayout, ['normal', 'full'], (width) => {
 				grSet.biographyLayout = width;
 				grm.ui.initBiographyLayoutState();
 			});
 			biographyLayoutMenu.addSeparator();
-			biographyLayoutMenu.addToggleItem('Use full preset', grSet, 'biographyLayoutFullPreset', () => { window.Repaint(); });
+			biographyLayoutMenu.addToggleItem(Menu.i18nKey('Use full preset'), grSet, 'biographyLayoutFullPreset', () => { window.Repaint(); });
 			biographyLayoutMenu.addSeparator();
 		}
-		biographyLayoutMenu.addRadioItems(['Top (default)', 'Right', 'Bottom', 'Left', 'Full overlay', 'Part overlay'], bioSet.style, [0, 1, 2, 3, 4, 5], (layout) => {
+		biographyLayoutMenu.addRadioItems(Menu.i18nKeys(['Top (default)', 'Right', 'Bottom', 'Left', 'Full overlay', 'Part overlay']), bioSet.style, [0, 1, 2, 3, 4, 5], (layout) => {
 			bioSet.style = layout;
 			bio.ui.updateProp(1);
 		});
 		biographyLayoutMenu.addSeparator();
-		const biographyFilmstripMenu = new Menu('Filmstrip');
-		biographyFilmstripMenu.addRadioItems(['Top', 'Right', 'Bottom', 'Left (default)'], bioSet.filmStripPos, [0, 1, 2, 3], (pos) => {
+		const biographyFilmstripMenu = new Menu(Menu.i18nKey('Filmstrip'));
+		biographyFilmstripMenu.addRadioItems(Menu.i18nKeys(['Top', 'Right', 'Bottom', 'Left (default)']), bioSet.filmStripPos, [0, 1, 2, 3], (pos) => {
 			bioSet.filmStripPos = pos;
 			bio.ui.updateProp(1);
 		});
 		biographyFilmstripMenu.addSeparator();
-		biographyFilmstripMenu.addToggleItem('Overlay image area', bioSet, 'filmStripOverlay', () => { bio.ui.updateProp(1); });
+		biographyFilmstripMenu.addToggleItem(Menu.i18nKey('Overlay image area'), bioSet, 'filmStripOverlay', () => { bio.ui.updateProp(1); });
 		biographyFilmstripMenu.appendTo(biographyLayoutMenu);
 		biographyLayoutMenu.appendTo(biographyMenu);
 
 		// * THEME * //
-		const biographyThemeMenu = new Menu('Theme');
-		biographyThemeMenu.addRadioItems(['Georgia-ReBORN', 'Dark', 'Blend', 'Light'], grSet.biographyTheme, [0, 1, 2, 3], (theme) => {
+		const biographyThemeMenu = new Menu(Menu.i18nKey('Theme'));
+		biographyThemeMenu.addRadioItems(Menu.i18nKeys(['Georgia-ReBORN', 'Dark', 'Blend', 'Light']), grSet.biographyTheme, [0, 1, 2, 3], (theme) => {
 			grSet.biographyTheme = theme;
 			bioSet.theme = grSet.biographyTheme;
 			grm.ui.initTheme();
@@ -3140,36 +3143,36 @@ class TopMenuOptions {
 		biographyThemeMenu.appendTo(biographyMenu);
 
 		// * DISPLAY * //
-		const biographyDisplayMenu = new Menu('Display');
-		biographyDisplayMenu.addRadioItems(['Image + text', 'Image', 'Text'], grSet.biographyDisplay, ['Image+text', 'Image', 'Text'], (display) => {
+		const biographyDisplayMenu = new Menu(Menu.i18nKey('Display'));
+		biographyDisplayMenu.addRadioItems(Menu.i18nKeys(['Image + text', 'Image', 'Text']), grSet.biographyDisplay, ['Image+text', 'Image', 'Text'], (display) => {
 			grSet.biographyDisplay = display;
 			grm.ui.setBiographyDisplay();
 			bio.ui.updateProp(1);
 		});
 		biographyDisplayMenu.addSeparator();
-		biographyDisplayMenu.addToggleItem('Filmstrip', bioSet, 'showFilmStrip', () => { bio.ui.updateProp(1); });
-		biographyDisplayMenu.addToggleItem('Seeker', bioSet, 'imgSeekerShow', () => { bio.ui.updateProp(1); });
-		biographyDisplayMenu.addToggleItem('Heading', bioSet, 'heading', () => { bio.ui.updateProp(1); });
-		biographyDisplayMenu.addToggleItem('Summary', bioSet, 'summaryShow', () => { bio.ui.updateProp(1); });
+		biographyDisplayMenu.addToggleItem(Menu.i18nKey('Filmstrip'), bioSet, 'showFilmStrip', () => { bio.ui.updateProp(1); });
+		biographyDisplayMenu.addToggleItem(Menu.i18nKey('Seeker'), bioSet, 'imgSeekerShow', () => { bio.ui.updateProp(1); });
+		biographyDisplayMenu.addToggleItem(Menu.i18nKey('Heading'), bioSet, 'heading', () => { bio.ui.updateProp(1); });
+		biographyDisplayMenu.addToggleItem(Menu.i18nKey('Summary'), bioSet, 'summaryShow', () => { bio.ui.updateProp(1); });
 		biographyDisplayMenu.addSeparator();
-		biographyDisplayMenu.addToggleItem(bioSet.summaryCompact ? 'Summary expand' : 'Summary compact', bioSet, 'summaryCompact', () => { bio.ui.updateProp(1); });
+		biographyDisplayMenu.addToggleItem(Menu.i18nKey(bioSet.summaryCompact ? 'Summary expand' : 'Summary compact'), bioSet, 'summaryCompact', () => { bio.ui.updateProp(1); });
 		biographyDisplayMenu.addSeparator();
-		biographyDisplayMenu.addRadioItems(['Artist view', 'Album view'], bioSet.artistView, [true, false], (view) => {
+		biographyDisplayMenu.addRadioItems(Menu.i18nKeys(['Artist view', 'Album view']), bioSet.artistView, [true, false], (view) => {
 			bioSet.artistView = view;
 			bio.ui.updateProp(1);
 		});
 		biographyDisplayMenu.addSeparator();
-		biographyDisplayMenu.addRadioItems(['Prefer now playing', 'Follow selected track (playlist)'], bioSet.focus, [false, true], (view) => {
+		biographyDisplayMenu.addRadioItems(Menu.i18nKeys(['Prefer now playing', 'Follow selected track (playlist)']), bioSet.focus, [false, true], (view) => {
 			bioSet.focus = view;
 			bio.ui.updateProp(1);
 		});
 		biographyDisplayMenu.appendTo(biographyMenu);
 
 		// * SOURCES * //
-		const biographySourcesMenu = new Menu('Sources');
-		const biographySourcesTextMenu = new Menu('Text');
+		const biographySourcesMenu = new Menu(Menu.i18nKey('Sources'));
+		const biographySourcesTextMenu = new Menu(Menu.i18nKey('Text'));
 		if (!bioSet.sourceAll) {
-			biographySourcesTextMenu.addRadioItems(['Auto-fallback', 'Static'], bioSet.lockBio, [false, true], (source) => {
+			biographySourcesTextMenu.addRadioItems(Menu.i18nKeys(['Auto-fallback', 'Static']), bioSet.lockBio, [false, true], (source) => {
 				bioSet.lockBio = source;
 				if (bioSet.sourceAll) {
 					bioSet.lockBio = false;
@@ -3180,20 +3183,20 @@ class TopMenuOptions {
 			}, !bioSet.sourceAll);
 			biographySourcesTextMenu.addSeparator();
 		}
-		biographySourcesTextMenu.addToggleItem('Amalgamate', bioSet, 'sourceAll', () => {
+		biographySourcesTextMenu.addToggleItem(Menu.i18nKey('Amalgamate'), bioSet, 'sourceAll', () => {
 			bioSet.lockBio = false;
 			bioSet.lockRev = false;
 			bio.ui.updateProp(1);
 		});
 		biographySourcesTextMenu.addSeparator();
-		biographySourcesTextMenu.addToggleItem('Prefer composition (allmusic && wikipedia review)', bioSet, 'classicalMusicMode', () => {
+		biographySourcesTextMenu.addToggleItem(Menu.i18nKey('Prefer composition (allmusic && wikipedia review)'), bioSet, 'classicalMusicMode', () => {
 			bioCfg.classicalModeEnable = !bioCfg.classicalModeEnable;
 			bioSet.classicalAlbFallback = bioSet.classicalMusicMode;
 			bio.ui.updateProp(1);
 		});
 		biographySourcesTextMenu.appendTo(biographySourcesMenu);
 
-		biographySourcesMenu.createRadioSubMenu('Photo', ['Cycle from download folder', 'Cycle from custom folder [fallback to above]', 'Artist (single image [fb2k: display])'], bioSet.cycPhotoLocation, [0, 1, 2], (location) => {
+		biographySourcesMenu.createRadioSubMenu(Menu.i18nKey('Photo'), Menu.i18nKeys(['Cycle from download folder', 'Cycle from custom folder [fallback to above]', 'Artist (single image [fb2k: display])']), bioSet.cycPhotoLocation, [0, 1, 2], (location) => {
 			bioSet.cycPhotoLocation = location;
 			if (location === 0) {
 				bioSet.cycPhoto = true;
@@ -3211,16 +3214,16 @@ class TopMenuOptions {
 			bio.img.updImages();
 		});
 
-		const biographySourcesCoverMenu = new Menu('Cover');
+		const biographySourcesCoverMenu = new Menu(Menu.i18nKey('Cover'));
 		if (!bioSet.loadCovAllFb && !bioSet.loadCovFolder) {
-			biographySourcesCoverMenu.addRadioItems(['Front', 'Back', 'Disc', 'Icon', 'Artist'], bioSet.covType, [0, 1, 2, 3, 4], (type) => {
+			biographySourcesCoverMenu.addRadioItems(Menu.i18nKeys(['Front', 'Back', 'Disc', 'Icon', 'Artist']), bioSet.covType, [0, 1, 2, 3, 4], (type) => {
 				bioSet.covType = type;
 				bio.img.cov.selection = [0, -1, -1, -1, -1];
 				bio.img.cov.selFiltered = [0];
 				bio.img.getImages();
 			}, bioSet.loadCovFolder);
 		} else {
-			biographySourcesCoverMenu.addToggleItems(['Front', 'Back', 'Disc', 'Icon', 'Artist'], bio.img.cov.selection, [0, 1, 2, 3, 4], (type) => {
+			biographySourcesCoverMenu.addToggleItems(Menu.i18nKeys(['Front', 'Back', 'Disc', 'Icon', 'Artist']), bio.img.cov.selection, [0, 1, 2, 3, 4], (type) => {
 				!bioSet.loadCovAllFb ? bioSet.covType = type : bio.img.cov.selection[type] = bio.img.cov.selection[type] === -1 ? type : -1;
 				bio.img.cov.selFiltered = bio.img.cov.selection.filter(v => v !== -1);
 				if (!bio.img.cov.selFiltered.length) {
@@ -3232,11 +3235,11 @@ class TopMenuOptions {
 			}, !bioSet.loadCovAllFb && bioSet.loadCovFolder);
 		}
 		biographySourcesCoverMenu.addSeparator();
-		biographySourcesCoverMenu.addToggleItem('Cycle above', bioSet, 'loadCovAllFb', () => {
+		biographySourcesCoverMenu.addToggleItem(Menu.i18nKey('Cycle above'), bioSet, 'loadCovAllFb', () => {
 			bioSet.loadCovAllFb = !bioSet.loadCovAllFb;
 			bio.img.toggle('loadCovAllFb');
 		});
-		biographySourcesCoverMenu.addToggleItem('Cycle from download folder', bioSet, 'loadCovFolder', () => {
+		biographySourcesCoverMenu.addToggleItem(Menu.i18nKey('Cycle from download folder'), bioSet, 'loadCovFolder', () => {
 			bioSet.loadCovFolder = !bioSet.loadCovFolder;
 			bio.img.toggle('loadCovFolder');
 			if (bioSet.loadCovFolder) {
@@ -3246,33 +3249,33 @@ class TopMenuOptions {
 		});
 		biographySourcesCoverMenu.appendTo(biographySourcesMenu);
 
-		const biographySourcesOpenFileLocationMenu = new Menu('Open file location');
-		biographySourcesOpenFileLocationMenu.addItem('Image', false, () => {
+		const biographySourcesOpenFileLocationMenu = new Menu(Menu.i18nKey('Open file location'));
+		biographySourcesOpenFileLocationMenu.addItem(Menu.i18nKey('Image'), false, () => {
 			const imgInfo = bio.img.pth();
 			bio.men.path.img = imgInfo.imgPth;
 			OpenExplorer(`explorer /select, "${bio.men.path.img}"`, false);
 		});
 		biographySourcesOpenFileLocationMenu.addSeparator();
 		if (bio.txt.bio.am.length || bio.txt.rev.am.length) {
-			biographySourcesOpenFileLocationMenu.addItem(bioSet.artistView ? 'Biography [allmusic]' : 'Review [allmusic]', false, () => {
+			biographySourcesOpenFileLocationMenu.addItem(Menu.i18nKey(bioSet.artistView ? 'Biography [allmusic]' : 'Review [allmusic]'), false, () => {
 				bio.men.path.am = bioSet.artistView ? bio.txt.bioPth('Am') : bio.txt.revPth('Am');
 				OpenExplorer(`explorer /select, "${bio.men.path.am[1]}"`, false);
 			});
 		}
 		if (bio.txt.bio.lfm.length || bio.txt.rev.lfm.length) {
-			biographySourcesOpenFileLocationMenu.addItem(bioSet.artistView ? 'Biography [last.fm]' : 'Review [last.fm]', false, () => {
+			biographySourcesOpenFileLocationMenu.addItem(Menu.i18nKey(bioSet.artistView ? 'Biography [last.fm]' : 'Review [last.fm]'), false, () => {
 				bio.men.path.lfm = bioSet.artistView ? bio.txt.bioPth('Lfm') : bio.txt.revPth('Lfm');
 				OpenExplorer(`explorer /select, "${bio.men.path.lfm[1]}"`, false);
 			});
 		}
 		if (bio.txt.bio.wiki.length || bio.txt.rev.wiki.length) {
-			biographySourcesOpenFileLocationMenu.addItem(bioSet.artistView ? 'Biography [wikipedia]' : 'Review [wikipedia]', false, () => {
+			biographySourcesOpenFileLocationMenu.addItem(Menu.i18nKey(bioSet.artistView ? 'Biography [wikipedia]' : 'Review [wikipedia]'), false, () => {
 				bio.men.path.wiki = bioSet.artistView ? bio.txt.bioPth('Wiki') : bio.txt.revPth('Wiki');
 				OpenExplorer(`explorer /select, "${bio.men.path.wiki[1]}"`, false);
 			});
 		}
 		if (bio.lyrics.lyrics.length) {
-			biographySourcesOpenFileLocationMenu.addItem('Lyrics', false, () => {
+			biographySourcesOpenFileLocationMenu.addItem(Menu.i18nKey('Lyrics'), false, () => {
 				bio.men.path.txt = bioSet.artistView ? bio.txt.txtReaderPth() : bio.txt.txtRevPth();
 				OpenExplorer(`explorer /select, "${bio.men.path.txt[1]}"`, false);
 			});
@@ -3280,72 +3283,72 @@ class TopMenuOptions {
 		biographySourcesMenu.addSeparator();
 		biographySourcesOpenFileLocationMenu.appendTo(biographySourcesMenu);
 
-		biographySourcesMenu.addItem('Force update', false, () => {
+		biographySourcesMenu.addItem(Menu.i18nKey('Force update'), false, () => {
 			bio.panel.callServer(1, bio.panel.id.focus, 'bio_forceUpdate', 0);
 			bio.ui.updateProp(1);
 		});
 		biographySourcesMenu.appendTo(biographyMenu);
 
 		// * IMAGES * //
-		const biographyImageMenu = new Menu('Image');
-		const biographyImageDefaultMenu = new Menu('Image + text');
-		biographyImageDefaultMenu.createRadioSubMenu('Photo', ['Regular', 'Auto-fill (default)', 'Circular'], bioSet.artStyleDual, [0, 1, 2], (style) => {
+		const biographyImageMenu = new Menu(Menu.i18nKey('Image'));
+		const biographyImageDefaultMenu = new Menu(Menu.i18nKey('Image + text'));
+		biographyImageDefaultMenu.createRadioSubMenu(Menu.i18nKey('Photo'), Menu.i18nKeys(['Regular', 'Auto-fill (default)', 'Circular']), bioSet.artStyleDual, [0, 1, 2], (style) => {
 			bioSet.artStyleDual = style;
 			bio.ui.updateProp(1);
 		});
-		biographyImageDefaultMenu.addToggleItem('Reflection', bioSet, 'artReflDual', () => { bioSet.artShadowDual = false; bio.ui.updateProp(1); });
-		biographyImageDefaultMenu.addToggleItem('Shadow', bioSet, 'artShadowDual', () => { bioSet.artReflDual = false; bio.ui.updateProp(1); });
+		biographyImageDefaultMenu.addToggleItem(Menu.i18nKey('Reflection'), bioSet, 'artReflDual', () => { bioSet.artShadowDual = false; bio.ui.updateProp(1); });
+		biographyImageDefaultMenu.addToggleItem(Menu.i18nKey('Shadow'), bioSet, 'artShadowDual', () => { bioSet.artReflDual = false; bio.ui.updateProp(1); });
 		biographyImageDefaultMenu.addSeparator();
-		biographyImageDefaultMenu.createRadioSubMenu('Cover', ['Regular', 'Auto-fill (default)', 'Circular'], bioSet.covStyleDual, [0, 1, 2], (style) => {
+		biographyImageDefaultMenu.createRadioSubMenu(Menu.i18nKey('Cover'), Menu.i18nKeys(['Regular', 'Auto-fill (default)', 'Circular']), bioSet.covStyleDual, [0, 1, 2], (style) => {
 			bioSet.covStyleDual = style;
 			bio.ui.updateProp(1);
 		});
-		biographyImageDefaultMenu.addToggleItem('Reflection', bioSet, 'covReflDual', () => { bioSet.covShadowDual = false; bio.ui.updateProp(1); });
-		biographyImageDefaultMenu.addToggleItem('Shadow', bioSet, 'covShadowDual', () => { bioSet.covReflDual = false; bio.ui.updateProp(1); });
+		biographyImageDefaultMenu.addToggleItem(Menu.i18nKey('Reflection'), bioSet, 'covReflDual', () => { bioSet.covShadowDual = false; bio.ui.updateProp(1); });
+		biographyImageDefaultMenu.addToggleItem(Menu.i18nKey('Shadow'), bioSet, 'covShadowDual', () => { bioSet.covReflDual = false; bio.ui.updateProp(1); });
 
 		biographyImageDefaultMenu.appendTo(biographyImageMenu);
-		const biographyImageOnlyMenu = new Menu('Image only');
-		biographyImageOnlyMenu.createRadioSubMenu('Photo', ['Regular', 'Auto-fill (default)', 'Circular'], bioSet.artStyleImgOnly, [0, 1, 2], (style) => {
+		const biographyImageOnlyMenu = new Menu(Menu.i18nKey('Image only'));
+		biographyImageOnlyMenu.createRadioSubMenu(Menu.i18nKey('Photo'), Menu.i18nKeys(['Regular', 'Auto-fill (default)', 'Circular']), bioSet.artStyleImgOnly, [0, 1, 2], (style) => {
 			bioSet.artStyleImgOnly = style;
 			bio.ui.updateProp(1);
 		});
-		biographyImageOnlyMenu.addToggleItem('Reflection', bioSet, 'artReflImgOnly', () => { bioSet.artShadowImgOnly = false; bio.ui.updateProp(1); });
-		biographyImageOnlyMenu.addToggleItem('Shadow', bioSet, 'artShadowImgOnly', () => { bioSet.artReflImgOnly = false; bio.ui.updateProp(1); });
+		biographyImageOnlyMenu.addToggleItem(Menu.i18nKey('Reflection'), bioSet, 'artReflImgOnly', () => { bioSet.artShadowImgOnly = false; bio.ui.updateProp(1); });
+		biographyImageOnlyMenu.addToggleItem(Menu.i18nKey('Shadow'), bioSet, 'artShadowImgOnly', () => { bioSet.artReflImgOnly = false; bio.ui.updateProp(1); });
 		biographyImageOnlyMenu.addSeparator();
-		biographyImageOnlyMenu.createRadioSubMenu('Cover', ['Regular', 'Auto-fill (default)', 'Circular'], bioSet.covStyleImgOnly, [0, 1, 2], (style) => {
+		biographyImageOnlyMenu.createRadioSubMenu(Menu.i18nKey('Cover'), Menu.i18nKeys(['Regular', 'Auto-fill (default)', 'Circular']), bioSet.covStyleImgOnly, [0, 1, 2], (style) => {
 			bioSet.covStyleImgOnly = style;
 			bio.ui.updateProp(1);
 		});
-		biographyImageOnlyMenu.addToggleItem('Reflection', bioSet, 'covReflImgOnly', () => { bioSet.covShadowImgOnly = false; bio.ui.updateProp(1); });
-		biographyImageOnlyMenu.addToggleItem('Shadow', bioSet, 'covShadowImgOnly', () => { bioSet.covReflImgOnly = false; bio.ui.updateProp(1); });
+		biographyImageOnlyMenu.addToggleItem(Menu.i18nKey('Reflection'), bioSet, 'covReflImgOnly', () => { bioSet.covShadowImgOnly = false; bio.ui.updateProp(1); });
+		biographyImageOnlyMenu.addToggleItem(Menu.i18nKey('Shadow'), bioSet, 'covShadowImgOnly', () => { bioSet.covReflImgOnly = false; bio.ui.updateProp(1); });
 		biographyImageOnlyMenu.appendTo(biographyImageMenu);
 
-		const biographyImageFilmstripMenu = new Menu('Filmstrip');
-		biographyImageFilmstripMenu.createRadioSubMenu('Photo', ['Regular', 'Auto-fill (default)', 'Circular'], bioSet.filmPhotoStyle, [0, 1, 2], (style) => {
+		const biographyImageFilmstripMenu = new Menu(Menu.i18nKey('Filmstrip'));
+		biographyImageFilmstripMenu.createRadioSubMenu(Menu.i18nKey('Photo'), Menu.i18nKeys(['Regular', 'Auto-fill (default)', 'Circular']), bioSet.filmPhotoStyle, [0, 1, 2], (style) => {
 			bioSet.filmPhotoStyle = style;
 			bio.ui.updateProp(1);
 		});
-		biographyImageFilmstripMenu.createRadioSubMenu('Cover', ['Regular', 'Auto-fill (default)', 'Circular'], bioSet.filmCoverStyle, [0, 1, 2], (style) => {
+		biographyImageFilmstripMenu.createRadioSubMenu(Menu.i18nKey('Cover'), Menu.i18nKeys(['Regular', 'Auto-fill (default)', 'Circular']), bioSet.filmCoverStyle, [0, 1, 2], (style) => {
 			bioSet.filmCoverStyle = style;
 			bio.ui.updateProp(1);
 		});
 		biographyImageFilmstripMenu.appendTo(biographyImageMenu);
 		biographyImageMenu.addSeparator();
 
-		const biographyImageDownloadMenu = new Menu('Downloads');
-		biographyImageDownloadMenu.addRadioItems(['  5 Images', '10 Images (default)', '15 Images', '20 Images'], bioCfg.photoNum, [5, 10, 15, 20], (num) => {
+		const biographyImageDownloadMenu = new Menu(Menu.i18nKey('Downloads'));
+		biographyImageDownloadMenu.addRadioItems(Menu.i18nKeys(['  5 Images', '10 Images (default)', '15 Images', '20 Images']), bioCfg.photoNum, [5, 10, 15, 20], (num) => {
 			bioCfg.photoNum = num;
 			bio.ui.updateProp(1);
 		});
 		biographyImageDownloadMenu.appendTo(biographyImageMenu);
 		biographyImageMenu.addSeparator();
 
-		const biographyImageAutoCycleMenu = new Menu('Auto cycle');
-		biographyImageAutoCycleMenu.addToggleItem('Auto cycle', bioSet, 'cycPic', () => { bio.ui.updateProp(1); });
+		const biographyImageAutoCycleMenu = new Menu(Menu.i18nKey('Auto cycle'));
+		biographyImageAutoCycleMenu.addToggleItem(Menu.i18nKey('Auto cycle'), bioSet, 'cycPic', () => { bio.ui.updateProp(1); });
 		biographyImageAutoCycleMenu.addSeparator();
-		biographyImageAutoCycleMenu.addToggleItem('Smooth transition', bioSet, 'imgSmoothTrans', () => { bio.ui.updateProp(1); });
+		biographyImageAutoCycleMenu.addToggleItem(Menu.i18nKey('Smooth transition'), bioSet, 'imgSmoothTrans', () => { bio.ui.updateProp(1); });
 		biographyImageAutoCycleMenu.addSeparator();
-		biographyImageAutoCycleMenu.addRadioItems(['  5 sec', '10 sec', '15 sec (default)', '30 sec', '60 sec'], bioSet.cycTimePic, [5, 10, 15, 30, 60], (dur) => {
+		biographyImageAutoCycleMenu.addRadioItems(Menu.i18nKeys(['  5 sec', '10 sec', '15 sec (default)', '30 sec', '60 sec']), bioSet.cycTimePic, [5, 10, 15, 30, 60], (dur) => {
 			bioSet.cycTimePic = dur;
 			bio.ui.updateProp(1);
 		});
@@ -3354,21 +3357,21 @@ class TopMenuOptions {
 		biographyImageMenu.appendTo(biographyMenu);
 
 		// * NETWORK * //
-		const biographyNetworkMenu = new Menu('Network');
+		const biographyNetworkMenu = new Menu(Menu.i18nKey('Network'));
 		if (utils.HTTPRequestAsync) {
-			biographyNetworkMenu.addToggleItem(`AllMusic     ${bioSet.useUtilsAllmusic ? '(New download method)' : '(Old download method)'}`, bioSet, 'useUtilsAllmusic', () => {
+			biographyNetworkMenu.addToggleItem(Menu.i18nKey(`AllMusic     ${bioSet.useUtilsAllmusic ? '(New download method)' : '(Old download method)'}`), bioSet, 'useUtilsAllmusic', () => {
 				window.NotifyOthers('bio_property', [['useUtilsAllmusic', bioSet.useUtilsAllmusic]]);
 			});
-			biographyNetworkMenu.addToggleItem(`last.fm        ${bioSet.useUtilsLastfm ? '(New download method)' : '(Old download method)'}`, bioSet, 'useUtilsLastfm', () => {
+			biographyNetworkMenu.addToggleItem(Menu.i18nKey(`last.fm        ${bioSet.useUtilsLastfm ? '(New download method)' : '(Old download method)'}`), bioSet, 'useUtilsLastfm', () => {
 				window.NotifyOthers('bio_property', [['useUtilsLastfm', bioSet.useUtilsLastfm]]);
 			});
-			biographyNetworkMenu.addToggleItem(`Wikipedia   ${bioSet.useUtilsWiki ? '(New download method)' : '(Old download method)'}`, bioSet, 'useUtilsWiki', () => {
+			biographyNetworkMenu.addToggleItem(Menu.i18nKey(`Wikipedia   ${bioSet.useUtilsWiki ? '(New download method)' : '(Old download method)'}`), bioSet, 'useUtilsWiki', () => {
 				window.NotifyOthers('bio_property', [['useUtilsWiki', bioSet.useUtilsWiki]]);
 			});
 		}
 		else {
 			const parent = fb.ComponentPath.includes('foo_uie_jsplitter') ? 'foo_uie_jsplitter' : 'foo_spider_monkey_panel';
-			biographyNetworkMenu.addItem(`- Unsupported ${parent} version -`, false, () => {}, true);
+			biographyNetworkMenu.addItem(Menu.i18nKey(`- Unsupported ${parent} version -`), false, () => {}, true);
 		}
 		biographyNetworkMenu.appendTo(biographyMenu);
 
@@ -3382,11 +3385,11 @@ class TopMenuOptions {
 	 * @protected
 	 */
 	lyricsOptions(menu, context_menu) {
-		const lyricsMenu = context_menu ? menu : new Menu('Lyrics');
+		const lyricsMenu = context_menu ? menu : new Menu(Menu.i18nKey('Lyrics'));
 
 		if (grSet.layout === 'default') {
-			const lyricsLayoutMenu = new Menu('Layout');
-			lyricsLayoutMenu.addRadioItems(['Normal', 'Full', 'Left', 'Right'], grSet.lyricsLayout, ['normal', 'full', 'left', 'right'], (layout) => {
+			const lyricsLayoutMenu = new Menu(Menu.i18nKey('Layout'));
+			lyricsLayoutMenu.addRadioItems(Menu.i18nKeys(['Normal', 'Full', 'Left', 'Right']), grSet.lyricsLayout, ['normal', 'full', 'left', 'right'], (layout) => {
 				grSet.savedLyricsLayout = grSet.lyricsLayout = layout;
 				grm.ui.displayLyrics = true;
 				grm.ui.initLyricsLayoutState();
@@ -3394,8 +3397,8 @@ class TopMenuOptions {
 			lyricsLayoutMenu.appendTo(lyricsMenu);
 		}
 
-		const lyricsBackgroundMenu = new Menu('Background');
-		lyricsBackgroundMenu.addToggleItem('Show image on background', grSet, 'lyricsBgImg', () => {
+		const lyricsBackgroundMenu = new Menu(Menu.i18nKey('Background'));
+		lyricsBackgroundMenu.addToggleItem(Menu.i18nKey('Show image on background'), grSet, 'lyricsBgImg', () => {
 			if (grSet.lyricsBgImg) {
 				grm.bgImg.initBgImage('lyrics');
 				grm.ui.updatePlaylist();
@@ -3406,49 +3409,49 @@ class TopMenuOptions {
 			window.Repaint();
 		});
 		lyricsBackgroundMenu.addSeparator();
-		lyricsBackgroundMenu.addToggleItem('Cycle images', grSet, 'lyricsBgImgCycle', () => {
+		lyricsBackgroundMenu.addToggleItem(Menu.i18nKey('Cycle images'), grSet, 'lyricsBgImgCycle', () => {
 			grm.bgImg.initBgImageCycle();
 			window.Repaint();
 		});
-		lyricsBackgroundMenu.createRadioSubMenu('Cycle time', ['  5 sec', '10 sec', '15 sec (default)', '30 sec', '60 sec'], grSet.lyricsBgImgCycleTime, [5, 10, 15, 30, 60], (time) => {
+		lyricsBackgroundMenu.createRadioSubMenu(Menu.i18nKey('Cycle time'), Menu.i18nKeys(['  5 sec', '10 sec', '15 sec (default)', '30 sec', '60 sec']), grSet.lyricsBgImgCycleTime, [5, 10, 15, 30, 60], (time) => {
 			grSet.lyricsBgImgCycleTime = time;
 			grm.bgImg.initBgImageCycle();
 			window.Repaint();
 		});
 		lyricsBackgroundMenu.addSeparator();
-		const lyricsBackgroundImageSourceMenu = new Menu('Image source');
-		lyricsBackgroundImageSourceMenu.addRadioItems(['Artist', 'Album', 'Custom'], grSet.lyricsBgImgSource, ['artist', 'album', 'custom'], (source) => {
+		const lyricsBackgroundImageSourceMenu = new Menu(Menu.i18nKey('Image source'));
+		lyricsBackgroundImageSourceMenu.addRadioItems(Menu.i18nKeys(['Artist', 'Album', 'Custom']), grSet.lyricsBgImgSource, ['artist', 'album', 'custom'], (source) => {
 			grSet.lyricsBgImgSource = source;
 			grm.bgImg.initBgImage('lyrics', true);
 			window.Repaint();
 		});
 		lyricsBackgroundImageSourceMenu.addSeparator();
-		lyricsBackgroundImageSourceMenu.addToggleItem('Filter album art images', grSet, 'lyricsBgImgAlbumArtFilter', () => {
+		lyricsBackgroundImageSourceMenu.addToggleItem(Menu.i18nKey('Filter album art images'), grSet, 'lyricsBgImgAlbumArtFilter', () => {
 			window.Reload();
 		});
 		lyricsBackgroundImageSourceMenu.appendTo(lyricsBackgroundMenu);
-		lyricsBackgroundMenu.createRadioSubMenu('Image scaling', ['Proportional', 'Filled', 'Stretched'], grSet.lyricsBgImgScale, ['default', 'filled', 'stretched'], (scale) => {
+		lyricsBackgroundMenu.createRadioSubMenu(Menu.i18nKey('Image scaling'), Menu.i18nKeys(['Proportional', 'Filled', 'Stretched']), grSet.lyricsBgImgScale, ['default', 'filled', 'stretched'], (scale) => {
 			grSet.lyricsBgImgScale = scale;
 			grm.bgImg.initBgImage('lyrics', true);
 			window.Repaint();
 		});
-		lyricsBackgroundMenu.createRadioSubMenu('Image opacity', ['100%', '90%', '80%', '70%', '60%', '50%', '40%', '30%', '20%', '10%'], grSet.lyricsBgImgOpacity, [255, 230, 204, 178, 153, 128, 102, 76, 51, 25], value => {
+		lyricsBackgroundMenu.createRadioSubMenu(Menu.i18nKey('Image opacity'), Menu.i18nKeys(['100%', '90%', '80%', '70%', '60%', '50%', '40%', '30%', '20%', '10%']), grSet.lyricsBgImgOpacity, [255, 230, 204, 178, 153, 128, 102, 76, 51, 25], value => {
 			grSet.lyricsBgImgOpacity = value;
 			window.Repaint();
 		});
 		lyricsBackgroundMenu.appendTo(lyricsMenu);
 
-		const lyricsDisplayMenu = new Menu('Display');
-		lyricsDisplayMenu.createRadioSubMenu('Show drop shadow', ['None', 'Small', 'Normal', 'Large'], grSet.lyricsDropShadowLevel, [0, 1, 2, 3], (size) => {
+		const lyricsDisplayMenu = new Menu(Menu.i18nKey('Display'));
+		lyricsDisplayMenu.createRadioSubMenu(Menu.i18nKey('Show drop shadow'), Menu.i18nKeys(['None', 'Small', 'Normal', 'Large']), grSet.lyricsDropShadowLevel, [0, 1, 2, 3], (size) => {
 			grSet.lyricsDropShadowLevel = size;
 			grm.lyrics.initLyrics();
 			window.Repaint();
 		});
-		lyricsDisplayMenu.addToggleItem('Show fade scroll', grSet, 'lyricsFadeScroll', () => {
+		lyricsDisplayMenu.addToggleItem(Menu.i18nKey('Show fade scroll'), grSet, 'lyricsFadeScroll', () => {
 			grm.lyrics.initLyrics();
 			window.Repaint();
 		});
-		lyricsDisplayMenu.addToggleItem('Show larger current sync', grSet, 'lyricsLargerCurrentSync', () => {
+		lyricsDisplayMenu.addToggleItem(Menu.i18nKey('Show larger current sync'), grSet, 'lyricsLargerCurrentSync', () => {
 			bioSet.largerSyncLyricLine = grSet.lyricsLargerCurrentSync;
 			grm.lyrics.initLyrics();
 			bio.ui.updateProp(1);
@@ -3456,8 +3459,8 @@ class TopMenuOptions {
 		});
 		lyricsDisplayMenu.appendTo(lyricsMenu);
 
-		const lyricsControlsMenu = new Menu('Controls');
-		lyricsControlsMenu.addToggleItem('Remember lyrics panel state', grSet, 'lyricsRememberPanelState', () => {
+		const lyricsControlsMenu = new Menu(Menu.i18nKey('Controls'));
+		lyricsControlsMenu.addToggleItem(Menu.i18nKey('Remember lyrics panel state'), grSet, 'lyricsRememberPanelState', () => {
 			grm.ui.displayLyrics = grSet.lyricsRememberPanelState;
 			grSet.savedLyricsDisplayed = grm.ui.displayLyrics && grSet.lyricsRememberPanelState;
 			if (grSet.displayLyrics) {
@@ -3471,28 +3474,28 @@ class TopMenuOptions {
 			grm.button.initButtonState();
 			window.Repaint();
 		});
-		lyricsControlsMenu.addToggleItem('Auto-scroll unsynced lyrics', grSet, 'lyricsAutoScrollUnsynced', () => {
+		lyricsControlsMenu.addToggleItem(Menu.i18nKey('Auto-scroll unsynced lyrics'), grSet, 'lyricsAutoScrollUnsynced', () => {
 			if (grSet.displayLyrics) grm.lyrics.initLyrics();
 			grm.button.initButtonState();
 			window.Repaint();
 		});
 		lyricsControlsMenu.appendTo(lyricsMenu);
 
-		const lyricsSpacingMenu = new Menu('Spacing');
-		lyricsSpacingMenu.createRadioSubMenu('Line', ['20px', '24px', '28px', '32px', '36px', '40px (default)', '44px', '48px', '52px', '56px', '60px'], grSet.lyricsLineSpacing,
+		const lyricsSpacingMenu = new Menu(Menu.i18nKey('Spacing'));
+		lyricsSpacingMenu.createRadioSubMenu(Menu.i18nKey('Line'), Menu.i18nKeys(['20px', '24px', '28px', '32px', '36px', '40px (default)', '44px', '48px', '52px', '56px', '60px']), grSet.lyricsLineSpacing,
 			[20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60], (size) => {
 			grSet.lyricsLineSpacing = size;
 			grm.display.setLyricsLineSpacingSize(size);
 		});
-		lyricsSpacingMenu.createRadioSubMenu('Sentence', ['10px', '14px', '18px', '22px', '26px', '30px (default)', '34px', '38px', '42px', '46px', '50px'], grSet.lyricsSentenceSpacing,
+		lyricsSpacingMenu.createRadioSubMenu(Menu.i18nKey('Sentence'), Menu.i18nKeys(['10px', '14px', '18px', '22px', '26px', '30px (default)', '34px', '38px', '42px', '46px', '50px']), grSet.lyricsSentenceSpacing,
 			[10, 14, 18, 22, 26, 30, 34, 38, 42, 46, 50], (size) => {
 			grSet.lyricsSentenceSpacing = size;
 			grm.display.setLyricsSentenceSpacingSize(size);
 		});
 		lyricsSpacingMenu.appendTo(lyricsMenu);
 
-		const lyricsScrollSpeedMenu = new Menu('Scroll speed');
-		lyricsScrollSpeedMenu.addRadioItems(['Fastest (very slow CPU)', 'Fast', 'Normal', 'Slow', 'Slowest (very fast CPU)'], grSet.lyricsScrollSpeed, ['fastest', 'fast', 'normal', 'slow', 'slowest'], (speed) => {
+		const lyricsScrollSpeedMenu = new Menu(Menu.i18nKey('Scroll speed'));
+		lyricsScrollSpeedMenu.addRadioItems(Menu.i18nKeys(['Fastest (very slow CPU)', 'Fast', 'Normal', 'Slow', 'Slowest (very fast CPU)']), grSet.lyricsScrollSpeed, ['fastest', 'fast', 'normal', 'slow', 'slowest'], (speed) => {
 			grSet.lyricsScrollSpeed = speed;
 			switch (speed) {
 				case 'fastest':
@@ -3521,13 +3524,13 @@ class TopMenuOptions {
 		});
 		lyricsScrollSpeedMenu.appendTo(lyricsMenu);
 
-		const lyricsTranslationMenu = new Menu('Translation');
-		lyricsTranslationMenu.addToggleItem('Show translation', grSet, 'lyricsTranslation', () => {
+		const lyricsTranslationMenu = new Menu(Menu.i18nKey('Translation'));
+		lyricsTranslationMenu.addToggleItem(Menu.i18nKey('Show translation'), grSet, 'lyricsTranslation', () => {
 			grm.lyrics.initLyrics();
 			window.Repaint();
 		});
 		lyricsTranslationMenu.addSeparator();
-		lyricsTranslationMenu.addRadioItems(['First line', 'Second Line'], grSet.lyricsTranslationLine, [1, 2], (line) => {
+		lyricsTranslationMenu.addRadioItems(Menu.i18nKeys(['First line', 'Second Line']), grSet.lyricsTranslationLine, [1, 2], (line) => {
 			grSet.lyricsTranslationLine = line;
 			grm.lyrics.initLyrics();
 			window.Repaint();
@@ -3535,16 +3538,16 @@ class TopMenuOptions {
 		lyricsTranslationMenu.appendTo(lyricsMenu);
 		lyricsMenu.addSeparator();
 
-		lyricsMenu.addItem('Lyrics information', false, () => { fb.RunMainMenuCommand('View/ESLyric/Panels/Lyric information'); });
-		lyricsMenu.addItem('Lyrics search', false, () => { fb.RunMainMenuCommand('View/ESLyric/Search...'); });
+		lyricsMenu.addItem(Menu.i18nKey('Lyrics information'), false, () => { fb.RunMainMenuCommand('View/ESLyric/Panels/Lyric information'); });
+		lyricsMenu.addItem(Menu.i18nKey('Lyrics search'), false, () => { fb.RunMainMenuCommand('View/ESLyric/Search...'); });
 		lyricsMenu.addSeparator();
-		lyricsMenu.addItem('Next lyrics', false, () => { grm.lyrics.nextLyrics(); });
-		lyricsMenu.addItem('Edit lyrics', false, () => { fb.RunMainMenuCommand('View/ESLyric/Panels/Edit lyric'); });
-		lyricsMenu.addItem('Delete lyrics', false, () => { fb.RunMainMenuCommand('View/ESLyric/Panels/Delete lyric'); });
+		lyricsMenu.addItem(Menu.i18nKey('Next lyrics'), false, () => { grm.lyrics.nextLyrics(); });
+		lyricsMenu.addItem(Menu.i18nKey('Edit lyrics'), false, () => { fb.RunMainMenuCommand('View/ESLyric/Panels/Edit lyric'); });
+		lyricsMenu.addItem(Menu.i18nKey('Delete lyrics'), false, () => { fb.RunMainMenuCommand('View/ESLyric/Panels/Delete lyric'); });
 		lyricsMenu.addSeparator();
-		lyricsMenu.addItem('Save lyrics to tags', false, () => { fb.RunMainMenuCommand('View/ESLyric/Panels/Save Lyric To/Tags'); });
+		lyricsMenu.addItem(Menu.i18nKey('Save lyrics to tags'), false, () => { fb.RunMainMenuCommand('View/ESLyric/Panels/Save Lyric To/Tags'); });
 		lyricsMenu.addSeparator();
-		lyricsMenu.addItem('Open containing folder', false, () => { fb.RunMainMenuCommand('View/ESLyric/Panels/Open containing folder'); });
+		lyricsMenu.addItem(Menu.i18nKey('Open containing folder'), false, () => { fb.RunMainMenuCommand('View/ESLyric/Panels/Open containing folder'); });
 
 		if (!context_menu) lyricsMenu.appendTo(menu);
 	}
@@ -3555,18 +3558,18 @@ class TopMenuOptions {
 	 * @protected
 	 */
 	settingsOptions(menu) {
-		const settingsMenu = new Menu('Settings');
+		const settingsMenu = new Menu(Menu.i18nKey('Settings'));
 
 		// * THEME DAY/NIGHT MODE * //
 		if (!grSet.themeSandbox) {
-			const themeDayNightModeMenu = new Menu('Day/night');
+			const themeDayNightModeMenu = new Menu(Menu.i18nKey('Day/night'));
 
 			const dayNightTimeRangeDefaults = ['6-18', '7-19', '8-20', '9-21', '10-22'];
 			const dayNightTimeRangeLabels = dayNightTimeRangeDefaults.map(t => grm.day.formatTimeRangeString(t));
 			dayNightTimeRangeLabels.unshift('Deactivated (default)');
 
 			const dayNightTimeRangeCustom = grSet.themeDayNightSchedule && !dayNightTimeRangeDefaults.includes(grSet.themeDayNightSchedule);
-			const dayNightTimeRangeCustomLabel = dayNightTimeRangeCustom ? `Custom: ${grm.day.formatTimeRangeString(grSet.themeDayNightSchedule)}` : '';
+			const dayNightTimeRangeCustomLabel = dayNightTimeRangeCustom ? grLang.t('Custom: {time}', { time: grm.day.formatTimeRangeString(grSet.themeDayNightSchedule) }) : '';
 
 			const dayNightTimeRangeVal = grSet.themeDayNightEnabled && grSet.design !== 'modern_day_night' ? grSet.themeDayNightSchedule : false;
 			const dayNightTimeRangeValues = [false, ...dayNightTimeRangeDefaults];
@@ -3576,20 +3579,20 @@ class TopMenuOptions {
 				dayNightTimeRangeValues.push(grSet.themeDayNightSchedule);
 			}
 
-			themeDayNightModeMenu.addItem('Set custom time range', false, () => {
+			themeDayNightModeMenu.addItem(Menu.i18nKey('Set custom time range'), false, () => {
 				grm.day.setDayNightCustomTimeRange();
 			});
 			themeDayNightModeMenu.addSeparator();
 
-			themeDayNightModeMenu.addRadioItems(dayNightTimeRangeLabels, dayNightTimeRangeVal, dayNightTimeRangeValues, (time) => {
+			themeDayNightModeMenu.addRadioItems(Menu.i18nKeys(dayNightTimeRangeLabels), dayNightTimeRangeVal, dayNightTimeRangeValues, (time) => {
 				grm.day.handleDayNightMode(time || '6-18', time !== false);
 			});
 			themeDayNightModeMenu.addSeparator();
 
-			themeDayNightModeMenu.addItem(grSet.themeSetupDay ? 'Save and exit daytime theme setup' : 'Theme setup for daytime', false, () => {
+			themeDayNightModeMenu.addItem(Menu.i18nKey(grSet.themeSetupDay ? 'Save and exit daytime theme setup' : 'Theme setup for daytime'), false, () => {
 				grm.day.startDayNightSetup('day');
 			});
-			themeDayNightModeMenu.addItem(grSet.themeSetupNight ? 'Save and exit nighttime theme setup' : 'Theme setup for nighttime', false, () => {
+			themeDayNightModeMenu.addItem(Menu.i18nKey(grSet.themeSetupNight ? 'Save and exit nighttime theme setup' : 'Theme setup for nighttime'), false, () => {
 				grm.day.startDayNightSetup('night')
 			});
 			themeDayNightModeMenu.appendTo(settingsMenu);
@@ -3601,10 +3604,18 @@ class TopMenuOptions {
 			return;
 		}
 
+		// * INTERFACE LANGUAGE * //
+		const languageOptions = grLang.getLanguageOptions();
+		settingsMenu.createRadioSubMenu(Menu.i18nKey('menu.settings.language'), Menu.i18nKeys(languageOptions.map(option => Menu.rawLabel(option.label))), grLang.language, languageOptions.map(option => option.code), (language) => {
+			if (grSet.language === language) return;
+			grLang.setLanguage(language);
+			window.Reload();
+		});
+
 		// * THEME FONTS * //
 		if (!grSet.themeSandbox) {
-			const themeFontMenu = new Menu('Fonts');
-			themeFontMenu.addToggleItem('Use custom theme fonts', grSet, 'customThemeFonts', () => {
+			const themeFontMenu = new Menu(Menu.i18nKey('Fonts'));
+			themeFontMenu.addToggleItem(Menu.i18nKey('Use custom theme fonts'), grSet, 'customThemeFonts', () => {
 				const msg = grm.msg.getMessage('menu', 'customThemeFonts');
 				grm.msg.showPopup(false, false, msg, 'Yes', 'No', (confirmed) => {
 					grSet.customThemeFonts = confirmed;
@@ -3616,13 +3627,13 @@ class TopMenuOptions {
 
 		// * THEME IMAGES * //
 		if (!grSet.themeSandbox) {
-			const themeImagesMenu = new Menu('Images');
-			themeImagesMenu.addToggleItem('Use custom preloader logo', grSet, 'customPreloaderLogo', () => {
+			const themeImagesMenu = new Menu(Menu.i18nKey('Images'));
+			themeImagesMenu.addToggleItem(Menu.i18nKey('Use custom preloader logo'), grSet, 'customPreloaderLogo', () => {
 				if (!grSet.customPreloaderLogo) return window.Reload();
 				grm.msg.showPopupNotice('menu', 'customPreloaderLogo');
 				window.Reload();
 			});
-			themeImagesMenu.addToggleItem('Use custom theme images', grSet, 'customThemeImages', () => {
+			themeImagesMenu.addToggleItem(Menu.i18nKey('Use custom theme images'), grSet, 'customThemeImages', () => {
 				if (!grSet.customThemeImages) return window.Reload();
 				grm.msg.showPopupNotice('menu', 'customThemeImages');
 				window.Reload();
@@ -3631,7 +3642,7 @@ class TopMenuOptions {
 		}
 
 		// * THEME SANDBOX * //
-		const themeSandboxMenu = new Menu('Sandbox');
+		const themeSandboxMenu = new Menu(Menu.i18nKey('Sandbox'));
 		const restoreThemeStylePresetSettings = (restoreStyles) => {
 			grSet.presetAutoRandomMode = 'dblclick';
 			grm.ui.setThemePresetSelection(true); // * Reactivate all
@@ -3643,7 +3654,7 @@ class TopMenuOptions {
 			}
 			grm.ui.updateStyle();
 		};
-		themeSandboxMenu.addToggleItem('Enabled', grSet, 'themeSandbox', () => {
+		themeSandboxMenu.addToggleItem(Menu.i18nKey('Enabled'), grSet, 'themeSandbox', () => {
 			if (!grSet.themeSandbox) {
 				const msg = grm.msg.getMessage('menu', 'themeSandboxRestore');
 				grm.msg.showPopup(false, false, msg, 'Restore', 'Keep', (restore) => {
@@ -3679,8 +3690,8 @@ class TopMenuOptions {
 		settingsMenu.addSeparator();
 
 		// * THEME BACKUP * //
-		const themeBackupMenu = new Menu('Backup');
-		themeBackupMenu.addItem('Make backup', false, () => {
+		const themeBackupMenu = new Menu(Menu.i18nKey('Backup'));
+		themeBackupMenu.addItem(Menu.i18nKey('Make backup'), false, () => {
 			const msg = grm.msg.getMessage('menu', 'makeBackup');
 			const msgFb = grm.msg.getMessage('menu', 'makeBackup', true);
 			grm.msg.showPopup(true, msgFb, msg, 'Yes', 'No', (confirmed) => {
@@ -3688,7 +3699,7 @@ class TopMenuOptions {
 			});
 		});
 
-		themeBackupMenu.addItem('Restore backup', false, () => {
+		themeBackupMenu.addItem(Menu.i18nKey('Restore backup'), false, () => {
 			const msg = grm.msg.getMessage('menu', 'restoreBackup');
 			grm.msg.showPopup(false, false, msg, 'Yes', 'No', (confirmed) => {
 				if (confirmed) grm.fman.restoreBackup();
@@ -3697,29 +3708,29 @@ class TopMenuOptions {
 		themeBackupMenu.appendTo(settingsMenu);
 
 		// * THEME CACHE * //
-		const themeCacheMenu = new Menu('Cache');
-		const themeCacheLibraryMenu = new Menu('Library');
-		themeCacheLibraryMenu.addToggleItem('Image disk cache enabled', libSet, 'albumArtDiskCache');
-		themeCacheLibraryMenu.addToggleItem('Preload images in disk cache', libSet, 'albumArtPreLoad');
-		themeCacheLibraryMenu.addToggleItem('Use custom library directory', grSet, 'customLibraryDir', () => {
+		const themeCacheMenu = new Menu(Menu.i18nKey('Cache'));
+		const themeCacheLibraryMenu = new Menu(Menu.i18nKey('Library'));
+		themeCacheLibraryMenu.addToggleItem(Menu.i18nKey('Image disk cache enabled'), libSet, 'albumArtDiskCache');
+		themeCacheLibraryMenu.addToggleItem(Menu.i18nKey('Preload images in disk cache'), libSet, 'albumArtPreLoad');
+		themeCacheLibraryMenu.addToggleItem(Menu.i18nKey('Use custom library directory'), grSet, 'customLibraryDir', () => {
 			if (grSet.customLibraryDir) grm.inputBox.customCacheDir('library');
 			setTimeout(()=> { window.Reload(); }, 500);
 		});
 		themeCacheLibraryMenu.addSeparator();
-		themeCacheLibraryMenu.addItem('Open library cache directory', false, () => {
+		themeCacheLibraryMenu.addItem(Menu.i18nKey('Open library cache directory'), false, () => {
 			const cacheDir = grSet.customLibraryDir ? $(grCfg.customLibraryDir, undefined, true) : `${fb.ProfilePath}cache\\library\\library-tree-cache`;
 			const absoluteCacheDir = fso.GetAbsolutePathName(cacheDir);
 			if (absoluteCacheDir && !IsFolder(absoluteCacheDir)) CreateFolder(absoluteCacheDir);
 			OpenExplorer(`explorer /open, "${absoluteCacheDir}"`, false);
 		});
-		themeCacheLibraryMenu.addItem('Delete library cache', false, () => {
+		themeCacheLibraryMenu.addItem(Menu.i18nKey('Delete library cache'), false, () => {
 			const msg = grm.msg.getMessage('menu', 'deleteLibraryCache');
 			grm.msg.showPopup(false, false, msg, 'Yes', 'No', (confirmed) => {
 				if (confirmed) grm.fman.deleteLibraryCache();
 			});
 		});
 		themeCacheLibraryMenu.addSeparator();
-		themeCacheLibraryMenu.addToggleItem('Auto-delete library cache on startup', grSet, 'libraryAutoDelete', () => {
+		themeCacheLibraryMenu.addToggleItem(Menu.i18nKey('Auto-delete library cache on startup'), grSet, 'libraryAutoDelete', () => {
 			const msg = grm.msg.getMessage('menu', 'libraryAutoDelete');
 			if (grSet.libraryAutoDelete) {
 				grm.msg.showPopup(false, false, msg, 'Yes', 'No', (confirmed) => {
@@ -3729,8 +3740,8 @@ class TopMenuOptions {
 		});
 		themeCacheLibraryMenu.appendTo(themeCacheMenu);
 
-		const themeCacheBiographyMenu = new Menu('Biography');
-		themeCacheBiographyMenu.addToggleItem('Use custom biography directory', grSet, 'customBiographyDir', () => {
+		const themeCacheBiographyMenu = new Menu(Menu.i18nKey('Biography'));
+		themeCacheBiographyMenu.addToggleItem(Menu.i18nKey('Use custom biography directory'), grSet, 'customBiographyDir', () => {
 			if (grSet.customBiographyDir) {
 				grm.inputBox.customCacheDir('biography');
 				const bioCfg = new BioSettings();
@@ -3739,20 +3750,20 @@ class TopMenuOptions {
 			setTimeout(()=> { window.Reload(); }, 500);
 		});
 		themeCacheBiographyMenu.addSeparator();
-		themeCacheBiographyMenu.addItem('Open biography cache directory', false, () => {
+		themeCacheBiographyMenu.addItem(Menu.i18nKey('Open biography cache directory'), false, () => {
 			const cacheDir = grSet.customBiographyDir ? $(grCfg.customBiographyDir, undefined, true) : `${fb.ProfilePath}cache\\biography\\biography-cache`;
 			const absoluteCacheDir = fso.GetAbsolutePathName(cacheDir);
 			if (absoluteCacheDir && !IsFolder(absoluteCacheDir)) CreateFolder(absoluteCacheDir);
 			OpenExplorer(`explorer /open, "${absoluteCacheDir}"`, false);
 		});
-		themeCacheBiographyMenu.addItem('Delete biography cache', false, () => {
+		themeCacheBiographyMenu.addItem(Menu.i18nKey('Delete biography cache'), false, () => {
 			const msg = grm.msg.getMessage('menu', 'deleteBiographyCache');
 			grm.msg.showPopup(false, false, msg, 'Yes', 'No', (confirmed) => {
 				if (confirmed) grm.fman.deleteBiographyCache();
 			});
 		});
 		themeCacheBiographyMenu.addSeparator();
-		themeCacheBiographyMenu.addToggleItem('Auto-delete biography cache on startup', grSet, 'biographyAutoDelete', () => {
+		themeCacheBiographyMenu.addToggleItem(Menu.i18nKey('Auto-delete biography cache on startup'), grSet, 'biographyAutoDelete', () => {
 			const msg = grm.msg.getMessage('menu', 'biographyAutoDelete');
 			if (grSet.biographyAutoDelete) {
 				grm.msg.showPopup(false, false, msg, 'Yes', 'No', (confirmed) => {
@@ -3762,26 +3773,26 @@ class TopMenuOptions {
 		});
 		themeCacheBiographyMenu.appendTo(themeCacheMenu);
 
-		const themeCacheLyricsMenu = new Menu('Lyrics');
-		themeCacheLyricsMenu.addToggleItem('Use custom lyrics directory', grSet, 'customLyricsDir', () => {
+		const themeCacheLyricsMenu = new Menu(Menu.i18nKey('Lyrics'));
+		themeCacheLyricsMenu.addToggleItem(Menu.i18nKey('Use custom lyrics directory'), grSet, 'customLyricsDir', () => {
 			if (grSet.customLyricsDir) grm.inputBox.customCacheDir('lyrics');
 			setTimeout(()=> { window.Reload(); }, 500);
 		});
 		themeCacheLyricsMenu.addSeparator();
-		themeCacheLyricsMenu.addItem('Open lyrics directory', false, () => {
+		themeCacheLyricsMenu.addItem(Menu.i18nKey('Open lyrics directory'), false, () => {
 			const cacheDir = grSet.customLyricsDir ? $(grCfg.customLyricsDir, undefined, true) : `${fb.ProfilePath}cache\\lyrics`;
 			const absoluteCacheDir = fso.GetAbsolutePathName(cacheDir);
 			if (absoluteCacheDir && !IsFolder(absoluteCacheDir)) CreateFolder(absoluteCacheDir);
 			OpenExplorer(`explorer /open, "${absoluteCacheDir}"`, false);
 		});
-		themeCacheLyricsMenu.addItem('Delete lyrics', false, () => {
+		themeCacheLyricsMenu.addItem(Menu.i18nKey('Delete lyrics'), false, () => {
 			const msg = grm.msg.getMessage('menu', 'deleteLyricsCache');
 			grm.msg.showPopup(false, false, msg, 'Yes', 'No', (confirmed) => {
 				if (confirmed) grm.fman.deleteLyrics();
 			});
 		});
 		themeCacheLyricsMenu.addSeparator();
-		themeCacheLyricsMenu.addToggleItem('Auto-delete lyrics on startup', grSet, 'lyricsAutoDelete', () => {
+		themeCacheLyricsMenu.addToggleItem(Menu.i18nKey('Auto-delete lyrics on startup'), grSet, 'lyricsAutoDelete', () => {
 			const msg = grm.msg.getMessage('menu', 'lyricsAutoDelete');
 			if (grSet.lyricsAutoDelete) {
 				grm.msg.showPopup(false, false, msg, 'Yes', 'No', (confirmed) => {
@@ -3791,26 +3802,26 @@ class TopMenuOptions {
 		});
 		themeCacheLyricsMenu.appendTo(themeCacheMenu);
 
-		const themeCacheWaveformBarMenu = new Menu('Waveform bar');
-		themeCacheWaveformBarMenu.addToggleItem('Use custom waveform bar directory', grSet, 'customWaveformBarDir', () => {
+		const themeCacheWaveformBarMenu = new Menu(Menu.i18nKey('Waveform bar'));
+		themeCacheWaveformBarMenu.addToggleItem(Menu.i18nKey('Use custom waveform bar directory'), grSet, 'customWaveformBarDir', () => {
 			if (grSet.customWaveformBarDir) grm.inputBox.customCacheDir('waveformBar');
 			setTimeout(()=> { window.Reload(); }, 500);
 		});
 		themeCacheWaveformBarMenu.addSeparator();
-		themeCacheWaveformBarMenu.addItem('Open waveform bar cache directory', false, () => {
+		themeCacheWaveformBarMenu.addItem(Menu.i18nKey('Open waveform bar cache directory'), false, () => {
 			const cacheDir = grSet.customWaveformBarDir ? $(grCfg.customWaveformBarDir, undefined, true)  : `${fb.ProfilePath}cache\\waveform`;
 			const absoluteCacheDir = fso.GetAbsolutePathName(cacheDir);
 			if (absoluteCacheDir && !IsFolder(absoluteCacheDir)) CreateFolder(absoluteCacheDir);
 			OpenExplorer(`explorer /open, "${absoluteCacheDir}"`, false);
 		});
-		themeCacheWaveformBarMenu.addItem('Delete waveform bar cache', false, () => {
+		themeCacheWaveformBarMenu.addItem(Menu.i18nKey('Delete waveform bar cache'), false, () => {
 			const msg = grm.msg.getMessage('menu', 'deleteWaveformBarCache');
 			grm.msg.showPopup(false, false, msg, 'Yes', 'No', (confirmed) => {
 				if (confirmed) grm.fman.deleteWaveformBarCache();
 			});
 		});
 
-		themeCacheWaveformBarMenu.addToggleItem('Auto-delete waveform bar cache on startup', grSet, 'waveformBarAutoDelete', () => {
+		themeCacheWaveformBarMenu.addToggleItem(Menu.i18nKey('Auto-delete waveform bar cache on startup'), grSet, 'waveformBarAutoDelete', () => {
 			const msg = grm.msg.getMessage('menu', 'waveformBarAutoDelete');
 			if (grSet.waveformBarAutoDelete) {
 				grm.msg.showPopup(false, false, msg, 'Yes', 'No', (confirmed) => {
@@ -3822,8 +3833,8 @@ class TopMenuOptions {
 		themeCacheMenu.appendTo(settingsMenu);
 
 		// * THEME CONFIGURATION * //
-		const themeConfigMenu = new Menu('Configuration');
-		themeConfigMenu.addItem('Save settings to config file', false, () => {
+		const themeConfigMenu = new Menu(Menu.i18nKey('Configuration'));
+		themeConfigMenu.addItem(Menu.i18nKey('Save settings to config file'), false, () => {
 			const msg = grm.msg.getMessage('menu', 'saveSettingsConfig');
 			grm.msg.showPopup(false, false, msg, 'Yes', 'No', (confirmed) => {
 				if (!confirmed) return;
@@ -3835,7 +3846,7 @@ class TopMenuOptions {
 				console.log(`\n>>> Georgia-ReBORN theme settings have been successfully saved in ${fb.ProfilePath}georgia-reborn\\configs\\georgia-reborn-config.jsonc <<<\n\n`);
 			});
 		});
-		themeConfigMenu.addItem('Load settings from config file', false, () => {
+		themeConfigMenu.addItem(Menu.i18nKey('Load settings from config file'), false, () => {
 			const msg = grm.msg.getMessage('menu', 'loadSettingsConfig');
 			grm.msg.showPopup(false, false, msg, 'Yes', 'No', (confirmed) => {
 				if (!confirmed) return;
@@ -3848,7 +3859,7 @@ class TopMenuOptions {
 			});
 		});
 		themeConfigMenu.addSeparator();
-		themeConfigMenu.addItem('Load default settings', false, () => {
+		themeConfigMenu.addItem(Menu.i18nKey('Load default settings'), false, () => {
 			const msg = grm.msg.getMessage('menu', 'loadDefaultSettingsConfig');
 			grm.msg.showPopup(false, false, msg, 'Yes', 'No', (confirmed) => {
 				if (!confirmed) return;
@@ -3862,14 +3873,14 @@ class TopMenuOptions {
 			});
 		});
 		themeConfigMenu.addSeparator();
-		themeConfigMenu.addItem('Edit main configuration file', false, () => {
+		themeConfigMenu.addItem(Menu.i18nKey('Edit main configuration file'), false, () => {
 			try {
 				OpenFile(`${grCfg.config.getPath()}`);
 			} catch (e) {
 				OpenExplorer(`explorer /select, "${grCfg.config.getPath()}"`, false);
 			}
 		});
-		themeConfigMenu.addItem('Edit custom configuration file', false, () => {
+		themeConfigMenu.addItem(Menu.i18nKey('Edit custom configuration file'), false, () => {
 			try {
 				OpenFile(`${grCfg.configCustom.getPath()}`);
 			} catch (e) {
@@ -3877,7 +3888,7 @@ class TopMenuOptions {
 			}
 		});
 		themeConfigMenu.addSeparator();
-		themeConfigMenu.addItem('Reset main configuration file', false, () => {
+		themeConfigMenu.addItem(Menu.i18nKey('Reset main configuration file'), false, () => {
 			const msg = grm.msg.getMessage('menu', 'resetSettingsMainConfig');
 			grm.msg.showPopup(false, false, msg, 'Yes', 'No', (confirmed) => {
 				if (!confirmed) return;
@@ -3889,7 +3900,7 @@ class TopMenuOptions {
 				} catch (e) { window.Reload(); }
 			});
 		});
-		themeConfigMenu.addItem('Reset custom configuration file', false, () => {
+		themeConfigMenu.addItem(Menu.i18nKey('Reset custom configuration file'), false, () => {
 			const msg = grm.msg.getMessage('menu', 'resetSettingsCustomConfig');
 			grm.msg.showPopup(false, false, msg, 'Yes', 'No', (confirmed) => {
 				if (!confirmed) return;
@@ -3900,7 +3911,7 @@ class TopMenuOptions {
 			});
 		});
 		themeConfigMenu.addSeparator();
-		themeConfigMenu.addItem('Reset all', false, () => {
+		themeConfigMenu.addItem(Menu.i18nKey('Reset all'), false, () => {
 			const msg = grm.msg.getMessage('menu', 'resetSettingsAll');
 			grm.msg.showPopup(false, false, msg, 'Yes', 'No', (confirmed) => {
 				if (!confirmed) return;
@@ -3922,7 +3933,7 @@ class TopMenuOptions {
 		themeConfigMenu.appendTo(settingsMenu);
 
 		// * THEME PERFORMANCE * //
-		settingsMenu.createRadioSubMenu('Performance', ['Lowest quality (fastest speed - very slow CPU)', 'Low quality', 'Balanced (Default)', 'High quality', 'Highest quality (slowest speed - very fast CPU)'], grSet.themePerformance,
+		settingsMenu.createRadioSubMenu(Menu.i18nKey('Performance'), Menu.i18nKeys(['Lowest quality (fastest speed - very slow CPU)', 'Low quality', 'Balanced (Default)', 'High quality', 'Highest quality (slowest speed - very fast CPU)']), grSet.themePerformance,
 			['lowestQuality', 'lowQuality', 'balanced', 'highQuality', 'highestQuality'], (perf) => {
 			const msg = grm.msg.getMessage('menu', 'themePerformance');
 			grm.msg.showPopup(false, false, msg, 'Yes', 'No', (confirmed) => {
@@ -3937,12 +3948,12 @@ class TopMenuOptions {
 
 		// * THEME RENDERER * //
 		if (Component.JSplitter) {
-			const rendererMenu = new Menu('Renderer');
-			rendererMenu.createRadioSubMenu('Colors', ['V1 old (K-means/RGB)', 'V2 new (K-means++/Oklab)'], grSet.rendererColors, [0, 1], (mode) => {
+			const rendererMenu = new Menu(Menu.i18nKey('Renderer'));
+			rendererMenu.createRadioSubMenu(Menu.i18nKey('Colors'), Menu.i18nKeys(['V1 old (K-means/RGB)', 'V2 new (K-means++/Oklab)']), grSet.rendererColors, [0, 1], (mode) => {
 				grSet.rendererColors = mode;
 				window.Reload();
 			});
-			rendererMenu.createRadioSubMenu('Graphics', ['GDI+ (default)', 'Direct2D'], grSet.rendererGraphics, [0, 1], (mode) => {
+			rendererMenu.createRadioSubMenu(Menu.i18nKey('Graphics'), Menu.i18nKeys(['GDI+ (default)', 'Direct2D']), grSet.rendererGraphics, [0, 1], (mode) => {
 				grSet.rendererGraphics = mode;
 				if (DetectWine()) { // * Wine needs foobar restart, otherwise on pure reload it will crash
 					fb.RunMainMenuCommand('File/Restart');
@@ -3955,7 +3966,7 @@ class TopMenuOptions {
 		}
 
 		// * OTHER SETTINGS * //
-		settingsMenu.addItem('Output device', false, () => {
+		settingsMenu.addItem(Menu.i18nKey('Output device'), false, () => {
 			const outputDeviceMenu = (x, y) => {
 				const menu = window.CreatePopupMenu();
 				const output = fb.GetOutputDevices();
@@ -3967,7 +3978,7 @@ class TopMenuOptions {
 					if (array.active) active = i;
 				}
 				menu.AppendMenuSeparator();
-				menu.AppendMenuItem(MenuFlag.String, last, 'Preferences...');
+				menu.AppendMenuItem(MenuFlag.String, last, grLang.t('Preferences...'));
 
 				if (active > -1) menu.CheckMenuRadioItem(1, last, active + 1);
 				const idx = menu.TrackPopupMenu(x, y);
@@ -3978,7 +3989,7 @@ class TopMenuOptions {
 		});
 
 		settingsMenu.addSeparator();
-		settingsMenu.addToggleItem('Developer tools', grSet, 'devTools');
+		settingsMenu.addToggleItem(Menu.i18nKey('Developer tools'), grSet, 'devTools');
 		settingsMenu.appendTo(menu);
 	}
 
@@ -3989,25 +4000,25 @@ class TopMenuOptions {
 	 */
 	developerToolsOptions(menu) {
 		if (!grSet.devTools) return;
-		const debugMenu = new Menu('Developer tools');
+		const debugMenu = new Menu(Menu.i18nKey('Developer tools'));
 
 		const clearAutoDownloadBio = () => {
 			grm.debug.autoDownloadBio = false;
-			grm.button.setPlaybackOrder(grm.button.btnImg.PlaybackDefault, 'default', PlaybackOrder.Default, 'Default');
+			grm.button.setPlaybackOrder(grm.button.btnImg.PlaybackDefault, 'default', PlaybackOrder.Default);
 			grm.ui.displayBiography = false;
 			grm.ui.clearTimer('autoDownloadBio');
 		};
 
 		const clearAutoDownloadLyrics = () => {
 			grm.debug.autoDownloadLyrics = false;
-			grm.button.setPlaybackOrder(grm.button.btnImg.PlaybackDefault, 'default', PlaybackOrder.Default, 'Default');
+			grm.button.setPlaybackOrder(grm.button.btnImg.PlaybackDefault, 'default', PlaybackOrder.Default);
 			grm.ui.displayLyrics = false;
 			grm.ui.clearTimer('autoDownloadLyrics');
 		};
 
-		debugMenu.addItem('Console', false, () => { fb.RunMainMenuCommand('View/Console'); }); // Top menu 'View' does not exist in Artwork/Compact layout
+		debugMenu.addItem(Menu.i18nKey('Console'), false, () => { fb.RunMainMenuCommand('View/Console'); }); // Top menu 'View' does not exist in Artwork/Compact layout
 		debugMenu.addSeparator();
-		debugMenu.addToggleItem('Enable auto-download biography', grm.debug, 'autoDownloadBio', () => {
+		debugMenu.addToggleItem(Menu.i18nKey('Enable auto-download biography'), grm.debug, 'autoDownloadBio', () => {
 			if (!grm.debug.autoDownloadBio) {
 				clearAutoDownloadBio();
 			} else {
@@ -4019,7 +4030,7 @@ class TopMenuOptions {
 					}
 					clearAutoDownloadLyrics();
 					fb.Play();
-					grm.button.setPlaybackOrder(grm.button.btnImg.PlaybackShuffle, 'shuffle', PlaybackOrder.ShuffleTracks, 'Shuffle (tracks)');
+					grm.button.setPlaybackOrder(grm.button.btnImg.PlaybackShuffle, 'shuffle', PlaybackOrder.ShuffleTracks);
 					grm.ui.displayBiography = true;
 					grm.ui.autoDownloadBioTimer = setInterval(() => { fb.Next(); }, 6000);
 				});
@@ -4028,7 +4039,7 @@ class TopMenuOptions {
 			grm.button.initButtonState();
 			window.Repaint();
 		});
-		debugMenu.addToggleItem('Enable auto-download lyrics', grm.debug, 'autoDownloadLyrics', () => {
+		debugMenu.addToggleItem(Menu.i18nKey('Enable auto-download lyrics'), grm.debug, 'autoDownloadLyrics', () => {
 			if (!grm.debug.autoDownloadLyrics) {
 				clearAutoDownloadLyrics();
 			} else {
@@ -4040,7 +4051,7 @@ class TopMenuOptions {
 					}
 					clearAutoDownloadBio();
 					fb.Play();
-					grm.button.setPlaybackOrder(grm.button.btnImg.PlaybackRepeatPlaylist, 'repeatPlaylist', PlaybackOrder.RepeatPlaylist, 'Repeat (playlist)');
+					grm.button.setPlaybackOrder(grm.button.btnImg.PlaybackRepeatPlaylist, 'repeatPlaylist', PlaybackOrder.RepeatPlaylist);
 					grm.ui.displayLyrics = true;
 					grm.lyrics.initLyrics();
 					grm.ui.autoDownloadLyricsTimer = setInterval(() => { fb.Next(); }, 15000);
@@ -4051,12 +4062,12 @@ class TopMenuOptions {
 			window.Repaint();
 		});
 		debugMenu.addSeparator();
-		debugMenu.addToggleItem('Enable double click refresh', grCfg.settings, 'doubleClickRefresh');
+		debugMenu.addToggleItem(Menu.i18nKey('Enable double click refresh'), grCfg.settings, 'doubleClickRefresh');
 		debugMenu.addSeparator();
-		debugMenu.addToggleItem('Enable debug log', grCfg.settings, 'showDebugLog', () => {
+		debugMenu.addToggleItem(Menu.i18nKey('Enable debug log'), grCfg.settings, 'showDebugLog', () => {
 			if (grCfg.settings.showDebugLog) fb.RunMainMenuCommand('View/Console');
 		});
-		debugMenu.addItem('Enable debug theme log', grCfg.settings.showDebugThemeLog, () => {
+		debugMenu.addItem(Menu.i18nKey('Enable debug theme log'), grCfg.settings.showDebugThemeLog, () => {
 			grCfg.settings.showDebugThemeLog = !grCfg.settings.showDebugThemeLog;
 			if (!grCfg.settings.showDebugThemeLog) return;
 			if (grCfg.settings.showDebugThemeLog) fb.RunMainMenuCommand('View/Console');
@@ -4064,7 +4075,7 @@ class TopMenuOptions {
 			on_playback_new_track(fb.GetNowPlaying());
 		});
 		debugMenu.addSeparator();
-		debugMenu.addItem('Enable debug APCA calibration overlay', grCfg.settings.showDebugAPCACalibrationOverlay, () => {
+		debugMenu.addItem(Menu.i18nKey('Enable debug APCA calibration overlay'), grCfg.settings.showDebugAPCACalibrationOverlay, () => {
 			grCfg.settings.showDebugAPCACalibrationOverlay = !grCfg.settings.showDebugAPCACalibrationOverlay;
 			grm.ui.albumArt = null;
 			if (grCfg.settings.showDebugAPCACalibrationOverlay) {
@@ -4078,7 +4089,7 @@ class TopMenuOptions {
 			on_playback_new_track(fb.GetNowPlaying());
 			grm.debug.repaintWindow();
 		});
-		debugMenu.addItem('Enable debug color overlay', grCfg.settings.showDebugColorOverlay, () => {
+		debugMenu.addItem(Menu.i18nKey('Enable debug color overlay'), grCfg.settings.showDebugColorOverlay, () => {
 			grCfg.settings.showDebugColorOverlay = !grCfg.settings.showDebugColorOverlay;
 			if (grCfg.settings.showDebugColorOverlay) {
 				grCfg.settings.showDebugAPCACalibrationOverlay = false;
@@ -4089,7 +4100,7 @@ class TopMenuOptions {
 			}
 			grm.debug.repaintWindow();
 		});
-		debugMenu.addItem('Enable debug theme overlay', grCfg.settings.showDebugThemeOverlay, () => {
+		debugMenu.addItem(Menu.i18nKey('Enable debug theme overlay'), grCfg.settings.showDebugThemeOverlay, () => {
 			grCfg.settings.showDebugThemeOverlay = !grCfg.settings.showDebugThemeOverlay;
 			if (grCfg.settings.showDebugThemeOverlay) {
 				grCfg.settings.showDebugAPCACalibrationOverlay = false;
@@ -4100,7 +4111,7 @@ class TopMenuOptions {
 			}
 			grm.debug.repaintWindow();
 		});
-		debugMenu.addItem('Enable debug performance overlay', grCfg.settings.showDebugPerformanceOverlay, () => {
+		debugMenu.addItem(Menu.i18nKey('Enable debug performance overlay'), grCfg.settings.showDebugPerformanceOverlay, () => {
 			grCfg.settings.showDebugPerformanceOverlay = !grCfg.settings.showDebugPerformanceOverlay;
 			grm.ui.clearCache('debug');
 			if (grCfg.settings.showDebugPerformanceOverlay) {
@@ -4116,7 +4127,7 @@ class TopMenuOptions {
 			grm.debug.repaintWindow();
 		});
 		debugMenu.addSeparator();
-		debugMenu.addToggleItem('Show draw areas', grm.debug, 'drawRepaintRects', () => {
+		debugMenu.addToggleItem(Menu.i18nKey('Show draw areas'), grm.debug, 'drawRepaintRects', () => {
 			if (grm.debug.drawRepaintRects) {
 				grm.debug.repaintRectAreas();
 			} else {
@@ -4124,20 +4135,20 @@ class TopMenuOptions {
 			}
 		});
 		debugMenu.addSeparator();
-		debugMenu.addToggleItem('Show draw timing', grm.debug, 'showDrawTiming', () => {
+		debugMenu.addToggleItem(Menu.i18nKey('Show draw timing'), grm.debug, 'showDrawTiming', () => {
 			if (grm.debug.showDrawTiming) fb.RunMainMenuCommand('View/Console');
 			grm.ui.clearCache('debug');
 		});
-		debugMenu.addToggleItem('Show draw extended timing', grm.debug, 'showDrawExtendedTiming', () => {
+		debugMenu.addToggleItem(Menu.i18nKey('Show draw extended timing'), grm.debug, 'showDrawExtendedTiming', () => {
 			if (grm.debug.showDrawExtendedTiming) fb.RunMainMenuCommand('View/Console');
 			grm.ui.clearCache('debug');
 		});
-		debugMenu.addToggleItem('Show debug timing', grm.debug, 'showDebugTiming', () => {
+		debugMenu.addToggleItem(Menu.i18nKey('Show debug timing'), grm.debug, 'showDebugTiming', () => {
 			if (grm.debug.showDebugTiming) fb.RunMainMenuCommand('View/Console');
 			grm.ui.clearCache('debug');
 		});
 		debugMenu.addSeparator();
-		debugMenu.addToggleItem('Show panel calls', grm.debug, 'showPanelTraceCall', () => {
+		debugMenu.addToggleItem(Menu.i18nKey('Show panel calls'), grm.debug, 'showPanelTraceCall', () => {
 			if (grm.debug.showPanelTraceCall) {
 				fb.RunMainMenuCommand('View/Console');
 				grm.debug.traceCall = true;
@@ -4149,7 +4160,7 @@ class TopMenuOptions {
 				}
 			}
 		});
-		debugMenu.addToggleItem('Show panel moves', grm.debug, 'showPanelTraceOnMove', () => {
+		debugMenu.addToggleItem(Menu.i18nKey('Show panel moves'), grm.debug, 'showPanelTraceOnMove', () => {
 			if (grm.debug.showPanelTraceOnMove) {
 				fb.RunMainMenuCommand('View/Console');
 				grm.debug.traceOnMove = true;
@@ -4161,15 +4172,15 @@ class TopMenuOptions {
 			grm.debug.traceCall = false;
 			grm.debug.showPanelTraceCall = false;
 		});
-		debugMenu.addToggleItem('Show playlist performance', grm.debug, 'showPlaylistTraceListPerf', () => {
+		debugMenu.addToggleItem(Menu.i18nKey('Show playlist performance'), grm.debug, 'showPlaylistTraceListPerf', () => {
 			grm.debug.traceListPerformance = !grm.debug.traceListPerformance;
 			if (grm.debug.showPlaylistTraceListPerf) fb.RunMainMenuCommand('View/Console');
 		});
 		debugMenu.addSeparator();
-		debugMenu.addToggleItem('Show panel context menu', grCfg.settings, 'showPanelContextMenu');
-		debugMenu.addItem('Show panel properties', false, () => { window.ShowProperties(); });
+		debugMenu.addToggleItem(Menu.i18nKey('Show panel context menu'), grCfg.settings, 'showPanelContextMenu');
+		debugMenu.addItem(Menu.i18nKey('Show panel properties'), false, () => { window.ShowProperties(); });
 		debugMenu.addSeparator();
-		debugMenu.addItem(`Set script preloader to ${grSet.asyncThemePreloader ? 'synchronous' : 'asynchronous'}`, false, () => {
+		debugMenu.addItem(Menu.i18nKey(`Set script preloader to ${grSet.asyncThemePreloader ? 'synchronous' : 'asynchronous'}`), false, () => {
 			const msg = grm.msg.getMessage('menu', 'asyncThemePreloader');
 			grm.msg.showPopup(false, false, msg, 'Yes', 'No', (confirmed) => {
 				if (!confirmed) return;
@@ -4177,7 +4188,7 @@ class TopMenuOptions {
 				window.Reload();
 			});
 		});
-		debugMenu.addItem('Set defaults to UI Columns config file', false, () => {
+		debugMenu.addItem(Menu.i18nKey('Set defaults to UI Columns config file'), false, () => {
 			const msg = grm.msg.getMessage('menu', 'defaultsUIColumnsConfig');
 			grm.msg.showPopup(false, false, msg, 'Yes', 'No', (confirmed) => {
 				if (!confirmed) return;

@@ -424,7 +424,7 @@ class Button {
 		const menu = new Menu();
 		grm.ui.activeMenu = true;
 
-		menu.addRadioItems(['No rating', '1 Star', '2 Stars', '3 Stars', '4 Stars', '5 Stars'], parseInt(rating), [0, 1, 2, 3, 4, 5], (rating) => {
+		menu.addRadioItems(Menu.i18nKeys(['No rating', '1 Star', '2 Stars', '3 Stars', '4 Stars', '5 Stars']), parseInt(rating), [0, 1, 2, 3, 4, 5], (rating) => {
 			pl.playlist.clear_cache();
 			const albumKeys = new Set();
 
@@ -667,33 +667,33 @@ class Button {
 	 */
 	lowerTransportTooltip(btn) {
 		const playbackMode = [
-			fb.StopAfterCurrent && 'Stop after current',
-			fb.PlaybackFollowCursor && 'Playback follows cursor',
-			fb.CursorFollowPlayback && 'Cursor follows playback'
+			fb.StopAfterCurrent && grLang.t('Stop after current'),
+			fb.PlaybackFollowCursor && grLang.t('Playback follows cursor'),
+			fb.CursorFollowPlayback && grLang.t('Cursor follows playback')
 		].filter(Boolean).join('\n');
 
 		const playbackOrderText = {
-			[PlaybackOrder.Default]: 'Default',
-			[PlaybackOrder.RepeatPlaylist]: 'Repeat (playlist)',
-			[PlaybackOrder.RepeatTrack]: 'Repeat (track)',
-			[PlaybackOrder.Random]: 'Random',
-			[PlaybackOrder.ShuffleTracks]: 'Shuffle (tracks)',
-			[PlaybackOrder.ShuffleAlbums]: 'Shuffle (albums)',
-			[PlaybackOrder.ShuffleFolders]: 'Shuffle (folders)'
+			[PlaybackOrder.Default]: grLang.t('Default'),
+			[PlaybackOrder.RepeatPlaylist]: grLang.t('Repeat (playlist)'),
+			[PlaybackOrder.RepeatTrack]: grLang.t('Repeat (track)'),
+			[PlaybackOrder.Random]: grLang.t('Random'),
+			[PlaybackOrder.ShuffleTracks]: grLang.t('Shuffle (tracks)'),
+			[PlaybackOrder.ShuffleAlbums]: grLang.t('Shuffle (albums)'),
+			[PlaybackOrder.ShuffleFolders]: grLang.t('Shuffle (folders)')
 		};
 
 		const tooltip = {
-			stop: 'Stop',
-			prev: 'Previous',
-			play: 'Play',
-			next: 'Next',
-			pbo: `Playback order: ${playbackOrderText[plman.PlaybackOrder]}`,
-			reload: 'Reload',
-			addTracks: 'Add tracks to playlist',
+			stop: grLang.t('Stop'),
+			prev: grLang.t('Previous'),
+			play: grLang.t('Play'),
+			next: grLang.t('Next'),
+			pbo: grLang.t('Playback order: {order}', { order: playbackOrderText[plman.PlaybackOrder] }),
+			reload: grLang.t('Reload'),
+			addTracks: grLang.t('Add tracks to playlist'),
 			volume: `${fb.Volume.toFixed(2)} dB`
 		};
 
-		return playbackMode.length > 0 ? `Active playback modes:\n${playbackMode}\n${tooltip[btn]}` : tooltip[btn];
+		return playbackMode.length > 0 ? grLang.t('Active playback modes:\n{modes}\n{tooltip}', { modes: playbackMode, tooltip: tooltip[btn] }) : tooltip[btn];
 	}
 	// #endregion
 
@@ -707,6 +707,7 @@ class Button {
 	_createButtonMap() {
 		// grm.debug.debugLog('Buttons => createButtons');
 		const transportCircleSize = SCALE(Math.round(grSet.transportButtonSize_layout));
+		const tl = (label) => grLang.t(label);
 		this.btnMap = {};
 
 		try {
@@ -717,77 +718,77 @@ class Button {
 					type: 'compact'
 				},
 				TopMenu: {
-					ico: 'Menu',
+					ico: tl('Menu'),
 					font: grFont.topMenu,
 					type: 'compact'
 				},
 				File: {
-					ico: 'File',
+					ico: tl('File'),
 					font: grFont.topMenu,
 					type: 'menu'
 				},
 				Edit: {
-					ico: 'Edit',
+					ico: tl('Edit'),
 					font: grFont.topMenu,
 					type: 'menu'
 				},
 				View: {
-					ico: 'View',
+					ico: tl('View'),
 					font: grFont.topMenu,
 					type: 'menu'
 				},
 				Playback: {
-					ico: 'Playback',
+					ico: tl('Playback'),
 					font: grFont.topMenu,
 					type: 'menu'
 				},
 				Media: {
-					ico: 'Media',
+					ico: tl('Media'),
 					font: grFont.topMenu,
 					type: 'menu'
 				},
 				Help: {
-					ico: 'Help',
+					ico: tl('Help'),
 					font: grFont.topMenu,
 					type: 'menu'
 				},
 				Playlists: {
-					ico: 'Playlists',
+					ico: tl('Playlists'),
 					font: grFont.topMenu,
 					type: 'menu'
 				},
 				Options: {
-					ico: 'Options',
+					ico: tl('Options'),
 					font: grFont.topMenu,
 					type: 'menu'
 				},
 				Details: {
-					ico: 'Details',
+					ico: tl('Details'),
 					font: grFont.topMenu,
 					type: 'menu'
 				},
 				Playlist: {
-					ico: 'Playlist',
+					ico: tl('Playlist'),
 					font: grFont.topMenu,
 					type: 'menu'
 				},
 				Library: {
-					ico: 'Library',
+					ico: tl('Library'),
 					font: grFont.topMenu,
 					type: 'menu'
 				},
 				Lyrics: {
-					ico: 'Lyrics',
+					ico: tl('Lyrics'),
 					font: grFont.topMenu,
 					type: 'menu'
 				},
 				Biography: {
-					ico: 'Biography',
+					ico: tl('Biography'),
 					font: grFont.topMenu,
 					type: 'menu'
 				},
 				Rating: {
-					ico: 'Rating',
+					ico: tl('Rating'),
 					font: grFont.topMenu,
 					type: 'menu'
 				},
@@ -1031,7 +1032,7 @@ class Button {
 			this.btnMap = this._createButtonMap();
 		}
 
-		const btnCompact = grSet.topMenuCompactSymbolOnly ? this.btnMap.Hamburger.ico : `${this.btnMap.Hamburger.ico} Menu`;
+		const btnCompact = grSet.topMenuCompactSymbolOnly ? this.btnMap.Hamburger.ico : `${this.btnMap.Hamburger.ico} ${grLang.t('Menu')}`;
 		const btnStateColor = this.getButtonColor();
 		const btnStateStyle = this.getButtonStyle();
 		const stylesWithGradients = grSet.styleBevel
@@ -1115,20 +1116,20 @@ class Button {
 		// * ☰ MENU BUTTON * //
 		if (grSet.showTopMenuCompact) {
 			img = this.btnImg.TopMenu;
-			this.btn.Menu = new Button(x, y, img.Default.Width, h, 'Menu', img, 'Open menu');
+			this.btn.Menu = new Button(x, y, img.Default.Width, h, 'Menu', img, grLang.t('Open menu'));
 		// * DEFAULT BUTTONS * //
 		} else {
 			// Foobar default buttons - Artwork layout only has 'File' button displayed
 			const defaultButtons = grSet.layout === 'artwork' ? ['File'] : ['File', 'Edit', 'View', 'Playback', 'Media', 'Help', 'Playlists'];
 			for (const btnKey of defaultButtons) {
 				img = this.btnImg[btnKey];
-				this.btn[btnKey] = new Button(x, y, img.Default.Width, h, btnKey, img, `Open ${btnKey} menu`);
+				this.btn[btnKey] = new Button(x, y, img.Default.Width, h, btnKey, img, grLang.t('Open {label} menu', { label: grLang.t(btnKey) }));
 				x += img.Default.Width + fontSizeCorr;
 			}
 
 			// * OPTIONS THEME BUTTON * //
 			img = this.btnImg.Options;
-			this.btn.Options = new Button(x, y, img.Default.Width, h, 'Options', img, 'Open Options menu');
+			this.btn.Options = new Button(x, y, img.Default.Width, h, 'Options', img, grLang.t('Open {label} menu', { label: grLang.t('Options') }));
 			x += img.Default.Width + fontSizeCorr;
 		}
 
@@ -1152,7 +1153,7 @@ class Button {
 				continue; // Playlist button is only available and displayed in `Artwork` layout
 			}
 			img = this.btnImg[btnKey];
-			this.btn[btnKey.toLowerCase()] = new Button(panelBtnX, y, img.Default.Width, img.Default.Height, btnKey, img, `Display ${btnKey}`);
+			this.btn[btnKey.toLowerCase()] = new Button(panelBtnX, y, img.Default.Width, img.Default.Height, btnKey, img, grLang.t('Display {label}', { label: grLang.t(btnKey) }));
 			panelBtnX += img.Default.Width + fontSizeCorr;
 		}
 	}

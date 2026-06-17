@@ -1041,8 +1041,11 @@ class MessageManager {
 
 		const { content = '', msg = '', msgFb = '' } = message;
 		const targetMsg = feedback ? msgFb : msg;
+		const messageType = feedback ? 'feedback' : 'prompt';
 
-		return targetMsg.includes('{content}') ? targetMsg.replace('{content}', content) : targetMsg;
+		return typeof grLang !== 'undefined' ?
+			grLang.t(`message.${category}.${key}.${messageType}`, { content }, targetMsg) :
+			targetMsg.replace(/\{content\}/g, content);
 	}
 
 	/**
@@ -1066,12 +1069,15 @@ class MessageManager {
 			callback(confirmed);
 		};
 
+		const btn1Text = typeof grLang !== 'undefined' ? grLang.t(btn1Label) : btn1Label;
+		const btn2Text = typeof grLang !== 'undefined' && btn2Label ? grLang.t(btn2Label) : btn2Label;
+
 		if (DetectWine()) { // Disable fancy popup on Linux or if no IE is installed, otherwise it will crash and is not yet supported
 			continue_confirmation(false, btn1Label);
 			if (fbPopup) fb.ShowPopupMessage(fbMsg, 'Georgia-ReBORN');
 		}
 		else {
-			lib.popUpBox.confirm('Georgia-ReBORN', popUpMsg, btn1Label, btn2Label, false, 'center', btn2Label ? continue_confirmation : false);
+			lib.popUpBox.confirm('Georgia-ReBORN', popUpMsg, btn1Text, btn2Text, false, 'center', btn2Label ? continue_confirmation : false);
 		}
 	}
 

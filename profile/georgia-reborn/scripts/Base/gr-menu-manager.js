@@ -20,10 +20,37 @@
  */
 class Menu {
 	/**
-	 * Creates the `Menu` instance.
-	 * @param {string} [title] - The title of the menu item. It is optional and defaults to an empty string if not provided.
+	 * Wraps theme-owned text so it is translated.
+	 * @param {string} key - The i18n key or English source label.
+	 * @returns {{i18nKey: string}} The i18n label descriptor.
 	 */
-	constructor(title = '') {
+	static i18nKey(key) {
+		return { i18nKey: key };
+	}
+
+	/**
+	 * Wraps a list of theme-owned labels so they are translated.
+	 * @param {Array<string|object>} labels - The labels to wrap.
+	 * @returns {Array<{i18nKey: string}|object>} The i18n label descriptors.
+	 */
+	static i18nKeys(labels) {
+		return labels.map(label => label && typeof label === 'object' ? label : Menu.i18nKey(label));
+	}
+
+	/**
+	 * Wraps user-owned text so it bypasses theme translation.
+	 * @param {string} label - The raw user label.
+	 * @returns {{rawLabel: string}} The raw label descriptor.
+	 */
+	static rawLabel(label) {
+		return { rawLabel: label };
+	}
+
+	/**
+	 * Creates the `Menu` instance.
+	 * @param {{i18nKey?: string, rawLabel?: string}|null} [title] - The explicit title descriptor.
+	 */
+	constructor(title = null) {
 		if (!Menu.menuItemIndex) {
 			/** @static @type {number} The starting index for the menu items. */
 			Menu.menuStartIndex = 100;
@@ -49,8 +76,21 @@ class Menu {
 	// * PRIVATE METHODS * //
 	// #region PRIVATE METHODS
 	/**
+	 * Translates a menu label through the active language manager.
+	 * @param {{i18nKey?: string, rawLabel?: string}} label - The explicit menu label descriptor.
+	 * @returns {string} The translated menu label.
+	 * @private
+	 */
+	_translateLabel(label) {
+		if (!label || typeof label !== 'object' || typeof label.i18nKey !== 'string' && typeof label.rawLabel !== 'string') {
+			throw new Error('Menu labels must use Menu.i18nKey() or Menu.rawLabel().');
+		}
+		return resolveI18nLabel(label, typeof grLang !== 'undefined' ? grLang : undefined);
+	}
+
+	/**
 	 * Adds a menu item with a label, checked state, callback function, and optional variable to a menu.
-	 * @param {string} label - The text that will be displayed for the menu item.
+	 * @param {{i18nKey?: string, rawLabel?: string}} label - The explicit label descriptor.
 	 * @param {boolean} checked - Whether the menu item should be checked.
 	 * @param {*} variable - A variable which will be passed to callback when item is clicked.
 	 * @param {Function} callback - A function that will be executed when the menu item is clicked.
@@ -58,7 +98,7 @@ class Menu {
 	 * @private
 	 */
 	_addItemWithVariable(label, checked, variable, callback, disabled) {
-		this.menu.AppendMenuItem(MenuFlag.String | (disabled ? MenuFlag.Disabled | MenuFlag.Grayed : 0), Menu.menuItemIndex, label);
+		this.menu.AppendMenuItem(MenuFlag.String | (disabled ? MenuFlag.Disabled | MenuFlag.Grayed : 0), Menu.menuItemIndex, this._translateLabel(label));
 		this.menu.CheckMenuItem(Menu.menuItemIndex, checked);
 		Menu.menuCallbacks[Menu.menuItemIndex] = callback;
 		if (typeof variable !== 'undefined') {
@@ -85,7 +125,7 @@ class Menu {
 
 	/**
 	 * Adds an item with a label, checked status, callback function, and optional disabled status.
-	 * @param {string} label - The label for the item.
+	 * @param {{i18nKey?: string, rawLabel?: string}} label - The explicit label descriptor.
 	 * @param {boolean} checked - Whether the menu item should be checked.
 	 * @param {Function} callback - A function that will be executed when the item is clicked.
 	 * @param {boolean} [disabled] - Whether the item should be disabled or not.
@@ -96,7 +136,7 @@ class Menu {
 
 	/**
 	 * Adds a toggle item to a list with a label, properties object, property name, callback function, and disabled state.
-	 * @param {string} label - The label for the item.
+	 * @param {{i18nKey?: string, rawLabel?: string}} label - The explicit label descriptor.
 	 * @param {object} propertiesObj - An object which contains propertyName.
 	 * @param {string} propertyName - The name of the property to toggle on/off.
 	 * @param {?Function} callback - A function that will be executed when the item is clicked.
@@ -113,7 +153,7 @@ class Menu {
 
 	/**
 	 * Creates a set of toggled items and checks the value specified.
-	 * @param {string[]} labels - The label for each item.
+	 * @param {Array<{i18nKey?: string, rawLabel?: string}>} labels - The explicit label descriptors.
 	 * @param {*} selectedValues - The value of the item to be checked.
 	 * @param {*[]} variables - An array of values which correspond to each entry.
 	 * @param {Function} callback - A function that will be executed when the item is clicked.
@@ -123,7 +163,7 @@ class Menu {
 	 */
 	addToggleItems(labels, selectedValues, variables, callback = () => { }, disabled = false, disableCheckMarking = false, separator = []) {
 		for (let i = 0; i < labels.length; i++) {
-			this.menu.AppendMenuItem(MenuFlag.String | (disabled ? MenuFlag.Disabled | MenuFlag.Grayed : 0), Menu.menuItemIndex, labels[i]);
+			this.menu.AppendMenuItem(MenuFlag.String | (disabled ? MenuFlag.Disabled | MenuFlag.Grayed : 0), Menu.menuItemIndex, this._translateLabel(labels[i]));
 			Menu.menuCallbacks[Menu.menuItemIndex] = callback;
 			Menu.menuVariables[Menu.menuItemIndex] = variables[i];
 			if (!disableCheckMarking && selectedValues.includes(variables[i])) {
@@ -138,7 +178,7 @@ class Menu {
 
 	/**
 	 * Creates a set of radio items and checks the value specified.
-	 * @param {string[]} labels - The label for each radio item.
+	 * @param {Array<{i18nKey?: string, rawLabel?: string}>} labels - The explicit label descriptors.
 	 * @param {*} selectedValue - The value of the radio item to be checked.
 	 * @param {*[]} variables - An array of values which correspond to each radio entry.
 	 * @param {Function} callback - A function that will be executed when the item is clicked.
@@ -150,7 +190,7 @@ class Menu {
 		const startIndex = Menu.menuItemIndex;
 		let selectedIndex;
 		for (let i = 0; i < labels.length; i++) {
-			this.menu.AppendMenuItem(MenuFlag.String | (disabled ? MenuFlag.Disabled | MenuFlag.Grayed : 0), Menu.menuItemIndex, labels[i]);
+			this.menu.AppendMenuItem(MenuFlag.String | (disabled ? MenuFlag.Disabled | MenuFlag.Grayed : 0), Menu.menuItemIndex, this._translateLabel(labels[i]));
 			Menu.menuCallbacks[Menu.menuItemIndex] = callback;
 			Menu.menuVariables[Menu.menuItemIndex] = variables[i];
 			if (selectedValue === variables[i]) {
@@ -168,8 +208,8 @@ class Menu {
 
 	/**
 	 * Creates a submenu consisting of radio items.
-	 * @param {string} subMenuName - The name of the sub menu.
-	 * @param {string[]} labels - The label for each radio item.
+	 * @param {{i18nKey?: string, rawLabel?: string}} subMenuName - The explicit submenu label descriptor.
+	 * @param {Array<{i18nKey?: string, rawLabel?: string}>} labels - The explicit label descriptors.
 	 * @param {*} selectedValue - The value of the radio item to be checked.
 	 * @param {*[]} variables - An array of values which correspond to each radio entry.
 	 * @param {Function} callback - A function that will be executed when the menu item is clicked.
@@ -196,7 +236,7 @@ class Menu {
 	 * @param {boolean} [disabled] - Whether the menu items should be disabled or not.
 	 */
 	appendTo(parentMenu, disabled = false) {
-		this.menu.AppendTo(parentMenu.menu, MenuFlag.String | (disabled ? MenuFlag.Disabled | MenuFlag.Grayed : 0), this.title);
+		this.menu.AppendTo(parentMenu.menu, MenuFlag.String | (disabled ? MenuFlag.Disabled | MenuFlag.Grayed : 0), this._translateLabel(this.title));
 	}
 
 	/**
@@ -240,10 +280,10 @@ class Menu {
 class ContextBaseObject {
 	/**
 	 * Creates the `ContextBaseObject` instance.
-	 * @param {string} text_arg - The text value that will be assigned to the `text` property of the object.
+	 * @param {{i18nKey?: string, rawLabel?: string}} text_arg - The explicit label descriptor assigned to the object.
 	 */
 	constructor(text_arg) {
-		/** @protected @constant {string} */
+		/** @protected @constant {{i18nKey?: string, rawLabel?: string}} */
 		this.text = text_arg;
 		/** @protected @type {?number} */
 		this.idx = undefined;
@@ -305,9 +345,40 @@ class ContextBaseObject {
  */
 class ContextMenu extends ContextBaseObject {
 	/**
+	 * Wraps theme-owned text so it is translated.
+	 * @param {string} key - The i18n key or English source label.
+	 * @returns {{i18nKey: string}} The i18n label descriptor.
+	 */
+	static i18nKey(key) {
+		return { i18nKey: key };
+	}
+
+	/**
+	 * Wraps user-owned text so it bypasses theme translation.
+	 * @param {string} label - The raw user label.
+	 * @returns {{rawLabel: string}} The raw label descriptor.
+	 */
+	static rawLabel(label) {
+		return { rawLabel: label };
+	}
+
+	/**
+	 * Resolves an explicit context-menu label descriptor.
+	 * @param {{i18nKey?: string, rawLabel?: string}} label - The explicit label descriptor.
+	 * @returns {string} The translated or raw menu label.
+	 * @private
+	 */
+	static _translateLabel(label) {
+		if (!label || typeof label !== 'object' || typeof label.i18nKey !== 'string' && typeof label.rawLabel !== 'string') {
+			throw new Error('ContextMenu labels must use ContextMenu.i18nKey() or ContextMenu.rawLabel().');
+		}
+		return resolveI18nLabel(label, typeof grLang !== 'undefined' ? grLang : undefined);
+	}
+
+	/**
 	 * Creates the `ContextMenu` instance.
 	 * Initializes properties and creates a context menu.
-	 * @param {string} text_arg - The text value for the constructor.
+	 * @param {{i18nKey?: string, rawLabel?: string}} text_arg - The explicit label descriptor.
 	 * @param {object} [optional_args] - Additional parameters that can be passed to the constructor.
 	 * @param {boolean} [optional_args.is_grayed_out] - The item will be grayed out.
 	 * @param {boolean} [optional_args.is_checked] - The item will be checked.
@@ -335,7 +406,8 @@ class ContextMenu extends ContextBaseObject {
 			item.initMenu(this);
 		}
 
-		this.cm.AppendTo(parent_menu.cm, this.is_grayed_out ? MenuFlag.Grayed : MenuFlag.String, this.text);
+		const text = ContextMenu._translateLabel(this.text);
+		this.cm.AppendTo(parent_menu.cm, this.is_grayed_out ? MenuFlag.Grayed : MenuFlag.String, text);
 	}
 
 	/**
@@ -373,7 +445,7 @@ class ContextMenu extends ContextBaseObject {
 
 	/**
 	 * Appends a new ContextItem object to the current context.
-	 * @param {string} text_arg - The text content of the item to be append.
+	 * @param {{i18nKey?: string, rawLabel?: string}} text_arg - The explicit label descriptor.
 	 * @param {Function} callback_fn_arg - A function that will be called when the appended item is clicked or activated.
 	 * @param {object} [optional_args] - Additional parameters that can be passed to the function.
 	 * @param {boolean} [optional_args.is_grayed_out] - The item will be grayed out.
@@ -473,7 +545,7 @@ class ContextItem extends ContextBaseObject {
 	/**
 	 * Creates the `ContextItem` instance.
 	 * Initializes properties and creates a menu item.
-	 * @param {string} text_arg - The text value for the constructor.
+	 * @param {{i18nKey?: string, rawLabel?: string}} text_arg - The explicit label descriptor.
 	 * @param {Function} callback_fn_arg - A callback function that will be assigned to the`callback_fn` property.
 	 * @param {object} [optional_args] - Additional parameters that can be passed to the constructor.
 	 * @param {boolean} [optional_args.is_grayed_out] - The item will be grayed out.
@@ -501,7 +573,8 @@ class ContextItem extends ContextBaseObject {
 	 * @protected
 	 */
 	initMenu(parent_menu) {
-		parent_menu.cm.AppendMenuItem(this.is_grayed_out ? MenuFlag.Grayed : MenuFlag.String, this.idx, this.text);
+		const text = ContextMenu._translateLabel(this.text);
+		parent_menu.cm.AppendMenuItem(this.is_grayed_out ? MenuFlag.Grayed : MenuFlag.String, this.idx, text);
 		if (this.is_checked) {
 			parent_menu.cm.CheckMenuItem(this.idx, true);
 		}
@@ -570,7 +643,7 @@ class ContextSeparator extends ContextBaseObject {
 	 * Creates the `ContextSeparator` instance.
 	 */
 	constructor() {
-		super('');
+		super(ContextMenu.rawLabel(''));
 	}
 
 	// * PROTECTED METHODS * //
@@ -621,7 +694,7 @@ class ContextFoobarMenu extends ContextBaseObject {
 	 * @param {FbMetadbHandleList} metadb_handles_arg - An array of media database handles.
 	 */
 	constructor(metadb_handles_arg) {
-		super('');
+		super(ContextMenu.rawLabel(''));
 
 		/** @private @type {IContextMenuManager} */
 		this.cm = fb.CreateContextMenuManager();
@@ -685,7 +758,7 @@ class ContextMainMenu extends ContextMenu {
 	 * Creates the `ContextMainMenu` instance.
 	 */
 	constructor() {
-		super('');
+		super(ContextMenu.rawLabel(''));
 	}
 
 	// * PUBLIC METHODS * //
