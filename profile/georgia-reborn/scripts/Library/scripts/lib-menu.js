@@ -20,17 +20,17 @@ class LibMenuManager {
 	// * METHODS * //
 
 	addItem(v) {
-		if (v.separator && !v.str) {
+		if (v.separator && !v.i18nKey && !v.rawLabel) {
 			const separator = this.get(v.separator);
 			if (separator) this.menu[v.menuName].AppendMenuSeparator();
 		} else {
 			const hide = this.get(v.hide);
-			if (hide || !v.str) return;
+			if (hide || !v.i18nKey && !v.rawLabel) return;
 			this.idx++;
-			if (!this.clearArr) this.executeFunctions(v, ['checkItem', 'checkRadio', 'flags', 'menuName', 'separator', 'str']); // if clearArr, functions redundant & not supported
+			if (!this.clearArr) this.executeFunctions(v, ['checkItem', 'checkRadio', 'flags', 'i18nKey', 'menuName', 'rawLabel', 'separator']); // if clearArr, functions redundant & not supported
 			const a = this.clearArr ? v : this;
 			const menu = this.menu[a.menuName];
-			menu.AppendMenuItem(a.flags, this.idx, a.str);
+			menu.AppendMenuItem(a.flags, this.idx, this.label(a));
 			if (a.checkItem) menu.CheckMenuItem(this.idx, a.checkItem);
 			if (a.checkRadio) menu.CheckMenuRadioItem(this.idx, this.idx, this.idx);
 			if (a.separator) menu.AppendMenuSeparator();
@@ -44,9 +44,9 @@ addSeparator({ menuName = this.baseMenu, separator = true }) { this.menuItems.pu
 		const a = this.clearArr ? v : this;
 		if (!this.clearArr) this.executeFunctions(v, ['hide', 'menuName']);
 		if (a.menuName == this.baseMenu || a.hide) return;
-		if (!this.clearArr) this.executeFunctions(v, ['appendTo', 'flags', 'separator', 'str']);
+		if (!this.clearArr) this.executeFunctions(v, ['appendTo', 'flags', 'i18nKey', 'rawLabel', 'separator']);
 		const menu = this.menu[a.appendTo || this.baseMenu];
-		this.menu[a.menuName].AppendTo(menu, a.flags, a.str || a.menuName)
+		this.menu[a.menuName].AppendTo(menu, a.flags, this.label(a))
 		if (a.separator) menu.AppendMenuSeparator();
 	}
 
@@ -78,6 +78,17 @@ addSeparator({ menuName = this.baseMenu, separator = true }) { this.menuItems.pu
 	get(v) {
 		if (v instanceof Function) return v();
 		return v;
+	}
+
+	label(v) {
+		const definition = {
+			i18nKey: this.get(v.i18nKey),
+			rawLabel: this.get(v.rawLabel)
+		};
+		if (typeof definition.i18nKey !== 'string' && typeof definition.rawLabel !== 'string') {
+			throw new Error('Library menu labels must use i18nKey or rawLabel.');
+		}
+		return resolveI18nLabel(definition, grLang);
 	}
 
 	load(x, y) {
@@ -116,11 +127,11 @@ addSeparator({ menuName = this.baseMenu, separator = true }) { this.menuItems.pu
 		this.clear();
 	}
 
-	newItem({ str = null, func = null, menuName = this.baseMenu, flags = LIB_MF_STRING, checkItem = false, checkRadio = false, separator = false, hide = false }) { this.menuItems.push({ str, func, menuName, flags, checkItem, checkRadio, separator, hide }); }
+	newItem({ i18nKey = null, rawLabel = null, func = null, menuName = this.baseMenu, flags = LIB_MF_STRING, checkItem = false, checkRadio = false, separator = false, hide = false }) { this.menuItems.push({ i18nKey, rawLabel, func, menuName, flags, checkItem, checkRadio, separator, hide }); }
 
-	newMenu({ menuName = this.baseMenu, str = '', appendTo = this.baseMenu, flags = LIB_MF_STRING, separator = false, hide = false }) {
+	newMenu({ menuName = this.baseMenu, i18nKey = null, rawLabel = null, appendTo = this.baseMenu, flags = LIB_MF_STRING, separator = false, hide = false }) {
 		this.menuNames.push(menuName);
-		if (menuName != this.baseMenu) this.menuItems.push({ menuName, appendMenu: true, str, appendTo, flags, separator, hide });
+		if (menuName != this.baseMenu) this.menuItems.push({ menuName, appendMenu: true, i18nKey, rawLabel, appendTo, flags, separator, hide });
 	}
 
 	run(idx) {
@@ -182,7 +193,7 @@ class LibMenuItems {
 
 		// * Top menu options Library submenu
 		libMenu.newItem({
-			str: 'Library options menu',
+			i18nKey: 'Library options menu',
 			func: () => {
 				grm.topMenu.topMenuOptions(grm.ui.state.mouse_x, grm.ui.state.mouse_y, true, 'library');
 			},
@@ -191,7 +202,7 @@ class LibMenuItems {
 
 		if (grSet.theme === 'random') {
 			libMenu.newItem({
-				str: 'Generate new color',
+				i18nKey: 'Generate new color',
 				func: () => {
 					grm.ui.getRandomThemeColorContextMenu = true;
 					grm.ui.initTheme();
@@ -203,7 +214,7 @@ class LibMenuItems {
 
 		if (grSet.layout === 'default' && grSet.theme.startsWith('custom')) {
 			libMenu.newItem({
-				str: !grm.ui.displayCustomThemeMenu ? 'Edit custom theme' : 'Close custom theme menu',
+				i18nKey: !grm.ui.displayCustomThemeMenu ? 'Edit custom theme' : 'Close custom theme menu',
 				func: () => {
 					grm.ui.initCustomThemeMenuState();
 				},
@@ -213,7 +224,7 @@ class LibMenuItems {
 
 		// * Library layout switcher
 		libMenu.newItem({
-			str: grSet.libraryLayout === 'normal' ? 'Change layout to full' : 'Change layout to normal',
+			i18nKey: grSet.libraryLayout === 'normal' ? 'Change layout to full' : 'Change layout to normal',
 			func: () => {
 				grSet.libraryLayout = grSet.libraryLayout === 'normal' ? 'full' : 'normal';
 				grm.ui.initLibraryLayoutState();
@@ -221,7 +232,7 @@ class LibMenuItems {
 			hide: () => grSet.layout === 'default' && grSet.libraryDesign === 'flowMode' || grSet.layout !== 'default'
 		});
 		libMenu.newItem({
-			str: grSet.libraryLayout === 'split' ? 'Change layout to full' : 'Change layout to split',
+			i18nKey: grSet.libraryLayout === 'split' ? 'Change layout to full' : 'Change layout to split',
 			func: () => {
 				grSet.libraryLayout = grSet.libraryLayout === 'split' ? 'full' : 'split';
 				grm.ui.initLibraryLayoutState();
@@ -232,7 +243,7 @@ class LibMenuItems {
 
 		// * Browse mode
 		libMenu.newItem({
-			str: 'Browse mode',
+			i18nKey: 'Browse mode',
 			func: () => {
 				grSet.panelBrowseMode = !grSet.panelBrowseMode;
 				grm.ui.initBrowserModeState();
@@ -243,7 +254,7 @@ class LibMenuItems {
 
 		if (this.validItem) {
 			['Add to current playlist\tShift+enter', 'Send to new playlist\tCtrl+enter', 'Show now playing'].forEach((v, i) => libMenu.newItem({
-				str: v,
+				i18nKey: v,
 				func: () => this.setPlaylist(i),
 				flags: this.getPaylistFlag(i),
 				separator: i == 1
@@ -253,7 +264,7 @@ class LibMenuItems {
 		if (this.validItem && libSet.albumArtOptionsShow) {
 			const gridStr = !lib.panel.imgView ? 'Show album grid' : (!libSet.facetView ? 'Show tree' : 'Show text');
 			libMenu.newItem({
-				str: gridStr,
+				i18nKey: gridStr,
 				func: () => {
 					libSet.artId = 0;
 					this.setPlaylist(3)
@@ -263,7 +274,7 @@ class LibMenuItems {
 
 			const gridStr2 = libSet.artId === 4 && gridStr !== 'Show album grid' ? 'Show album grid' : 'Show artist grid';
 			libMenu.newItem({
-				str: gridStr2,
+				i18nKey: gridStr2,
 				func: () => {
 					libSet.artId = libSet.artId === 0 || gridStr2 === 'Show artist grid' ? 4 : 0;
 					if (lib.panel.imgView) libSet.toggle('albumArtShow');
@@ -275,7 +286,7 @@ class LibMenuItems {
 
 		for (let i = 0; i < 2; i++) {
 			libMenu.newItem({
-				str: [this.items.Count ? 'Refresh selected images...' : 'Refresh images: none selected', 'Refresh all images...'][i],
+				i18nKey: [this.items.Count ? 'Refresh selected images...' : 'Refresh images: none selected', 'Refresh all images...'][i],
 				func: () => this.setMode(i),
 				flags: () => lib.panel.imgView && !i && this.items.Count || !lib.panel.imgView || i ? LIB_MF_STRING : LIB_MF_GRAYED,
 				hide: () => !this.validItem || !libSet.albumArtShow
@@ -284,21 +295,21 @@ class LibMenuItems {
 
 		if (this.validItem && !lib.panel.imgView) {
 			['Collapse all\tNum -', 'Expand\tNum *'].forEach((v, i) => libMenu.newItem({
-				str: v,
+				i18nKey: v,
 				func: () => this.setTreeState(i),
 				flags: !i || i == 1 && this.expandable ? LIB_MF_STRING : LIB_MF_GRAYED,
 				separator: i == 1 && this.show_context && (!libSet.settingsShow && !libSet.searchShow && !libSet.filterShow || this.shift)
 			}));
 		}
 
-		libMenu.newMenu({ menuName: 'Settings', hide: !this.show_context || lib.ui.style.topBarShow && !this.shift });
+		libMenu.newMenu({ menuName: 'Settings', i18nKey: 'Settings', hide: !this.show_context || lib.ui.style.topBarShow && !this.shift });
 
 		const mainMenu = () => this.show_context ? 'Settings' : 'baseMenu';
 
-		libMenu.newMenu({ menuName: 'Views', separator: false });
+		libMenu.newMenu({ menuName: 'Views', i18nKey: 'Views', separator: false });
 		lib.panel.menu.forEach((v, i) => libMenu.newItem({
 			menuName: 'Views',
-			str: v,
+			rawLabel: v,
 			func: () => this.setView(i),
 			checkRadio: i == libSet.viewBy,
 			separator: i > lib.panel.menu.length - 3
@@ -306,11 +317,11 @@ class LibMenuItems {
 
 		// * View by Folder Structure Hide menu
 		if (libSet.viewBy === 10) {
-			libMenu.newMenu({ menuName: 'Hide', separator: false });
+			libMenu.newMenu({ menuName: 'Hide', i18nKey: 'Hide', separator: false });
 			['Hide album year', 'Hide track number', 'Hide file extension'].forEach((v, i) => {
 				libMenu.newItem({
 					menuName: 'Hide',
-					str: v,
+					i18nKey: v,
 					func: () => {
 						const key = i.toString();
 						if (libSet.viewByFolderHide.includes(key)) {
@@ -330,18 +341,18 @@ class LibMenuItems {
 
 		const d = {};
 		this.getSortData(d);
-		libMenu.newMenu({ menuName: d.menuName, flags: d.sortType ? LIB_MF_STRING : LIB_MF_GRAYED, separator: this.show_context });
+		libMenu.newMenu({ menuName: d.menuName, i18nKey: d.menuName, flags: d.sortType ? LIB_MF_STRING : LIB_MF_GRAYED, separator: this.show_context });
 		if (d.sortType) {
 			libMenu.newItem({
 				menuName: d.menuName,
-				str: ['', 'By year', 'Albums by year'][d.sortType],
+				i18nKey: ['', 'By year', 'Albums by year'][d.sortType],
 				flags: LIB_MF_GRAYED,
 				separator: true
 			});
 			const menuSort = [[], ['Default', 'Ascending', 'Descending'], ['Default', 'Ascending (hide year)', 'Ascending (show year)', 'Descending (hide year)', 'Descending (show year)', 'Action: year after album', 'Action: year before album']][d.sortType];
 			menuSort.forEach((v, i) => libMenu.newItem({
 				menuName: d.menuName,
-				str: v,
+				i18nKey: v,
 				func: () => this.sortByDate(i, d),
 				flags: i > 4 && (d.sortIX == 1 || d.sortIX == 3) ? LIB_MF_GRAYED : LIB_MF_STRING,
 				checkRadio: d.sortIX == -1 && !i || i == d.sortIX || d.sortType == 2 && i == 5 && !libSet.yearBeforeAlbum || i == 6 && libSet.yearBeforeAlbum,
@@ -350,46 +361,46 @@ class LibMenuItems {
 		}
 
 		libMenu.newItem({
-			str: 'Write theme to tags',
+			i18nKey: 'Write theme to tags',
 			func: () => grm.fman.writeThemeTags()
 		});
 
 		const meta_manager = new PlaylistMetaManager();
 		libMenu.newItem({
-			str: 'Write album statistics to tags',
+			i18nKey: 'Write album statistics to tags',
 			func: () => meta_manager.write_album_stats_to_tags()
 		});
 
 		libMenu.newItem({
 			menuName: 'Views',
-			str: 'Configure views...',
+			i18nKey: 'Configure views...',
 			func: () => lib.panel.open('views')
 		});
 
-		libMenu.newMenu({ menuName: 'Statistics', appendTo: mainMenu(), separator: true });
+		libMenu.newMenu({ menuName: 'Statistics', i18nKey: 'Statistics', appendTo: mainMenu(), separator: true });
 		[lib.pop.countsRight && !lib.panel.imgView ? ['None', '# Tracks', '# Items'][lib.pop.nodeCounts] : 'None', 'Bitrate', 'Duration', 'Total size', 'Rating', 'Popularity', 'Date', 'Playback queue', 'Playcount', 'First played', 'Last played', 'Added', 'Configure statistics...'].forEach((v, i) => libMenu.newItem({
 			menuName: 'Statistics',
-			str: v,
+			i18nKey: v,
 			func: () => this.setStatistics(i),
 			checkRadio: i == libSet.itemShowStatistics,
 			separator: !i || i == 7 || i == 11
 		}));
 
-		libMenu.newMenu({ menuName: 'Album art', appendTo: mainMenu(), hide: !lib.panel.imgView });
+		libMenu.newMenu({ menuName: 'Album art', i18nKey: 'Album art', appendTo: mainMenu(), hide: !lib.panel.imgView });
 		['Front', 'Back', 'Disc', 'Icon', 'Artist', 'Group: auto', 'Group: top level', 'Group: two levels', 'Change group name...', 'Configure album art...'].forEach((v, i) => libMenu.newItem({
 			menuName: 'Album art',
-			str: v,
+			i18nKey: v,
 			func: () => this.setAlbumart(i),
 			flags: i == 8 && (lib.panel.folderView || libSet.rootNode != 3) ? LIB_MF_GRAYED : LIB_MF_STRING,
 			checkRadio: i == libSet.artId || i - 5 == libSet.albumArtGrpLevel,
 			separator: i == 4 || i == 7 || i == 8
 		}));
 
-		libMenu.newMenu({ menuName: 'Quick setup', appendTo: mainMenu() });
+		libMenu.newMenu({ menuName: 'Quick setup', i18nKey: 'Quick setup', appendTo: mainMenu() });
 
 		['Georgia-Reborn'].forEach((v, i) => libMenu.newItem({
 			menuName: 'Quick setup',
-			str: v,
+			i18nKey: v,
 			func: () => lib.panel.set('quickSetup', 12),
 			flags: () => i != 10 || this.items.Count ? LIB_MF_STRING : LIB_MF_GRAYED,
 			separator: i == 0
@@ -397,7 +408,7 @@ class LibMenuItems {
 
 		['Traditional', 'Modern', 'Ultra-Modern', 'Clean', 'Facet'].forEach((v, i) => libMenu.newItem({
 			menuName: 'Quick setup',
-			str: v,
+			i18nKey: v,
 			func: () => lib.panel.set('quickSetup', i),
 			separator: i == 3 || i == 4
 		}));
@@ -405,7 +416,7 @@ class LibMenuItems {
 		if (libSet.albumArtOptionsShow) {
 			['Covers [labels right]', 'Covers [labels bottom]', 'Covers [labels blend]', 'Artist photos [labels right]', grSet.libraryThumbnailSize === 'auto' ? 'Album art size + (disable thumbnail auto-size)' : 'Album art size +', grSet.libraryThumbnailSize === 'auto' ? 'Album art size - (disable thumbnail auto-size)' : 'Album art size -', 'Flow mode', 'Always load preset with current \'view\' pattern'].forEach((v, i) => libMenu.newItem({
 				menuName: 'Quick setup',
-				str: v,
+				i18nKey: v,
 				func: () => lib.panel.set('quickSetup', i + 5),
 				flags: i == 4 && (libSet.thumbNailSize == 7 || !lib.panel.imgView || libSet.albumArtFlowMode || grSet.libraryThumbnailSize === 'auto') || i == 5 && (libSet.thumbNailSize == 0 || !lib.panel.imgView || libSet.albumArtFlowMode || grSet.libraryThumbnailSize === 'auto') ? LIB_MF_GRAYED : LIB_MF_STRING,
 				checkItem: i == 7 && libSet.presetLoadCurView,
@@ -414,10 +425,10 @@ class LibMenuItems {
 		}
 
 		// ! Source panel and playlist feature is not supported in a single panel/one library i.e in Georgia/Georgia-ReBORN
-		libMenu.newMenu({ menuName: 'Source', appendTo: mainMenu(), separator: true });
+		libMenu.newMenu({ menuName: 'Source', i18nKey: 'Source', appendTo: mainMenu(), separator: true });
 		['Library'/*, 'Panel', 'Playlist' */].forEach((v, i) => libMenu.newItem({
 			menuName: 'Source',
-			str: v,
+			i18nKey: v,
 			func: () => this.setSource(i),
 			checkRadio: i == (libSet.libSource - 1 < 0 || libSet.fixedPlaylist ? 2 : libSet.libSource - 1),
 			separator: i == 2
@@ -425,16 +436,16 @@ class LibMenuItems {
 
 		// menu.newItem({
 		// 	menuName: 'Source',
-		// 	str: 'Select source panel',
+		// 	i18nKey: 'Select source panel',
 		// 	func: () => this.setSourcePanel(),
 		// 	flags: libSet.libSource != 2 ? MF_GRAYED_LIB : MF_STRING_LIB,
 		// 	separator: true
 		// });
 
-		libMenu.newMenu({ menuName: 'Playlist', appendTo: 'Source' });
+		libMenu.newMenu({ menuName: 'Playlist', i18nKey: 'Playlist', appendTo: 'Source' });
 		libMenu.newItem({
 			menuName: 'Playlist',
-			str: 'Active playlist',
+			i18nKey: 'Active playlist',
 			func: () => { this.setActivePlaylist(); this.setSource(2) },
 			checkRadio: libSet.libSource == 0,
 			separator: true
@@ -444,21 +455,21 @@ class LibMenuItems {
 		const pl_ix = libSet.fixedPlaylist ? plman.FindPlaylist(libSet.fixedPlaylistName) : -1;
 		for (let j = 0; j < pl_no; j++) {
 			const n = `# ${j * 30 + 1} - ${Math.min(this.pl.length, 30 + j * 30)}${30 + j * 30 > pl_ix && ((j * 30) - 1) < pl_ix ? '  >>>' : ''}`;
-			libMenu.newMenu({ menuName: n, appendTo: 'Playlist' });
+			libMenu.newMenu({ menuName: n, rawLabel: n, appendTo: 'Playlist' });
 			for (let i = j * 30; i < Math.min(this.pl.length, 30 + j * 30); i++) {
 				libMenu.newItem({
 					menuName: n,
-					str: this.pl[i].menuName,
+					rawLabel: this.pl[i].menuName,
 					func: () => { this.setFixedPlaylist(i); this.setSource(2) },
 					checkRadio: i == pl_ix && libSet.libSource != 0
 				});
 			}
 		}
 
-		libMenu.newMenu({ menuName: 'Refresh', appendTo: mainMenu(), separator: true });
+		libMenu.newMenu({ menuName: 'Refresh', i18nKey: 'Refresh', appendTo: mainMenu(), separator: true });
 		for (let i = 0; i < 5; i++) { libMenu.newItem({
 			menuName: 'Refresh',
-			str: ['Refresh selected images...', 'Refresh all images...', 'Reset zoom...', 'Refresh library...', 'Reload...'][i],
+			i18nKey: ['Refresh selected images...', 'Refresh all images...', 'Reset zoom...', 'Refresh library...', 'Reload...'][i],
 			func: () => this.setMode(i),
 			flags: lib.panel.imgView && !i && this.items.Count || !lib.panel.imgView || i ? LIB_MF_STRING : LIB_MF_GRAYED,
 			separator: i == 1 && lib.panel.imgView,
@@ -467,7 +478,7 @@ class LibMenuItems {
 
 		for (let i = 0; i < 2; i++) { libMenu.newItem({
 			menuName: mainMenu(),
-			str: [lib.popUpBox.ok ? 'Options...' : 'Options: see console', 'Configure...'][i],
+			i18nKey: [lib.popUpBox.ok ? 'Options...' : 'Options: see console', 'Configure...'][i],
 			func: () => !i ? lib.panel.open() : window.EditScript(),
 			separator: !i && this.shift,
 			hide: !this.settingsBtnDn && libSet.settingsShow && this.validItem && !this.shift || i && !this.shift
@@ -477,14 +488,15 @@ class LibMenuItems {
 	filterMenu() {
 		libFMenu.newMenu({});
 		for (let i = 0; i < lib.panel.filter.menu.length + 1; i++) { libFMenu.newItem({
-			str: i != lib.panel.filter.menu.length ? (!i ? 'No filter' : lib.panel.filter.menu[i]) : '' /* 'Auto-manage scroll' */,
+			i18nKey: !i ? 'No filter' : null,
+			rawLabel: i && i < lib.panel.filter.menu.length ? lib.panel.filter.menu[i] : null,
 			func: () => lib.panel.set('Filter', i),
 			checkItem: i == lib.panel.filter.menu.length && !libSet.reset,
 			checkRadio: i == libSet.filterBy && i < lib.panel.filter.menu.length,
 			separator: !i || i == lib.panel.filter.menu.length - 1 || i == lib.panel.filter.menu.length
 		}); }
 		libFMenu.newItem({
-			str: 'Configure filters...',
+			i18nKey: 'Configure filters...',
 			func: () => lib.panel.open('filters')
 		});
 	}
@@ -493,7 +505,8 @@ class LibMenuItems {
 		libSMenu.newMenu({});
 		for (let i = 0; i < lib.search.menu.length + 2; i++) {
 			libSMenu.newItem({
-				str: !i ? 'Query syntax help' : i < lib.search.menu.length + 1 ? lib.search.menu[i - 1].search : 'Clear history',
+				i18nKey: !i ? 'Query syntax help' : i === lib.search.menu.length + 1 ? 'Clear history' : null,
+				rawLabel: i && i < lib.search.menu.length + 1 ? lib.search.menu[i - 1].search : null,
 				func: () => this.setSearchHistory(i),
 				flags: i != 1 || lib.search.menu.length ? LIB_MF_STRING : LIB_MF_GRAYED,
 				separator: !i || lib.search.menu.length && i == lib.search.menu.length
@@ -504,7 +517,7 @@ class LibMenuItems {
 	searchMenu() {
 		libSearchMenu.newMenu({});
 		['Copy', 'Cut', 'Paste'].forEach((v, i) => libSearchMenu.newItem({
-			str: v,
+			i18nKey: v,
 			func: () => this.setEdit(i),
 			flags: () => lib.search.start == lib.search.end && i < 2 || i == 2 && !lib.search.paste ? LIB_MF_GRAYED : LIB_MF_STRING,
 			separator: i == 1

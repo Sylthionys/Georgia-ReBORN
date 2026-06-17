@@ -2354,7 +2354,7 @@ class PlaylistManager {
 	 * @static
 	 */
 	static append_playlist_info_visibility_context_menu_to(parent_menu) {
-		parent_menu.appendItem('Show playlist manager', () => {
+		parent_menu.appendItem(ContextMenu.i18nKey('Show playlist manager'), () => {
 			// plSet.show_plman = !plSet.show_plman;
 			if (grSet.layout === 'compact') {
 				grSet.showPlaylistManager_compact = !grSet.showPlaylistManager_compact;

@@ -10,3 +10,7 @@ lib_my_utils.packagePath = `${grPath.base}scripts\\library\\`;
 lib_my_utils.getAsset = assetFile => utils.ReadTextFile(`${grPath.base}scripts\\library\\assets\\${assetFile}`);
 lib_my_utils.getImageAssets = assetFolder => utils.Glob(`${grPath.base}scripts\\library\\assets\\images\\${assetFolder}\\*`);
 lib_my_utils.getScriptPath = `${grPath.base}scripts\\library\\scripts\\`;
+
+function libLang(label, replacements = undefined, fallback = undefined) {
+	return typeof grLang !== 'undefined' ? grLang.t(label, replacements, fallback) : (typeof fallback === 'string' ? fallback : label);
+}

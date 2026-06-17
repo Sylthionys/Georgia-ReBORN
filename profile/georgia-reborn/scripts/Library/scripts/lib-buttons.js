@@ -355,26 +355,26 @@ class LibButtons {
 		this.transition = new LibTransition(this.btns, v => v.state !== 'normal');
 		this.btns.s_img = new LibBtn(this.q.x - this.margin / 2, lib.ui.y + this.hoverArea, this.q.h + this.margin, this.hot_h, 4, this.q.x, this.q.y, this.q.h, {
 			normal: this.q.s_img
-		}, false, '', () => libSMenu.load(this.q.x - this.margin / 2 - HD_4K(9, 22), lib.ui.y + lib.panel.search.h - SCALE(12)), () => 'History and query syntax help. Ctrl+E focuses search', true, 's_img');
+		}, false, '', () => libSMenu.load(this.q.x - this.margin / 2 - HD_4K(9, 22), lib.ui.y + lib.panel.search.h - SCALE(12)), () => libLang('History and query syntax help. Ctrl+E focuses search'), true, 's_img');
 
 		this.btns.cross2 = new LibBtn(this.q.x - this.margin / 2, lib.ui.y + this.hoverArea, this.q.h + this.margin, this.hot_h, 5, this.q.x, this.b.y, this.b.h, {
 			normal: this.cross.normal,
 			hover: this.cross.hover
-		}, true, '', () => lib.search.clear(), () => lib.panel.search.txt ? 'Clear search text (escape). Double click to show history' : 'No search text to clear', true, 'cross2');
+		}, true, '', () => lib.search.clear(), () => lib.panel.search.txt ? libLang('Clear search text (escape). Double click to show history') : libLang('No search text to clear'), true, 'cross2');
 		this.btns.filter = new LibBtn(libSet.searchShow ? lib.panel.filter.x + this.margin / 2 : lib.panel.filter.x - this.margin / 2, lib.ui.y, libSet.searchShow ? lib.panel.filter.w - this.margin : lib.panel.filter.w + this.margin, lib.panel.search.sp, 6, lib.panel.filter.x, libSet.searchShow ? lib.panel.cc : lib.panel.lc, lib.panel.filter.w, {
 			normal: lib.ui.col.txt_box,
 			hover: !lib.ui.id.local ? (!lib.ui.img.blurDark ? lib.ui.col.txt_box_h : lib.ui.col.text) : lib.ui.col.txt_box
-		}, !libSet.filterShow, '', () => libFMenu.load(lib.panel.filter.x - HD_4K(5, -29), lib.ui.y + lib.panel.search.h - SCALE(12)), () => 'Filter', true, 'filter');
+		}, !libSet.filterShow, '', () => libFMenu.load(lib.panel.filter.x - HD_4K(5, -29), lib.ui.y + lib.panel.search.h - SCALE(12)), () => libLang('Filter'), true, 'filter');
 
 		this.btns.settings = new LibBtn(lib.ui.x + this.s.x, lib.ui.y + lib.panel.settings.offset, this.s.w1, lib.panel.search.sp, 7, this.s.w2, lib.panel.search.sp, lib.panel.settings.y, {
 			normal: lib.ui.col.txt_box,
 			hover: !lib.ui.id.local ? (!lib.ui.img.blurDark ? lib.ui.col.txt_box_h : lib.ui.col.text) : lib.ui.col.txt_box
-		}, !libSet.settingsShow, '', () => lib.men.rbtn_up(lib.ui.x + this.s.x - HD_4K(28, 21), lib.ui.y + lib.panel.search.h - SCALE(12), true), () => 'Settings', true, 'settings');
+		}, !libSet.settingsShow, '', () => lib.men.rbtn_up(lib.ui.x + this.s.x - HD_4K(28, 21), lib.ui.y + lib.panel.search.h - SCALE(12), true), () => libLang('Settings'), true, 'settings');
 
 		this.btns.cross1 = new LibBtn(this.b.x - this.margin / 2, lib.ui.y + this.hoverArea, this.q.h + this.margin, this.hot_h, 5, this.b.x, this.b.y, this.b.h, {
 			normal: this.cross.normal,
 			hover: this.cross.hover
-		}, !libSet.searchShow || libSet.filterShow || libSet.settingsShow, '', () => lib.search.clear(), () => lib.panel.search.txt ? 'Clear search text (escape)' : 'No search text to clear', true, 'cross1');
+		}, !libSet.searchShow || libSet.filterShow || libSet.settingsShow, '', () => lib.search.clear(), () => lib.panel.search.txt ? libLang('Clear search text (escape)') : libLang('No search text to clear'), true, 'cross1');
 		this.setSearchBtnsHide();
 	}
 
@@ -459,15 +459,16 @@ class LibBtn {
 	}
 
 	drawFilter(gr) {
+		const filterName = libSet.filterBy ? lib.panel.filter.mode[libSet.filterBy].name : libLang('No filter');
 		// const colText = !lib.ui.id.local ? (this.state !== 'down' ? lib.ui.getBlend(this.item.hover, this.item.normal, this.transition_factor, true) : this.item.hover) : this.item.normal;
 		// const colRect = this.state !== 'down' ? lib.ui.getBlend(lib.ui.col.bg4, lib.ui.col.bg5, this.transition_factor, true) : lib.ui.col.bg4;
 		gr.SetSmoothingMode(2);
 		// gr.FillRoundRect(this.x, lib.ui.y + lib.but.hoverArea, this.w, lib.but.hot_h, lib.but.arc, lib.but.arc, colRect); // Hover effect
 		gr.SetSmoothingMode(0);
-		if (!lib.ui.img.blurDark) gr.GdiDrawText(lib.panel.filter.mode[libSet.filterBy].name, lib.panel.filter.font, lib.ui.col.filterBtn, this.p1 + HD_4K(9, 22), lib.ui.y, this.p3, this.h, this.p2);
+		if (!lib.ui.img.blurDark) gr.GdiDrawText(filterName, lib.panel.filter.font, lib.ui.col.filterBtn, this.p1 + HD_4K(9, 22), lib.ui.y, this.p3, this.h, this.p2);
 		else {
 			gr.SetTextRenderingHint(5);
-			gr.DrawString(lib.panel.filter.mode[libSet.filterBy].name, lib.panel.filter.font, lib.ui.col.filterBtn, this.p1 + HD_4K(8, 21), lib.ui.y - 1, this.p3, this.h, StringFormat(1, 1));
+			gr.DrawString(filterName, lib.panel.filter.font, lib.ui.col.filterBtn, this.p1 + HD_4K(8, 21), lib.ui.y - 1, this.p3, this.h, StringFormat(1, 1));
 		}
 	}
 

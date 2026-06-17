@@ -1177,95 +1177,95 @@ class Playlist extends BaseList {
 	 * @param {ContextMenu} parent_menu - The parent menu to append to.
 	 */
 	ctx_menu_pltools(parent_menu) {
-		const pltools = new ContextMenu('Playlist tools');
+		const pltools = new ContextMenu(ContextMenu.i18nKey('Playlist tools'));
 		const playlistCount = plman.PlaylistCount;
-		pltools.appendItem('Playlist manager \tCtrl+M', () => {
+		pltools.appendItem(ContextMenu.i18nKey('Playlist manager \tCtrl+M'), () => {
 			fb.RunMainMenuCommand('View/Playlist Manager');
 		});
-		pltools.appendItem('Playlist search \tCtrl+F', () => {
+		pltools.appendItem(ContextMenu.i18nKey('Playlist search \tCtrl+F'), () => {
 			fb.RunMainMenuCommand('View/Playlist search');
 		});
 		pltools.separator();
 
-		pltools.appendItem('Create new playlist \tCtrl+N', () => {
+		pltools.appendItem(ContextMenu.i18nKey('Create new playlist \tCtrl+N'), () => {
 			plman.CreatePlaylist(playlistCount, '');
 			plman.ActivePlaylist = playlistCount;
 		});
 
-		const autopl = new ContextMenu('Create new auto playlist');
+		const autopl = new ContextMenu(ContextMenu.i18nKey('Create new auto playlist'));
 		pltools.append(autopl);
-		autopl.appendItem('Custom auto playlist', () => {
+		autopl.appendItem(ContextMenu.i18nKey('Custom auto playlist'), () => {
 			plman.CreateAutoPlaylist(playlistCount, '(Auto) New auto playlist', '', '', 0);
 			plman.ActivePlaylist = playlistCount;
 			plman.ShowAutoPlaylistUI(playlistCount);
 		});
 		autopl.separator();
-		autopl.appendItem('Tracks from the library', () => {
+		autopl.appendItem(ContextMenu.i18nKey('Tracks from the library'), () => {
 			plman.CreateAutoPlaylist(playlistCount, '(Auto) Tracks from the library', 'ALL', "%album artist% | $if(%album%,%date%,'9999') | %album% | %discnumber% | %tracknumber% | %title%", 0);
 			plman.ActivePlaylist = playlistCount;
 		});
 		autopl.separator();
-		autopl.appendItem('Tracks most played', () => {
+		autopl.appendItem(ContextMenu.i18nKey('Tracks most played'), () => {
 			plman.CreateAutoPlaylist(playlistCount, '(Auto) Tracks most played', '%play_count% GREATER 9', "%album artist% | $if(%album%,%date%,'9999') | %album% | %discnumber% | %tracknumber% | %title%", 0);
 			plman.ActivePlaylist = playlistCount;
 		});
-		autopl.appendItem('Tracks never played', () => {
+		autopl.appendItem(ContextMenu.i18nKey('Tracks never played'), () => {
 			plman.CreateAutoPlaylist(playlistCount, '(Auto) Tracks never played', '%play_count% MISSING', "%album artist% | $if(%album%,%date%,'9999') | %album% | %discnumber% | %tracknumber% | %title%", 0);
 			plman.ActivePlaylist = playlistCount;
 		});
-		autopl.appendItem('Tracks played in the last week', () => {
+		autopl.appendItem(ContextMenu.i18nKey('Tracks played in the last week'), () => {
 			plman.CreateAutoPlaylist(playlistCount, '(Auto) Tracks played in the last week', '%last_played% DURING LAST 1 WEEK', '%last_played%', 0);
 			plman.ActivePlaylist = playlistCount;
 		});
-		autopl.appendItem('Tracks played in the last month', () => {
+		autopl.appendItem(ContextMenu.i18nKey('Tracks played in the last month'), () => {
 			plman.CreateAutoPlaylist(playlistCount, '(Auto) Tracks played in the last month', '%last_played% DURING LAST 4 WEEKS', '%last_played%', 0);
 			plman.ActivePlaylist = playlistCount;
 		});
-		autopl.appendItem('Tracks played in the last year', () => {
+		autopl.appendItem(ContextMenu.i18nKey('Tracks played in the last year'), () => {
 			plman.CreateAutoPlaylist(playlistCount, '(Auto) Tracks played in the last year', '%last_played% DURING LAST 52 WEEKS', '%last_played%', 0);
 			plman.ActivePlaylist = playlistCount;
 		});
 		autopl.separator();
-		autopl.appendItem('Tracks unrated', () => {
+		autopl.appendItem(ContextMenu.i18nKey('Tracks unrated'), () => {
 			plman.CreateAutoPlaylist(playlistCount, '(Auto) Tracks unrated', '%rating% MISSING', "%album artist% | $if(%album%,%date%,'9999') | %album% | %discnumber% | %tracknumber% | %title%", 0);
 			plman.ActivePlaylist = playlistCount;
 		});
-		autopl.appendItem('Tracks rated 1', () => {
+		autopl.appendItem(ContextMenu.i18nKey('Tracks rated 1'), () => {
 			plman.CreateAutoPlaylist(playlistCount, '(Auto) Tracks rated 1', '%rating% IS 1', "%album artist% | $if(%album%,%date%,'9999') | %album% | %discnumber% | %tracknumber% | %title%", 0);
 			plman.ActivePlaylist = playlistCount;
 		});
-		autopl.appendItem('Tracks rated 2', () => {
+		autopl.appendItem(ContextMenu.i18nKey('Tracks rated 2'), () => {
 			plman.CreateAutoPlaylist(playlistCount, '(Auto) Tracks rated 2', '%rating% IS 2', "%album artist% | $if(%album%,%date%,'9999') | %album% | %discnumber% | %tracknumber% | %title%", 0);
 			plman.ActivePlaylist = playlistCount;
 		});
-		autopl.appendItem('Tracks rated 3', () => {
+		autopl.appendItem(ContextMenu.i18nKey('Tracks rated 3'), () => {
 			plman.CreateAutoPlaylist(playlistCount, '(Auto) Tracks rated 3', '%rating% IS 3', "%album artist% | $if(%album%,%date%,'9999') | %album% | %discnumber% | %tracknumber% | %title%", 0);
 			plman.ActivePlaylist = playlistCount;
 		});
-		autopl.appendItem('Tracks rated 4', () => {
+		autopl.appendItem(ContextMenu.i18nKey('Tracks rated 4'), () => {
 			plman.CreateAutoPlaylist(playlistCount, '(Auto) Tracks rated 4', '%rating% IS 4', "%album artist% | $if(%album%,%date%,'9999') | %album% | %discnumber% | %tracknumber% | %title%", 0);
 			plman.ActivePlaylist = playlistCount;
 		});
-		autopl.appendItem('Tracks rated 5', () => {
+		autopl.appendItem(ContextMenu.i18nKey('Tracks rated 5'), () => {
 			plman.CreateAutoPlaylist(playlistCount, '(Auto) Tracks rated 5', '%rating% IS 5', "%album artist% | $if(%album%,%date%,'9999') | %album% | %discnumber% | %tracknumber% | %title%", 0);
 			plman.ActivePlaylist = playlistCount;
 		});
 		autopl.separator();
-		autopl.appendItem('Loved tracks', () => {
+		autopl.appendItem(ContextMenu.i18nKey('Loved tracks'), () => {
 			plman.CreateAutoPlaylist(playlistCount, '(Auto) Loved tracks', '%mood% GREATER 0', "%album artist% | $if(%album%,%date%,'9999') | %album% | %discnumber% | %tracknumber% | %title%", 0);
 			plman.ActivePlaylist = playlistCount;
 		});
 		pltools.separator();
 
-		pltools.appendItem('Save playlist \tCtrl+S', () => {
+		pltools.appendItem(ContextMenu.i18nKey('Save playlist \tCtrl+S'), () => {
 			fb.RunMainMenuCommand('File/Save playlist...');
 		});
-		pltools.appendItem('Load playlist', () => {
+		pltools.appendItem(ContextMenu.i18nKey('Load playlist'), () => {
 			fb.RunMainMenuCommand('File/Load playlist...');
 		});
 		const isAutoPl = !playlistCount ? '' : plman.IsAutoPlaylist(this.cur_playlist_idx);
 		const isLocked = !playlistCount ? '' : plman.IsPlaylistLocked(this.cur_playlist_idx);
-		pltools.appendItem(isLocked ? isAutoPl ? 'Unlock playlist (N/A for auto playlists)' : 'Unlock playlist' : 'Lock playlist', () => {
+		pltools.appendItem(ContextMenu.i18nKey(isLocked ? isAutoPl ? 'Unlock playlist (N/A for auto playlists)' : 'Unlock playlist' : 'Lock playlist'), () => {
 			if (isLocked && !isAutoPl) {
 				plman.SetPlaylistLockedActions(this.cur_playlist_idx, null);
 			} else if (!isAutoPl) {
@@ -1290,17 +1290,17 @@ class Playlist extends BaseList {
 			}
 
 			if (has_selected_item) {
-				parent_menu.appendItem('Cut', () => {
+				parent_menu.appendItem(ContextMenu.i18nKey('Cut'), () => {
 					this.selection_handler.cut();
 				}, { is_grayed_out: !has_selected_item });
 
-				parent_menu.appendItem('Copy',	() => {
+				parent_menu.appendItem(ContextMenu.i18nKey('Copy'),	() => {
 					this.selection_handler.copy();
 				}, { is_grayed_out: !has_selected_item });
 			}
 
 			if (has_data_in_clipboard) {
-				parent_menu.appendItem('Paste', () => {
+				parent_menu.appendItem(ContextMenu.i18nKey('Paste'), () => {
 					this.selection_handler.paste();
 				}, { is_grayed_out: !has_data_in_clipboard || is_playlist_locked });
 			}
@@ -1311,7 +1311,7 @@ class Playlist extends BaseList {
 				parent_menu.separator();
 			}
 
-			parent_menu.appendItem('Remove', () => {
+			parent_menu.appendItem(ContextMenu.i18nKey('Remove'), () => {
 				plman.RemovePlaylistSelection(this.cur_playlist_idx);
 			}, { is_grayed_out: is_playlist_locked });
 		}
@@ -1322,10 +1322,10 @@ class Playlist extends BaseList {
 	 * @param {ContextMenu} parent_menu - The parent menu to append to.
 	 */
 	ctx_menu_collapse(parent_menu) {
-		const ce = new ContextMenu('Collapse/Expand');
+		const ce = new ContextMenu(ContextMenu.i18nKey('Collapse/Expand'));
 		parent_menu.append(ce);
 
-		ce.appendItem('Collapse all', () => {
+		ce.appendItem(ContextMenu.i18nKey('Collapse all'), () => {
 			if (plSet.show_header) {
 				this.collapse_handler.collapse_all();
 				if (this.collapse_handler.changed) {
@@ -1335,7 +1335,7 @@ class Playlist extends BaseList {
 		});
 
 		if (plman.ActivePlaylist === plman.PlayingPlaylist && plSet.show_header) {
-			ce.appendItem('Collapse all but now playing', () => {
+			ce.appendItem(ContextMenu.i18nKey('Collapse all but now playing'), () => {
 				this.collapse_handler.collapse_all_but_now_playing();
 				if (this.collapse_handler.changed) {
 					this.scroll_to_now_playing_or_focused();
@@ -1343,7 +1343,7 @@ class Playlist extends BaseList {
 			});
 		}
 
-		ce.appendItem('Expand all', () => {
+		ce.appendItem(ContextMenu.i18nKey('Expand all'), () => {
 			if (plSet.show_header) {
 				this.collapse_handler.expand_all();
 				if (this.collapse_handler.changed) {
@@ -1354,7 +1354,7 @@ class Playlist extends BaseList {
 
 		ce.separator();
 
-		ce.appendItem('Auto', () => {
+		ce.appendItem(ContextMenu.i18nKey('Auto'), () => {
 			plSet.auto_collapse = !plSet.auto_collapse;
 			if (plSet.show_header && plSet.auto_collapse) {
 				this.collapse_handler.collapse_all_but_now_playing();
@@ -1366,11 +1366,11 @@ class Playlist extends BaseList {
 			}
 		}, { is_checked: plSet.auto_collapse });
 
-		ce.appendItem('Collapse on start', () => {
+		ce.appendItem(ContextMenu.i18nKey('Collapse on start'), () => {
 			plSet.collapse_on_start = !plSet.collapse_on_start;
 		}, { is_checked: plSet.collapse_on_start });
 
-		ce.appendItem('Collapse on playlist switch', () => {
+		ce.appendItem(ContextMenu.i18nKey('Collapse on playlist switch'), () => {
 			plSet.collapse_on_playlist_switch = !plSet.collapse_on_playlist_switch;
 		}, { is_checked: plSet.collapse_on_playlist_switch });
 	}
@@ -1380,32 +1380,32 @@ class Playlist extends BaseList {
 	 * @param {ContextMenu} parent_menu - The parent menu to append to.
 	 */
 	ctx_menu_appearance(parent_menu) {
-		const appear = new ContextMenu('Appearance');
+		const appear = new ContextMenu(ContextMenu.i18nKey('Appearance'));
 		parent_menu.append(appear);
 
 		PlaylistManager.append_playlist_info_visibility_context_menu_to(appear);
 
 		this.append_scrollbar_visibility_context_menu_to(appear);
 
-		appear.appendItem('Show artist name on difference', () => {
+		appear.appendItem(ContextMenu.i18nKey('Show artist name on difference'), () => {
 			grSet.showDifferentArtist = !grSet.showDifferentArtist;
 			this.initialize_list();
 			this.scroll_to_focused_or_now_playing();
 		}, { is_checked: grSet.showDifferentArtist });
 
-		appear.appendItem('Show artist name in all rows', () => {
+		appear.appendItem(ContextMenu.i18nKey('Show artist name in all rows'), () => {
 			grSet.showArtistPlaylistRows = !grSet.showArtistPlaylistRows;
 			this.initialize_list();
 			this.scroll_to_focused_or_now_playing();
 		}, { is_checked: grSet.showArtistPlaylistRows });
 
-		appear.appendItem('Show album title in all rows', () => {
+		appear.appendItem(ContextMenu.i18nKey('Show album title in all rows'), () => {
 			grSet.showAlbumPlaylistRows = !grSet.showAlbumPlaylistRows;
 			this.initialize_list();
 			this.scroll_to_focused_or_now_playing();
 		}, { is_checked: grSet.showAlbumPlaylistRows });
 
-		appear.appendItem('Show group header', () => {
+		appear.appendItem(ContextMenu.i18nKey('Show group header'), () => {
 			plSet.show_header = !plSet.show_header;
 			if (plSet.show_header) {
 				this.collapse_handler = new PlaylistCollapseHandler(/** @type {PlaylistContent} */ this.cnt);
@@ -1424,30 +1424,30 @@ class Playlist extends BaseList {
 		}, { is_checked: plSet.show_header });
 
 		if (plSet.show_header) {
-			const appear_header = new ContextMenu('Headers');
+			const appear_header = new ContextMenu(ContextMenu.i18nKey('Headers'));
 			appear.append(appear_header);
 
-			appear_header.appendItem('Use compact group header', () => {
+			appear_header.appendItem(ContextMenu.i18nKey('Use compact group header'), () => {
 				plSet.use_compact_header = !plSet.use_compact_header;
 				this.header_h_in_rows = this._calcHeaderRows();
 				this.initialize_list();
 				this.scroll_to_focused_or_now_playing();
 			}, { is_checked: plSet.use_compact_header });
 
-			appear_header.appendItem('Show disc sub-header', () => {
+			appear_header.appendItem(ContextMenu.i18nKey('Show disc sub-header'), () => {
 				plSet.show_disc_header = !plSet.show_disc_header;
 				this.initialize_list();
 				this.scroll_to_focused_or_now_playing();
 			}, { is_checked: plSet.show_disc_header });
 
-			appear_header.appendItem('Show rating', () => {
+			appear_header.appendItem(ContextMenu.i18nKey('Show rating'), () => {
 				plSet.show_rating_header = !plSet.show_rating_header;
 				this.clear_cache();
 				this.initialize_list();
 				this.scroll_to_focused_or_now_playing();
 			}, { is_checked: plSet.show_rating_header });
 
-			appear_header.appendItem('Show PLR value', () => {
+			appear_header.appendItem(ContextMenu.i18nKey('Show PLR value'), () => {
 				plSet.show_PLR_header = !plSet.show_PLR_header;
 				this.clear_cache();
 				this.initialize_list();
@@ -1455,24 +1455,24 @@ class Playlist extends BaseList {
 			}, { is_checked: plSet.show_PLR_header });
 
 			if (!plSet.use_compact_header) {
-				appear_header.appendItem('Show group info', () => {
+				appear_header.appendItem(ContextMenu.i18nKey('Show group info'), () => {
 					plSet.show_group_info = !plSet.show_group_info;
 					this.clear_cache();
 					this.initialize_list();
 					this.scroll_to_focused_or_now_playing();
 				}, { is_checked: plSet.show_group_info });
 
-				appear_header.appendItem('Flip header rows', () => {
+				appear_header.appendItem(ContextMenu.i18nKey('Flip header rows'), () => {
 					grSet.headerFlipRows = !grSet.headerFlipRows;
 					this.clear_cache();
 					this.initialize_list();
 					this.scroll_to_focused_or_now_playing();
 				}, { is_checked: grSet.headerFlipRows });
 
-				const art = new ContextMenu('Album art');
+				const art = new ContextMenu(ContextMenu.i18nKey('Album art'));
 				appear_header.append(art);
 
-				art.appendItem('Show', () => {
+				art.appendItem(ContextMenu.i18nKey('Show'), () => {
 					plSet.show_album_art = !plSet.show_album_art;
 					if (plSet.show_album_art) {
 						this.header_artwork.getAlbumArt(this.items_to_draw);
@@ -1481,7 +1481,7 @@ class Playlist extends BaseList {
 					this.scroll_to_focused_or_now_playing();
 				}, { is_checked: plSet.show_album_art });
 
-				art.appendItem('Auto-hide when no cover', () => {
+				art.appendItem(ContextMenu.i18nKey('Auto-hide when no cover'), () => {
 					plSet.auto_album_art = !plSet.auto_album_art;
 					if (plSet.show_album_art) {
 						this.header_artwork.getAlbumArt(this.items_to_draw);
@@ -1497,48 +1497,48 @@ class Playlist extends BaseList {
 			}
 		}
 
-		const appear_row = new ContextMenu('Rows');
+		const appear_row = new ContextMenu(ContextMenu.i18nKey('Rows'));
 		appear.append(appear_row);
 
-		appear_row.appendItem('Alternate row color', () => {
+		appear_row.appendItem(ContextMenu.i18nKey('Alternate row color'), () => {
 			plSet.show_row_stripes = !plSet.show_row_stripes;
 		}, { is_checked: plSet.show_row_stripes });
 
-		appear_row.appendItem('Show play count', () => {
+		appear_row.appendItem(ContextMenu.i18nKey('Show play count'), () => {
 			plSet.show_playcount = !plSet.show_playcount;
 		}, { is_checked: plSet.show_playcount });
 
-		appear_row.appendItem('Show queue position', () => {
+		appear_row.appendItem(ContextMenu.i18nKey('Show queue position'), () => {
 			plSet.show_queue_position = !plSet.show_queue_position;
 			this.queue_handler = plSet.show_queue_position ? new PlaylistQueueHandler(this.cnt.rows, this.cur_playlist_idx) : undefined;
 		}, { is_checked: plSet.show_queue_position });
 
-		appear_row.appendItem('Show rating', () => {
+		appear_row.appendItem(ContextMenu.i18nKey('Show rating'), () => {
 			plSet.show_rating = !plSet.show_rating;
 		}, { is_checked: plSet.show_rating });
 
-		appear_row.appendItem('Show rating from tags', () => {
+		appear_row.appendItem(ContextMenu.i18nKey('Show rating from tags'), () => {
 			plSet.use_rating_from_tags = !plSet.use_rating_from_tags;
 			this.clear_cache();
 			this.initialize_list();
 			this.scroll_to_focused_or_now_playing();
 		}, { is_checked: plSet.use_rating_from_tags });
 
-		appear_row.appendItem('Show rating grid', () => {
+		appear_row.appendItem(ContextMenu.i18nKey('Show rating grid'), () => {
 			grSet.showPlaylistRatingGrid = !grSet.showPlaylistRatingGrid;
 			this.initialize_list();
 			this.scroll_to_focused_or_now_playing();
 		}, { is_checked: grSet.showPlaylistRatingGrid });
 
-		appear_row.appendItem('Show PLR value', () => {
+		appear_row.appendItem(ContextMenu.i18nKey('Show PLR value'), () => {
 			plSet.show_PLR = !plSet.show_PLR;
 		}, { is_checked: plSet.show_PLR });
 
 		appear_row.separator();
 
-		const playbackDisplayTimeMenu = new ContextMenu('Playback time display');
+		const playbackDisplayTimeMenu = new ContextMenu(ContextMenu.i18nKey('Playback time display'));
 		for (const playbackTimeDisplay of [['Default', 'default'], ['Remaining', 'remaining'], ['Percent', 'percent']]) {
-			playbackDisplayTimeMenu.appendItem(playbackTimeDisplay[0], () => {
+			playbackDisplayTimeMenu.appendItem(ContextMenu.i18nKey(playbackTimeDisplay[0]), () => {
 				grSet.playlistPlaybackTimeDisplay = playbackTimeDisplay[1];
 			}, { is_radio_checked: grSet.playlistPlaybackTimeDisplay === playbackTimeDisplay[1] });
 		}
@@ -1553,17 +1553,17 @@ class Playlist extends BaseList {
 		const has_multiple_selected_items = this.selection_handler.selected_items_count() > 1;
 		const is_auto_playlist = plman.IsAutoPlaylist(this.cur_playlist_idx);
 
-		const sort = new ContextMenu(has_multiple_selected_items ? 'Sort selection' : 'Sort',
+		const sort = new ContextMenu(ContextMenu.i18nKey(has_multiple_selected_items ? 'Sort selection' : 'Sort'),
 			{ is_grayed_out: is_auto_playlist }
 		);
 		parent_menu.append(sort);
 
-		sort.appendItem('Always auto-sort', () => {
+		sort.appendItem(ContextMenu.i18nKey('Always auto-sort'), () => {
 			grSet.playlistSortOrderAuto = !grSet.playlistSortOrderAuto;
 		}, { is_checked: grSet.playlistSortOrderAuto });
 		sort.separator();
 
-		sort.appendItem('Sort by...', () => {
+		sort.appendItem(ContextMenu.i18nKey('Sort by...'), () => {
 			if (has_multiple_selected_items) {
 				fb.RunMainMenuCommand('Edit/Selection/Sort/Sort by...');
 			}
@@ -1608,7 +1608,7 @@ class Playlist extends BaseList {
 		for (const direction of sortOrderDirection) {
 			const savedOrder = grSet.playlistSortOrder.slice(0, -4);
 			const sortOrderWithDirection = ['artistDate', 'artistRating', 'artistPlaycount', 'albumRating', 'albumPlaycount', 'trackRating', 'trackPlaycount', 'year', 'genre', 'label', 'country'].includes(savedOrder);
-			sort.appendItem(direction[0], () => {
+			sort.appendItem(ContextMenu.i18nKey(direction[0]), () => {
 				grSet.playlistSortOrderDirection = direction[1];
 				grSet.playlistSortOrder = sortOrderWithDirection ? `${savedOrder}${grSet.playlistSortOrderDirection}` : savedOrder;
 				setSorting();
@@ -1622,7 +1622,7 @@ class Playlist extends BaseList {
 
 		for (const item of sortOrder) {
 			const sortOrderWithDirection = ['artistDate', 'artistRating', 'artistPlaycount', 'albumRating', 'albumPlaycount', 'trackRating', 'trackPlaycount', 'year', 'genre', 'label', 'country'].includes(item[1]);
-			sort.appendItem(item[0], ((order) => {
+			sort.appendItem(ContextMenu.i18nKey(item[0]), ((order) => {
 				const savedDirection = grSet.playlistSortOrderDirection;
 				grSet.playlistSortOrder = sortOrderWithDirection ? `${order}${savedDirection}` : order;
 				if (grSet.playlistSortOrder === 'custom') grm.inputBox.playlistSortCustom();
@@ -1636,7 +1636,7 @@ class Playlist extends BaseList {
 
 		sort.separator();
 
-		sort.appendItem('Randomize', () => {
+		sort.appendItem(ContextMenu.i18nKey('Randomize'), () => {
 			if (has_multiple_selected_items) {
 				fb.RunMainMenuCommand('Edit/Selection/Sort/Randomize');
 			}
@@ -1645,7 +1645,7 @@ class Playlist extends BaseList {
 			}
 		});
 
-		sort.appendItem('Reverse', () => {
+		sort.appendItem(ContextMenu.i18nKey('Reverse'), () => {
 			if (has_multiple_selected_items) {
 				fb.RunMainMenuCommand('Edit/Selection/Sort/Reverse');
 			}
@@ -1656,15 +1656,15 @@ class Playlist extends BaseList {
 
 		sort.separator();
 
-		sort.appendItem('Save', () => {
+		sort.appendItem(ContextMenu.i18nKey('Save'), () => {
 			fb.RunMainMenuCommand('File/Save playlist...');
 		});
 
-		sort.appendItem('Load', () => {
+		sort.appendItem(ContextMenu.i18nKey('Load'), () => {
 			fb.RunMainMenuCommand('File/Load playlist...');
 		});
 
-		sort.appendItem('Undo', () => {
+		sort.appendItem(ContextMenu.i18nKey('Undo'), () => {
 			fb.RunMainMenuCommand('Edit/Undo');
 		});
 	}
@@ -1675,14 +1675,14 @@ class Playlist extends BaseList {
 	 * @param {FbMetadbHandle} metadb - The metadb of the track.
 	 */
 	ctx_menu_weblinks(parent_menu, metadb) {
-		const weblinks = new ContextMenu('Weblinks');
+		const weblinks = new ContextMenu(ContextMenu.i18nKey('Weblinks'));
 		parent_menu.append(weblinks);
 
 		const { websiteLabels, websiteValues } = WebsiteGenerateLinks(grCfg.customWebsiteLinks);
 		const websites = websiteLabels.map((label, index) => [label, websiteValues[index]]);
 
 		for (const website of websites) {
-			weblinks.appendItem(website[0], ((url) => {
+			weblinks.appendItem(ContextMenu.rawLabel(website[0]), ((url) => {
 				WebsiteOpen(url, metadb);
 			}).bind(null, website[1]));
 		}
@@ -1694,22 +1694,22 @@ class Playlist extends BaseList {
 	 */
 	ctx_menu_send(parent_menu) {
 		const playlistCount = plman.PlaylistCount;
-		const send = new ContextMenu('Send selection');
+		const send = new ContextMenu(ContextMenu.i18nKey('Send selection'));
 		parent_menu.append(send);
 
-		send.appendItem('To top', () => {
+		send.appendItem(ContextMenu.i18nKey('To top'), () => {
 			plman.UndoBackup(this.cur_playlist_idx);
 			plman.MovePlaylistSelection(this.cur_playlist_idx, -plman.GetPlaylistFocusItemIndex(this.cur_playlist_idx));
 		});
 
-		send.appendItem('To bottom', () => {
+		send.appendItem(ContextMenu.i18nKey('To bottom'), () => {
 			plman.UndoBackup(this.cur_playlist_idx);
 			plman.MovePlaylistSelection(this.cur_playlist_idx, plman.PlaylistItemCount(this.cur_playlist_idx) - plman.GetPlaylistSelectedItems(this.cur_playlist_idx).Count);
 		});
 
 		send.separator();
 
-		send.appendItem('Create New Playlist \tCtrl+N', () => {
+		send.appendItem(ContextMenu.i18nKey('Create New Playlist \tCtrl+N'), () => {
 			plman.CreatePlaylist(playlistCount, '');
 			plman.InsertPlaylistItems(playlistCount, 0, plman.GetPlaylistSelectedItems(this.cur_playlist_idx), true);
 		});
@@ -1721,14 +1721,14 @@ class Playlist extends BaseList {
 
 			const is_item_autoplaylist = plman.IsAutoPlaylist(i);
 			if (is_item_autoplaylist) {
-				playlist_text += ' (Auto)';
+				playlist_text += ` ${grLang.t('(Auto)')}`;
 			}
 
 			if (i === plman.PlayingPlaylist) {
-				playlist_text += ' (Now Playing)';
+				playlist_text += ` ${grLang.t('(Now Playing)')}`;
 			}
 
-			send.appendItem(playlist_text, ((playlist_idx) => {
+			send.appendItem(ContextMenu.rawLabel(playlist_text), ((playlist_idx) => {
 				this.selection_handler.send_to_playlist(playlist_idx);
 			}).bind(undefined, i), { is_grayed_out: is_item_autoplaylist || i === this.cur_playlist_idx });
 		}
@@ -1739,7 +1739,7 @@ class Playlist extends BaseList {
 	 * @param {ContextMenu} parent_menu - The parent menu to append to.
 	 */
 	ctx_menu_playlist_stats(parent_menu) {
-		const playlistStatsMenu = new ContextMenu('Write playlist statistics to list');
+		const playlistStatsMenu = new ContextMenu(ContextMenu.i18nKey('Write playlist statistics to list'));
 		const playlistName = ReplaceIllegalChars(plman.GetPlaylistName(plman.ActivePlaylist));
 		const sortBy = plSet.playlist_stats_sort_by;
 		const sortDirection = plSet.playlist_stats_sort_direction;
@@ -1756,7 +1756,7 @@ class Playlist extends BaseList {
 			['Include stats', 'playlist_stats_include_stats']
 		];
 		for (const [label, setting] of statsIncludeMenu) {
-			playlistStatsMenu.appendItem(label, () => {
+			playlistStatsMenu.appendItem(ContextMenu.i18nKey(label), () => {
 				plSet[setting] = !plSet[setting];
 			}, { is_checked: plSet[setting] });
 		}
@@ -1775,7 +1775,7 @@ class Playlist extends BaseList {
 			['Sort by stats', '']
 		];
 		for (const sortBy of sortByMenu) {
-			playlistStatsMenu.appendItem(sortBy[0], () => {
+			playlistStatsMenu.appendItem(ContextMenu.i18nKey(sortBy[0]), () => {
 				plSet.playlist_stats_sort_by = sortBy[1];
 			}, { is_radio_checked: plSet.playlist_stats_sort_by === sortBy[1] });
 		}
@@ -1788,7 +1788,7 @@ class Playlist extends BaseList {
 			['Order by descending', '_dsc']
 		];
 		for (const direction of sortDirectionMenu) {
-			playlistStatsMenu.appendItem(direction[0], () => {
+			playlistStatsMenu.appendItem(ContextMenu.i18nKey(direction[0]), () => {
 				plSet.playlist_stats_sort_direction = direction[1];
 			}, { is_radio_checked: plSet.playlist_stats_sort_direction === direction[1] });
 		}
@@ -1796,7 +1796,7 @@ class Playlist extends BaseList {
 		playlistStatsMenu.separator();
 
 		// * Reset settings menu item
-		playlistStatsMenu.appendItem('Reset settings', () => {
+		playlistStatsMenu.appendItem(ContextMenu.i18nKey('Reset settings'), () => {
 			plSet.playlist_stats_include_artist = true;
 			plSet.playlist_stats_include_album = true;
 			plSet.playlist_stats_include_track = true;
@@ -1830,7 +1830,7 @@ class Playlist extends BaseList {
 			const statsTypeAlbums = item[1].startsWith('album');
 			const statsTypeTracks = statsTypeAlbums && plSet.playlist_stats_sort_by.startsWith('track');
 
-			playlistStatsMenu.appendItem(item[0], ((statsType) => {
+			playlistStatsMenu.appendItem(ContextMenu.i18nKey(item[0]), ((statsType) => {
 				const metadataType =
 					item[1].startsWith('artist') ? 'artist' :
 					item[1].startsWith('track') ? 'track' :
@@ -1870,7 +1870,7 @@ class Playlist extends BaseList {
 	 * @param {ContextMenu} parent_menu - The parent menu to append to.
 	 */
 	ctx_menu_playlist_diagnostics(parent_menu) {
-		const playlistDiagnosticsMenu = new ContextMenu('Write playlist diagnostics to list');
+		const playlistDiagnosticsMenu = new ContextMenu(ContextMenu.i18nKey('Write playlist diagnostics to list'));
 		const playlistName = ReplaceIllegalChars(plman.GetPlaylistName(plman.ActivePlaylist));
 
 		// * Include album art menu
@@ -1880,7 +1880,7 @@ class Playlist extends BaseList {
 			['Include album art embedded (Check all list)', 'album_art_embedded']
 		];
 		for (const includeAlbumArt of includeAlbumArtMenu) {
-			playlistDiagnosticsMenu.appendItem(includeAlbumArt[0], () => {
+			playlistDiagnosticsMenu.appendItem(ContextMenu.i18nKey(includeAlbumArt[0]), () => {
 				plSet.playlist_diagnostic_album_art = includeAlbumArt[1];
 			}, { is_radio_checked: plSet.playlist_diagnostic_album_art === includeAlbumArt[1] });
 		}
@@ -1896,7 +1896,7 @@ class Playlist extends BaseList {
 			['Check all missing files', 'checkFiles']
 		];
 		for (const item of diagnosticsFilesMenu) {
-			playlistDiagnosticsMenu.appendItem(item[0], ((type) => {
+			playlistDiagnosticsMenu.appendItem(ContextMenu.i18nKey(item[0]), ((type) => {
 				const diagnosticsName = CapitalizeString(item[0], true);
 				const filePath = `${fb.ProfilePath}cache\\playlist\\${playlistName}_${diagnosticsName}.txt`;
 				this.meta_manager.write_diagnostics_to_text_file(type, filePath);
@@ -1919,7 +1919,7 @@ class Playlist extends BaseList {
 			['Check all missing tagging', 'checkTags']
 		];
 		for (const item of diagnosticsTagsMenu) {
-			playlistDiagnosticsMenu.appendItem(item[0], ((type) => {
+			playlistDiagnosticsMenu.appendItem(ContextMenu.i18nKey(item[0]), ((type) => {
 				const diagnosticsName = CapitalizeString(item[0], true);
 				const filePath = `${fb.ProfilePath}cache\\playlist\\${playlistName}_${diagnosticsName}.txt`;
 				this.meta_manager.write_diagnostics_to_text_file(type, filePath);

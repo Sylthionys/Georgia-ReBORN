@@ -707,7 +707,7 @@ class PlaylistCallbacks {
 			const cmm = new ContextMainMenu();
 
 			// * Top menu options Playlist submenu
-			cmm.appendItem('Playlist options menu', () => {
+			cmm.appendItem(ContextMenu.i18nKey('Playlist options menu'), () => {
 				if (grm.ui.displayPlaylist || grm.ui.displayPlaylistArtwork) {
 					grm.topMenu.topMenuOptions(grm.ui.state.mouse_x, grm.ui.state.mouse_y, true, 'playlist');
 				}
@@ -715,7 +715,7 @@ class PlaylistCallbacks {
 			cmm.separator();
 
 			if (grSet.layout === 'default' && grSet.theme.startsWith('custom')) {
-				cmm.appendItem(!grm.ui.displayCustomThemeMenu ? 'Edit custom theme' : 'Close custom theme menu', () => {
+				cmm.appendItem(ContextMenu.i18nKey(!grm.ui.displayCustomThemeMenu ? 'Edit custom theme' : 'Close custom theme menu'), () => {
 					grm.ui.initCustomThemeMenuState();
 				});
 				cmm.separator();
@@ -723,21 +723,21 @@ class PlaylistCallbacks {
 
 			if (grSet.layout === 'default' && !grm.ui.displayLibrarySplit()) {
 				if (grm.ui.displayPlaylist && !grm.ui.displayBiography && !grm.ui.displayLyrics) {
-					cmm.appendItem(grm.ui.displayPlaylist && grSet.playlistLayout === 'normal' ? 'Change layout to full' : 'Change layout to normal', () => {
+					cmm.appendItem(ContextMenu.i18nKey(grm.ui.displayPlaylist && grSet.playlistLayout === 'normal' ? 'Change layout to full' : 'Change layout to normal'), () => {
 						grSet.playlistLayout = grSet.playlistLayout === 'normal' ? 'full' : 'normal';
 						grm.ui.initPlaylistLayoutState();
 					});
 					cmm.separator();
 				}
 				else if (grm.ui.displayBiography && grm.ui.displayPlaylist) {
-					cmm.appendItem(grm.ui.displayPlaylist && grm.ui.displayBiography && grSet.biographyLayout === 'normal' ? 'Change layout to full' : 'Change layout to normal', () => {
+					cmm.appendItem(ContextMenu.i18nKey(grm.ui.displayPlaylist && grm.ui.displayBiography && grSet.biographyLayout === 'normal' ? 'Change layout to full' : 'Change layout to normal'), () => {
 						grSet.biographyLayout = grSet.biographyLayout === 'normal' ? 'full' : 'normal';
 						grm.ui.initBiographyLayoutState();
 					});
 					cmm.separator();
 				}
 				else if (grm.ui.displayLyrics) {
-					cmm.appendItem(grm.ui.displayLyrics && grSet.lyricsLayout === 'normal' ? 'Change layout to full' : 'Change layout to normal', () => {
+					cmm.appendItem(ContextMenu.i18nKey(grm.ui.displayLyrics && grSet.lyricsLayout === 'normal' ? 'Change layout to full' : 'Change layout to normal'), () => {
 						grSet.lyricsLayout = grSet.lyricsLayout === 'normal' ? 'full' : 'normal';
 						grm.ui.initLyricsLayoutState();
 					});
@@ -745,38 +745,38 @@ class PlaylistCallbacks {
 				}
 			}
 
-			cmm.appendItem('Browse mode', () => {
+			cmm.appendItem(ContextMenu.i18nKey('Browse mode'), () => {
 				grSet.panelBrowseMode = !grSet.panelBrowseMode;
 				grm.ui.initBrowserModeState();
 			}, { is_checked: grSet.panelBrowseMode });
 			cmm.separator();
 
 			if (fb.IsPlaying) {
-				cmm.appendItem('Show now playing', () => {
+				cmm.appendItem(ContextMenu.i18nKey('Show now playing'), () => {
 					pl.playlist.show_now_playing();
 				});
 			}
 
 			if (pl.history.canBack()) {
-				cmm.appendItem('Previous playlist state', () => {
+				cmm.appendItem(ContextMenu.i18nKey('Previous playlist state'), () => {
 					pl.history.back();
 				});
 			}
 			if (pl.history.canForward()) {
-				cmm.appendItem('Next playlist state', () => {
+				cmm.appendItem(ContextMenu.i18nKey('Next playlist state'), () => {
 					pl.history.forward();
 				});
 			}
 
 			if (!is_cur_playlist_empty) {
-				cmm.appendItem('Refresh playlist \tF5', () => {
+				cmm.appendItem(ContextMenu.i18nKey('Refresh playlist \tF5'), () => {
 					PlaylistHeader.img_cache.clear();
 					pl.playlist.initialize_list();
 					pl.playlist.scroll_to_focused();
 				});
 
 				if (pl.playlist.queue_handler && pl.playlist.queue_handler.has_items()) {
-					cmm.appendItem('Flush playback queue \tCtrl+Shift+Q', () => {
+					cmm.appendItem(ContextMenu.i18nKey('Flush playback queue \tCtrl+Shift+Q'), () => {
 						pl.playlist.queue_handler.flush();
 					});
 				}
@@ -816,10 +816,10 @@ class PlaylistCallbacks {
 					pl.playlist.ctx_menu_send(cmm);
 
 					cmm.separator();
-					cmm.appendItem('Write theme to tags', () => {
+					cmm.appendItem(ContextMenu.i18nKey('Write theme to tags'), () => {
 						grm.fman.writeThemeTags();
 					});
-					cmm.appendItem('Write album statistics to tags', () => {
+					cmm.appendItem(ContextMenu.i18nKey('Write album statistics to tags'), () => {
 						pl.playlist.meta_manager.write_album_stats_to_tags();
 					});
 					pl.playlist.ctx_menu_playlist_stats(cmm);
@@ -833,10 +833,10 @@ class PlaylistCallbacks {
 					cmm.separator();
 				}
 
-				const appear = new ContextMenu('Appearance');
+				const appear = new ContextMenu(ContextMenu.i18nKey('Appearance'));
 				cmm.append(appear);
 
-				appear.appendItem('Show playlist manager', () => {
+				appear.appendItem(ContextMenu.i18nKey('Show playlist manager'), () => {
 					plSet.show_plman = !plSet.show_plman;
 				}, { is_checked: plSet.show_plman });
 

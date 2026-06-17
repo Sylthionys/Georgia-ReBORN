@@ -230,7 +230,7 @@ class BaseList {
 	 * @param {string} parent_menu - The menu to which the scrollbar visibility context menu item will be appended.
 	 */
 	append_scrollbar_visibility_context_menu_to(parent_menu) {
-		parent_menu.appendItem('Scrollbar auto-hide', () => {
+		parent_menu.appendItem(ContextMenu.i18nKey('Scrollbar auto-hide'), () => {
 			grSet.playlistAutoHideScrollbar = !grSet.playlistAutoHideScrollbar;
 			plSet.show_scrollbar = !grSet.playlistAutoHideScrollbar;
 			grm.ui.updatePlaylist();

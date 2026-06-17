@@ -1239,16 +1239,16 @@ class PlaylistGroupingHandler {
 	 * @param {Function} on_execute_callback_fn - The callback function to call when an item is executed.
 	 */
 	append_menu_to(parent_menu, on_execute_callback_fn) {
-		const group = new ContextMenu('Grouping');
+		const group = new ContextMenu(ContextMenu.i18nKey('Grouping'));
 		parent_menu.append(group);
 
-		group.appendItem('Manage presets', () => {
+		group.appendItem(ContextMenu.i18nKey('Manage presets'), () => {
 			this._manage_groupings(on_execute_callback_fn);
 		});
 
 		group.separator();
 
-		group.appendItem('Reset to default', () => {
+		group.appendItem(ContextMenu.i18nKey('Reset to default'), () => {
 			delete this.settings.playlist_custom_group_data[this.cur_playlist_name];
 			delete this.settings.playlist_group_data[this.cur_playlist_name];
 
@@ -1270,7 +1270,7 @@ class PlaylistGroupingHandler {
 		if (this.cur_group.name === 'user_defined') {
 			group_by_text += ` [${this.get_query()}]`;
 		}
-		group.appendItem(group_by_text, () => {
+		group.appendItem(ContextMenu.rawLabel(group_by_text), () => {
 			this._request_user_query(on_execute_callback_fn);
 		}, { is_radio_checked: this.cur_group.name === 'user_defined' });
 
@@ -1280,7 +1280,7 @@ class PlaylistGroupingHandler {
 				group_by_text += ' [default]';
 			}
 
-			group.appendItem(group_by_text, () => {
+			group.appendItem(ContextMenu.rawLabel(group_by_text), () => {
 				this.cur_group = group_item;
 
 				delete this.settings.playlist_custom_group_data[this.cur_playlist_name];

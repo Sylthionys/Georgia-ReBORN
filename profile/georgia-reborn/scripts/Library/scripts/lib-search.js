@@ -68,11 +68,11 @@ class LibSearch {
 			gr.GdiDrawText(lib.panel.search.txt.substr(this.offset), lib.ui.font.main, lib.ui.col.search, lib.ui.x + lib.panel.search.x, lib.ui.y, lib.panel.search.w, lib.panel.search.sp, lib.panel.l);
 		}
 		else if (!lib.ui.img.blurDark) {
-			gr.GdiDrawText('Search', lib.ui.font.search, lib.ui.col.txt_box, lib.ui.x + lib.panel.search.x, lib.ui.y, lib.panel.search.w, lib.panel.search.sp, lib.panel.l);
+			gr.GdiDrawText(libLang('Search'), lib.ui.font.search, lib.ui.col.txt_box, lib.ui.x + lib.panel.search.x, lib.ui.y, lib.panel.search.w, lib.panel.search.sp, lib.panel.l);
 		}
 		else {
 			gr.SetTextRenderingHint(5);
-			gr.DrawString('Search', lib.ui.font.search, lib.ui.col.txt_box, lib.ui.x + lib.panel.search.x, lib.ui.y - -1, lib.panel.search.w, lib.panel.search.sp, lib.panel.s_lc);
+			gr.DrawString(libLang('Search'), lib.ui.font.search, lib.ui.col.txt_box, lib.ui.x + lib.panel.search.x, lib.ui.y - -1, lib.panel.search.w, lib.panel.search.sp, lib.panel.s_lc);
 		}
 		this.drawCursor(gr);
 	}

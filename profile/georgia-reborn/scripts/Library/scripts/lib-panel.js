@@ -120,7 +120,8 @@ class LibPanel {
 		lib.ui.style.topBarShow = libSet.filterShow || libSet.searchShow || libSet.settingsShow;
 		if (!lib.ui.style.topBarShow) return;
 		$Lib.gr(1, 1, false, g => {
-			this.filter.w = libSet.filterShow ? g.CalcTextWidth(this.filter.mode[libSet.filterBy].name, this.filter.font) + (libSet.searchShow ? Math.max(libSet.margin * 2 + (!libSet.settingsBtnStyle ? 2 : 0), 12) : 0) : 0;
+			const filterName = libSet.filterBy ? this.filter.mode[libSet.filterBy].name : libLang('No filter');
+			this.filter.w = libSet.filterShow ? g.CalcTextWidth(filterName, this.filter.font) + (libSet.searchShow ? Math.max(libSet.margin * 2 + (!libSet.settingsBtnStyle ? 2 : 0), 12) : 0) : 0;
 			this.settings.w = libSet.settingsShow ? Math.round(g.MeasureString(this.settings.icon, this.settings.font, 0, 0, 500, 500).Width) : 0;
 		});
 		switch (true) {

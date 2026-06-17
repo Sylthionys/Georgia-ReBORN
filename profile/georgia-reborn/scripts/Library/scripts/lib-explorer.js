@@ -1928,7 +1928,7 @@ class LibExplorerArtistView {
 			lib.ex.similar.sourceBoxX = lib.ex.main.ui.column.x + lib.ex.main.ui.durationX;
 			lib.ex.similar.sourceX = lib.ex.main.ui.column.x + lib.ex.main.ui.durationX + lib.ex.main.ui.durationW - lib.ex.similar.sourceTextW;
 
-			lib.ex.similar.toggleText = lib.ex.similar.isSimilarLocal ? 'Local' : 'External';
+			lib.ex.similar.toggleText = lib.ex.similar.isSimilarLocal ? libLang('Local') : libLang('External');
 			lib.ex.similar.toggleTextW = lib.ex.utils.measureTextWidth(lib.ex.similar.toggleText, lib.ex.main.font.header) + SCALE(2);
 			lib.ex.similar.toggleX = lib.ex.similar.sourceX - SCALE(10) - lib.ex.similar.toggleTextW;
 			lib.ex.main.ui.headerSummaryW = lib.ex.similar.toggleX - lib.ex.main.ui.column.x;
@@ -1940,9 +1940,11 @@ class LibExplorerArtistView {
 		lib.ex.main.ui.flagMargin = hasFlag ? lib.ex.main.ui.flagSize + SCALE(10) : 0;
 
 		// Suffix
+		const similarArtistsLabel = libLang('Similar Artists');
+		const missingReleasesLabel = libLang('Missing Releases');
 		lib.ex.main.ui.suffix = lib.ex.main.isArtistView ? '' :
-			lib.ex.main.isSimilarArtistView ? (hasFlag ? '  Similar Artists' : `${Unicode.MiddleDot}  Similar Artists`) :
-			lib.ex.main.isMissingReleasesView ? (hasFlag ? '  Missing Releases' : `${Unicode.MiddleDot} Missing Releases`) : '';
+			lib.ex.main.isSimilarArtistView ? (hasFlag ? `  ${similarArtistsLabel}` : `${Unicode.MiddleDot}  ${similarArtistsLabel}`) :
+			lib.ex.main.isMissingReleasesView ? (hasFlag ? `  ${missingReleasesLabel}` : `${Unicode.MiddleDot} ${missingReleasesLabel}`) : '';
 		const suffixW = lib.ex.main.ui.suffix ? lib.ex.utils.measureTextWidth(lib.ex.main.ui.suffix, lib.ex.main.font.header) : 0;
 
 		// Artist
@@ -1962,8 +1964,7 @@ class LibExplorerArtistView {
 		// Album summary
 		if (lib.ex.main.isMissingReleasesView) {
 			const count = lib.ex.data.missingReleasesList.length;
-			const releaseStr = count === 1 ? 'release' : 'releases';
-			lib.ex.main.ui.summary = `${count} missing ${releaseStr}`;
+			lib.ex.main.ui.summary = count === 1 ? libLang('{count} missing release', { count }) : libLang('{count} missing releases', { count });
 		} else {
 			lib.ex.main.ui.summary = lib.ex.data.albumSummary;
 		}
@@ -2472,7 +2473,7 @@ class LibExplorerDetailsView {
 	 */
 	drawDetailsView(gr) {
 		if (lib.ex.data.detailsList.length === 0) {
-			gr.DrawString('No details available', lib.ui.font.main, lib.ex.color.column_text_normal, lib.ex.main.ui.column.x, lib.ex.main.ui.viewportY, lib.ex.main.ui.contentW, lib.ex.album.trackHeight, lib.ex.main.stringFormat.center);
+			gr.DrawString(libLang('No details available'), lib.ui.font.main, lib.ex.color.column_text_normal, lib.ex.main.ui.column.x, lib.ex.main.ui.viewportY, lib.ex.main.ui.contentW, lib.ex.album.trackHeight, lib.ex.main.stringFormat.center);
 			return;
 		}
 
@@ -2543,7 +2544,7 @@ class LibExplorerDetailsView {
 		this.glyphSize = SCALE(14);
 		this.pad = SCALE(5);
 		this.textOffset = SCALE(2);
-		this.navText = this.indexCurrent === -1 ? 'All' : `${String(this.indexCurrent + 1).padStart(2, '0')}/${String(this.handles.length).padStart(2, '0')}`;
+		this.navText = this.indexCurrent === -1 ? libLang('All') : `${String(this.indexCurrent + 1).padStart(2, '0')}/${String(this.handles.length).padStart(2, '0')}`;
 
 		this.textW = lib.ex.utils.measureTextWidth(this.navText, lib.ui.font.main) + SCALE(2);
 		this.navW = this.glyphSize * 2 + this.textW + this.pad * 2;
@@ -2575,9 +2576,9 @@ class LibExplorerDetailsView {
 		lib.ex.data.detailsList = [];
 		lib.ex.main.setMetrics();
 
-		const addLabel = (key, value) => value && lib.ex.data.detailsList.push({ type: 'item', key, value });
+		const addLabel = (key, value) => value && lib.ex.data.detailsList.push({ type: 'item', key: libLang(key), value });
 		const addSpacer = () => lib.ex.data.detailsList.push({ type: 'spacer', height: lib.ex.album.trackHeight * 0.666 });
-		const addTitle = (title) => lib.ex.data.detailsList.push({ type: 'section', title });
+		const addTitle = (title) => lib.ex.data.detailsList.push({ type: 'section', title: libLang(title) });
 
 		const unique = (arr) => new Set(arr.filter(Boolean));
 		const joinUnique = (set) => [...set].join(` ${Unicode.MiddleDot} `);
@@ -2589,7 +2590,7 @@ class LibExplorerDetailsView {
 		};
 
 		const sectionTitle = // Determine section title based on number of tracks
-			handles.Count === 1 ? lib.ex.data.$(lib.ex.data.TF.title, handles)[0] || 'Unknown Track' : `${handles.Count} Selected Tracks`;
+			handles.Count === 1 ? lib.ex.data.$(lib.ex.data.TF.title, handles)[0] || libLang('Unknown Track') : libLang('{count} Selected Tracks', { count: handles.Count });
 
 		// Title
 		addTitle(sectionTitle);
@@ -3437,6 +3438,7 @@ class LibExplorerButtons {
 		 * @property {Array} tabPositions - The precomputed tab positions.
 		 * @property {Array} tabWidths - The precomputed tab widths.
 		 * @property {number} iconPadding - The padding between icon and text.
+		 * @property {Array} tabLabels - The translated tab labels.
 		 * @property {Array} iconWidths - The actual measured widths of each tab icon.
 		 * @property {Array} iconContentWidths - The icon width + padding for each tab.
 		 * @property {boolean} showTabText - The flag to show tab text.
@@ -3469,6 +3471,7 @@ class LibExplorerButtons {
 
 			// Icon metrics
 			iconPadding: 0,
+			tabLabels: [],
 			iconWidths: [],
 			iconContentWidths: [],
 
@@ -3555,7 +3558,7 @@ class LibExplorerButtons {
 
 			// Tooltip
 			if (isHovered && this.tabs.tabNeedsTooltips[i]) {
-				lib.ex.tooltip.activateTooltip(tab);
+				lib.ex.tooltip.activateTooltip(this.tabs.tabLabels[i]);
 			}
 		}
 	}
@@ -3652,6 +3655,7 @@ class LibExplorerButtons {
 		this.tabs.tabContentX = [];
 		this.tabs.tabTextStartX = [];
 		this.tabs.tabWidths = [];
+		this.tabs.tabLabels = this.tabs.list.map(tabName => libLang(tabName));
 		this.tabs.tabMaxTextWs = [];
 		this.tabs.tabDisplayTexts = [];
 		this.tabs.tabDisplayTextWs = [];
@@ -3677,7 +3681,7 @@ class LibExplorerButtons {
 		this.tabs.tabsHeight = perfectEmSize;
 		this.tabs.tabIconY = midY - this.tabs.tabsIconSize / 2;
 		this.tabs.tabUnderlineY = this.tabs.tabIconY + this.tabs.tabsIconSize + SCALE(1);
-		this.tabs.tabFullTextWidths = this.tabs.list.map(name => lib.ex.utils.measureTextWidth(name, lib.ui.font.main));
+		this.tabs.tabFullTextWidths = this.tabs.tabLabels.map(label => lib.ex.utils.measureTextWidth(label, lib.ui.font.main));
 
 		// Dynamically decide if text should show based on space
 		if (!libSet.explorerTabIconsOnly) {
@@ -3688,7 +3692,7 @@ class LibExplorerButtons {
 
 		// Proceed with display text computation
 		for (let i = 0; i < tabsTotal; i++) {
-			const tabName = this.tabs.list[i];
+			const tabName = this.tabs.tabLabels[i];
 			const tabWidth = this.tabs.tabWidths[i];
 			const maxTextW = tabWidth - this.tabs.iconContentWidths[i];
 			const fullTextW = this.tabs.tabFullTextWidths[i];
@@ -7072,7 +7076,7 @@ class LibExplorerMenu {
 
 		for (let i = 0; i < 4; i++) {
 			const flags = (i === 3 && !hasCustom) ? LIB_MF_GRAYED | LIB_MF_STRING : LIB_MF_STRING;
-			menu.AppendMenuItem(flags, i + 1, menuItems[i]);
+			menu.AppendMenuItem(flags, i + 1, libLang(menuItems[i]));
 		}
 		menu.CheckMenuRadioItem(1, 4, currentIndex);
 
@@ -7115,7 +7119,7 @@ class LibExplorerMenu {
 
 		for (let i = 0; i < 3; i++) {
 			const flags = (i === 2 && !hasCustom) ? LIB_MF_GRAYED | LIB_MF_STRING : LIB_MF_STRING;
-			menu.AppendMenuItem(flags, i + 1, menuItems[i]);
+			menu.AppendMenuItem(flags, i + 1, libLang(menuItems[i]));
 		}
 
 		menu.CheckMenuRadioItem(1, 3, currentIndex);
@@ -7165,13 +7169,13 @@ class LibExplorerMenu {
 
 		// Directions with radios
 		for (const [index, dir] of directions.entries()) {
-			menu.AppendMenuItem(MenuFlag.String, index + 1, dir);
+			menu.AppendMenuItem(MenuFlag.String, index + 1, libLang(dir === 'ASC' ? 'Ascending' : 'Descending'));
 		}
 		menu.AppendMenuSeparator();
 
 		// Types with radios
 		for (const [index, type] of types.entries()) {
-			menu.AppendMenuItem(MenuFlag.String, index + separatorIndex + 1, type);
+			menu.AppendMenuItem(MenuFlag.String, index + separatorIndex + 1, libLang(type));
 		}
 
 		// Check current direction
@@ -7240,7 +7244,7 @@ class LibExplorerMenu {
 		for (const [index, stat] of stats.entries()) {
 			const label = labels[stat] || stat.charAt(0).toUpperCase() + stat.slice(1);
 			const indexItem = index + 1;
-			menu.AppendMenuItem(MenuFlag.String, indexItem, label);
+			menu.AppendMenuItem(MenuFlag.String, indexItem, libLang(label));
 		};
 
 		// Set up radio group if there's a selection
