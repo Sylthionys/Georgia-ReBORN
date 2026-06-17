@@ -198,19 +198,19 @@ class ContextMenus {
 					switch (playbackOrder) {
 						case 'default':
 							grSet.playbackOrder = 'default';
-							fb.RunMainMenuCommand('Playback/Order/Default');
+							plman.PlaybackOrder = PlaybackOrder.Default;
 							break;
 						case 'repeatPlaylist':
 							grSet.playbackOrder = 'repeatPlaylist';
-							fb.RunMainMenuCommand('Playback/Order/Repeat (playlist)');
+							plman.PlaybackOrder = PlaybackOrder.RepeatPlaylist;
 							break;
 						case 'repeatTrack':
 							grSet.playbackOrder = 'repeatTrack';
-							fb.RunMainMenuCommand('Playback/Order/Repeat (track)');
+							plman.PlaybackOrder = PlaybackOrder.RepeatTrack;
 							break;
 						case 'shuffle':
 							grSet.playbackOrder = 'shuffle';
-							fb.RunMainMenuCommand('Playback/Order/Shuffle (tracks)');
+							plman.PlaybackOrder = PlaybackOrder.ShuffleTracks;
 							break;
 					}
 				}, { is_radio_checked: playbackOrder === grSet.playbackOrder });
